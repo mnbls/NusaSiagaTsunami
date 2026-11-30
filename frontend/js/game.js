@@ -5032,13 +5032,13 @@
 
   /* ----- Narasi suara Tuti ----- */
   // Jalur utama: file MP3 suara AI Google (Chirp 3 HD) yang dibuat sekali lewat tools/make-voice.mjs.
-  //   Setiap kalimat punya file sendiri: audio/voice/<kunci>.mp3, daftarnya di audio/voice/manifest.js.
+  //   Setiap kalimat punya file sendiri: assets/audio/voice/<kunci>.mp3, daftarnya di assets/audio/voice/manifest.js.
   // Cadangan: suara bawaan browser (Web Speech API) untuk kalimat yang belum punya MP3, misalnya nama pemain.
   const canSynth = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
   const canSpeak = canSynth || typeof Audio !== 'undefined';
   const VOICE_PREF = [/google.*indonesia/i, /^google/i, /gadis.*natural/i, /gadis/i, /damayanti/i, /indonesia/i];
   const VOICE_RATE = 0.95, VOICE_PITCH = 1.1;
-  const VOICE_DIR = 'audio/voice/';
+  const VOICE_DIR = 'assets/audio/voice/';
   let idVoice = null;
   function pickVoice() {
     const vs = window.speechSynthesis.getVoices().filter(v => /^id/i.test(v.lang) || /indonesia/i.test(v.name));
@@ -5205,7 +5205,7 @@
     if (window.SiagaExplain && window.SiagaExplain.corpus) window.SiagaExplain.corpus().forEach(add);
     if (window.SiagaIntro && window.SiagaIntro.corpus) window.SiagaIntro.corpus().forEach(add);
     // Teks lain yang tertulis langsung di kode (judul umpan balik, pesan gagal, dan lainnya).
-    for (const f of ['game.js', 'explain.js', 'intro.js']) {
+    for (const f of ['frontend/js/game.js', 'frontend/js/explain.js', 'frontend/js/intro.js']) {
       try {
         const src = await (await fetch(f, { cache: 'no-store' })).text();
         const re = /'((?:[^'\\\n]|\\.)*)'|`((?:[^`\\$]|\\.|\$(?!\{))*)`/g;

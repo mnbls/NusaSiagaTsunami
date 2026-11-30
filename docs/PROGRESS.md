@@ -42,6 +42,7 @@ Perbarui berkas ini setiap selesai satu pekerjaan: isi **Status sekarang**, tamb
 | 27 Nov 2026 | Upacara medali per pulau (nama pemain, medali jatuh ke leher, konfeti) dan film cerita penutup "Kisah [nama], Pahlawan Siaga" setelah misi terakhir. Modul baru `celebrate.js`. |
 | 27 Nov 2026 | Perbaikan: memuat ulang halaman saat masuk dengan akun tidak lagi menghapus progres di perangkat (keluar baru dianggap terjadi setelah Firebase selesai memeriksa login). Akun uji `razka` dibuat pemilik, diisi 39 dari 40 misi (sisa misi f10). |
 | 27 Nov 2026 | Film diubah menjadi kartun bersambung berdurasi sekitar 80 detik (waktu mengikuti jam, kamera mengikuti tokoh, zoom, langit pagi–senja–mendung, kilat cahaya) dengan rekap pribadi di akhir (`playSummary` di game.js). Medali punya latar tema per pulau (`THEMES` di celebrate.js). |
+| 30 Nov 2026 | Folder dikelompokkan: `frontend/` (css, js), `backend/` (Firebase), `assets/` (audio, vendor), `docs/`, `tools/`. `index.html` tetap di akar. |
 
 ## Berikutnya (usulan)
 

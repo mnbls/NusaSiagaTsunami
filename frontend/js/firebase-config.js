@@ -1,9 +1,9 @@
 /* Nusa Siaga — konfigurasi Firebase untuk login dan database online.
    Isi dengan konfigurasi dari Firebase Console > Project settings > Your apps > Web app.
    Konfigurasi web Firebase memang dipakai di browser dan bukan kata sandi rahasia;
-   yang menjaga data adalah aturan keamanan di firestore.rules.
+   yang menjaga data adalah aturan keamanan di backend/firestore.rules.
    Selama nilainya null, game tetap berjalan tanpa login (mode tamu, data di perangkat saja).
-   Panduan lengkap: SETUP-FIREBASE.md */
+   Panduan lengkap: docs/SETUP-FIREBASE.md */
 window.SIAGA_FIREBASE_CONFIG = {
   apiKey: 'AIzaSyArTuDgT4HTVQ2DviMZKCAAWdygygZ9Pl0',
   authDomain: 'nusa-siaga-bencanusa-siagana.firebaseapp.com',

@@ -1,28 +1,30 @@
 # Arsitektur Nusa Siaga
 
-Web statis: HTML, CSS, dan JavaScript biasa tanpa build. Semua logika permainan di `game.js` (satu IIFE).
+Web statis: HTML, CSS, dan JavaScript biasa tanpa build. Semua logika permainan di `frontend/js/game.js` (satu IIFE). Backend memakai Firebase (lihat `backend/README.md`).
+
+Folder: `frontend/` (css, js), `backend/` (aturan Firestore), `assets/` (audio, vendor), `docs/`, `tools/`. `index.html` tetap di akar.
 
 ## File
 
 | File | Isi |
 |---|---|
-| `index.html` | Kerangka halaman. Urutan skrip: `vendor/three.min.js` (cadangan CDN), `icons.js`, `intro.js`, `explain.js`, `music.js`, `audio/voice/manifest.js`, `firebase-config.js`, `game.js`, lalu `cloud.js` (module). |
-| `game.js` | Data pulau dan misi, mesin game, layar, simpanan, suara, tes, laporan, profil, akun online. |
-| `style.css` | Seluruh tampilan. |
-| `icons.js` | Ikon dan ilustrasi SVG (`window.SiagaIcons`: `svg`, `image`, `art`). |
-| `intro.js` | Cerita pembuka 3D (Three.js r128), 9 adegan (`window.SiagaIntro`). |
-| `explain.js` | Animasi penjelasan di awal tiap pulau (`window.SiagaExplain`, data di `ISLAND_DATA`). |
-| `celebrate.js` | Perayaan: `medal()` upacara medali pulau, `medal()` memakai `THEMES` per pulau; `movie()` film kartun bersambung: satu dunia SVG x 0–2900, garis waktu `KID_X`/`MOM_X`/`DAD_X`, `camAt()`, `frame(t)` tiap requestAnimationFrame, waktu dari jam (`base`, `baseWall`), rekap `recapSvg()` mulai `T_RECAP` (SVG, gaya berawalan `.cel-` dan `.cm-` di style.css). `window.SiagaCelebrate`. |
-| `music.js` | Musik latar Web Audio (`window.SiagaMusic`: `play`, `stop`, `mood`). |
-| `cloud.js` | Firebase Auth + Firestore (`window.SiagaCloud`, event `siaga-cloud`). |
-| `firebase-config.js` | Konfigurasi web Firebase (publik, bukan rahasia). |
-| `firestore.rules` | Aturan keamanan Firestore (sudah diterbitkan di Console). |
-| `audio/voice/manifest.js` | Daftar MP3 suara Tuti. Saat ini kosong, jadi game memakai suara browser. |
+| `index.html` | Kerangka halaman. Urutan skrip: `assets/vendor/three.min.js` (cadangan CDN), lalu dari `frontend/js/`: `icons.js`, `intro.js`, `explain.js`, `music.js`, `celebrate.js`, `assets/audio/voice/manifest.js`, `firebase-config.js`, `game.js`, lalu `cloud.js` (module). Semua css/js memakai `?v=` (ganti lewat `tools/bump-version.js`). |
+| `frontend/js/game.js` | Data pulau dan misi, mesin game, layar, simpanan, suara, tes, laporan, profil, akun online. |
+| `frontend/css/style.css` | Seluruh tampilan. |
+| `frontend/js/icons.js` | Ikon dan ilustrasi SVG (`window.SiagaIcons`: `svg`, `image`, `art`). |
+| `frontend/js/intro.js` | Cerita pembuka 3D (Three.js r128), 9 adegan (`window.SiagaIntro`). |
+| `frontend/js/explain.js` | Animasi penjelasan di awal tiap pulau (`window.SiagaExplain`, data di `ISLAND_DATA`). |
+| `frontend/js/celebrate.js` | Perayaan: `medal()` upacara medali pulau, `medal()` memakai `THEMES` per pulau; `movie()` film kartun bersambung: satu dunia SVG x 0–2900, garis waktu `KID_X`/`MOM_X`/`DAD_X`, `camAt()`, `frame(t)` tiap requestAnimationFrame, waktu dari jam (`base`, `baseWall`), rekap `recapSvg()` mulai `T_RECAP` (SVG, gaya berawalan `.cel-` dan `.cm-` di frontend/css/style.css). `window.SiagaCelebrate`. |
+| `frontend/js/music.js` | Musik latar Web Audio (`window.SiagaMusic`: `play`, `stop`, `mood`). |
+| `frontend/js/cloud.js` | Firebase Auth + Firestore (`window.SiagaCloud`, event `siaga-cloud`). |
+| `frontend/js/firebase-config.js` | Konfigurasi web Firebase (publik, bukan rahasia). |
+| `backend/firestore.rules` | Aturan keamanan Firestore (sudah diterbitkan di Console). |
+| `assets/audio/voice/manifest.js` | Daftar MP3 suara Tuti. Saat ini kosong, jadi game memakai suara browser. |
 | `tools/make-voice.mjs` | Pembuat MP3 suara AI (Azure atau Google). Butuh kunci API; belum dipakai. |
 
 ## Peta `game.js`
 
-Cari penanda dengan Grep, misalnya `Grep "Mesin simulasi" game.js`.
+Cari penanda dengan Grep, misalnya `Grep "Mesin simulasi" frontend/js/game.js`.
 
 | Penanda / nama | Isi |
 |---|---|

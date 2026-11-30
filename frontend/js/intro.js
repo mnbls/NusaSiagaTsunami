@@ -1,4 +1,4 @@
-/* Nusa Siaga — cerita pembuka dengan dunia 3D kartun (Three.js r128).
+-/* Nusa Siaga — cerita pembuka dengan dunia 3D kartun (Three.js r128).
    Isi cerita diambil dari materi "Tsunami Awareness: Understanding, Preparing, and Staying Safe". */
 (() => {
   'use strict';

@@ -5,7 +5,7 @@ Nusa Siaga memakai **Firebase** dari Google:
 - **Firebase Authentication** untuk login dengan **Google** atau **email dan kata sandi**.
 - **Cloud Firestore** sebagai database. Papan peringkat memakai pembaruan *realtime*, jadi bintang pemain lain langsung muncul tanpa memuat ulang halaman.
 
-Selama `firebase-config.js` belum diisi, game tetap berjalan dalam **mode tamu**: progres hanya tersimpan di perangkat dan papan peringkat memakai tokoh latihan.
+Selama `frontend/js/firebase-config.js` belum diisi, game tetap berjalan dalam **mode tamu**: progres hanya tersimpan di perangkat dan papan peringkat memakai tokoh latihan.
 
 Paket gratis Firebase (Spark) cukup untuk tugas kuliah dan uji coba satu kelas. Cek batas terbarunya di https://firebase.google.com/pricing.
 
@@ -20,7 +20,7 @@ Paket gratis Firebase (Spark) cukup untuk tugas kuliah dan uji coba satu kelas. 
 1. Di halaman proyek, pilih ikon **Web** (`</>`).
 2. Isi nama aplikasi, misalnya `Nusa Siaga`. *Firebase Hosting* tidak perlu dicentang karena game ini sudah di GitHub Pages.
 3. Firebase menampilkan objek `firebaseConfig`. Salin nilai `apiKey`, `authDomain`, `projectId`, dan `appId`.
-4. Buka `firebase-config.js` di folder game, lalu ganti `null` dengan konfigurasi itu:
+4. Buka `frontend/js/firebase-config.js` di folder game, lalu ganti `null` dengan konfigurasi itu:
 
 ```js
 window.SIAGA_FIREBASE_CONFIG = {
@@ -48,7 +48,7 @@ Konfigurasi web ini memang dirancang untuk dipakai di browser dan boleh ikut di-
 1. Menu **Build > Firestore Database > Create database**.
 2. Pilih lokasi yang dekat, misalnya `asia-southeast2 (Jakarta)`. Lokasi tidak bisa diubah setelah dibuat.
 3. Pilih **Start in production mode**.
-4. Buka tab **Rules**, hapus isinya, tempel seluruh isi berkas `firestore.rules` dari folder game, lalu tekan **Publish**.
+4. Buka tab **Rules**, hapus isinya, tempel seluruh isi berkas `backend/firestore.rules` dari folder game, lalu tekan **Publish**.
 
 Aturan itu mengatur:
 

@@ -1,7 +1,7 @@
 # Katalog misi
 
 Setiap pulau menampilkan **5 misi**: 8 pulau × 5 = **40 misi**, maksimal **120 bintang**.
-Misi lain tetap ada di `game.js` tetapi disembunyikan lewat `HIDDEN_LEVELS`. Untuk menampilkannya lagi, hapus id-nya dari set itu.
+Misi lain tetap ada di `frontend/js/game.js` tetapi disembunyikan lewat `HIDDEN_LEVELS`. Untuk menampilkannya lagi, hapus id-nya dari set itu.
 
 Pemilihan mengutamakan game interaktif. Kuis hanya dua: Kisah Smong (Pulau Sejarah) dan ujian penutup di Pulau Juara.
 

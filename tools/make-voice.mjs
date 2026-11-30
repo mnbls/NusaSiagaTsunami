@@ -14,7 +14,7 @@
 //        Menjalankan game di http://localhost:5175. Buka alamat itu, lalu di konsol browser jalankan
 //        SiagaVoice.exportCorpus()  -> daftar semua kalimat Tuti tersimpan di tools/voice-corpus.json.
 //   4. node tools/make-voice.mjs build [--voice NAMA] [--pitch +8%] [--rate +4%] [--prune]
-//        Membuat MP3 untuk setiap kalimat yang belum punya file, lalu memperbarui audio/voice/manifest.js.
+//        Membuat MP3 untuk setiap kalimat yang belum punya file, lalu memperbarui assets/audio/voice/manifest.js.
 //        Bisa diulang kapan saja: kalimat yang sudah punya MP3 dilewati, jadi kuota tidak terbuang.
 //        Kalau suara, nada, atau tempo diganti, semua MP3 dibuat ulang.
 
@@ -27,7 +27,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const AZURE_FILE = path.join(ROOT, 'tools', 'azure-speech.txt');
 const GOOGLE_FILE = path.join(ROOT, 'tools', 'tts-key.txt');
 const CORPUS = path.join(ROOT, 'tools', 'voice-corpus.json');
-const OUT_DIR = path.join(ROOT, 'audio', 'voice');
+const OUT_DIR = path.join(ROOT, 'assets', 'audio', 'voice');
 const SAMPLE_DIR = path.join(ROOT, 'tools', 'voice-samples');
 const MANIFEST = path.join(OUT_DIR, 'manifest.js');
 
@@ -211,7 +211,7 @@ async function build() {
     writeManifest(m);
     console.log(`\n${removed} MP3 lama dihapus.`);
   }
-  console.log(`\nSelesai: ${done - failed} dibuat, ${failed} gagal. Manifest: audio/voice/manifest.js`);
+  console.log(`\nSelesai: ${done - failed} dibuat, ${failed} gagal. Manifest: assets/audio/voice/manifest.js`);
 }
 
 function serve() {

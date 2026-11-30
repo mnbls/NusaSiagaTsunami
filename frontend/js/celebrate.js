@@ -3,7 +3,7 @@
       nama pemain muncul huruf demi huruf, dan konfeti turun.
    2. movie(): film kartun bersambung setelah misi terakhir (Pulau Juara tuntas). Kamera mengikuti tokoh dari
       pantai ke desa lalu ke bukit (gempa, air surut, sirene, lari, ombak, pemulihan), ditutup rekap hasil main pemain.
-   Tanpa pustaka tambahan: SVG + animasi CSS (gaya di style.css, awalan .cel- dan .cm-).
+   Tanpa pustaka tambahan: SVG + animasi CSS (gaya di frontend/css/style.css, awalan .cel- dan .cm-).
    game.js memanggil lewat window.SiagaCelebrate. */
 (function () {
   'use strict';

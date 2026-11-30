@@ -5,8 +5,8 @@ const file = require('path').join(__dirname, '..', 'index.html');
 const V = process.argv[2] || new Date().toISOString().slice(0, 16).replace(/[-T:]/g, '');
 let h = fs.readFileSync(file, 'utf8');
 let n = 0;
-h = h.replace(/(href|src)="((?:style\.css|[\w/-]+\.js))(\?v=[^"]*)?"/g, (m, attr, path) => {
-  if (/^https?:/.test(path) || path.startsWith('vendor/')) return m;
+h = h.replace(/(href|src)="([\w/.-]+\.(?:css|js))(\?v=[^"]*)?"/g, (m, attr, path) => {
+  if (/^https?:/.test(path) || path.includes('vendor/')) return m;
   n++;
   return `${attr}="${path}?v=${V}"`;
 });
