@@ -25,7 +25,8 @@ Struktur: `index.html` di akar, `frontend/css` dan `frontend/js` (kode browser),
 
 ## Menjalankan dan menguji
 
-- Server lokal: `node <scratchpad>/serve.js "D:/semester 3/game-mitigasi-tsunami" 5174`, atau konfigurasi `nusa-siaga` di `D:/semester 3/.claude/launch.json`.
+- Server lokal: `node tools/serve.js . 5174` dari akar repo, atau konfigurasi `nusa-siaga` di `.claude/launch.json`.
+- Gambar pratinjau link `assets/og-image.png` dibuat dari `tools/og-image.html` (screenshot 1200×630).
 - Untuk uji terpisah dari data pemain, buka `http://127.0.0.1:5174` (localStorage berbeda dengan `localhost`).
 - Cek sintaks cepat: `node --check frontend/js/game.js`.
 - Simpanan pemain: localStorage `siaga-tsunami-v1` (lihat ARCHITECTURE.md).
