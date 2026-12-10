@@ -78,7 +78,7 @@ game-mitigasi-tsunami/
 │  └─ README.md            Penjelasan layanan, koleksi data, dan cara mengelola akun
 ├─ assets/
 │  ├─ og-image.png         Gambar pratinjau saat link dibagikan (1200×630)
-│  ├─ audio/voice/         MP3 suara Tuti (belum diisi) dan manifest.js daftarnya
+│  ├─ audio/voice/         1.083 MP3 suara Tuti (64 kbps, sekitar 33 MB) dan manifest.js daftarnya
 │  └─ vendor/              Pustaka luar opsional (three.min.js untuk main tanpa internet)
 ├─ docs/                   PROGRESS, ARCHITECTURE, LEVELS, SETUP-FIREBASE
 └─ tools/                  bump-version.js (penanda versi), make-voice.mjs (pembuat suara AI)
@@ -86,7 +86,7 @@ game-mitigasi-tsunami/
 
 ## Suara Tuti (suara AI)
 
-Tuti membacakan teks dari file MP3 suara AI yang lebih manusiawi (Azure AI Speech, suara Gadis Neural dengan nada sedikit dinaikkan supaya ceria). Kalimat yang belum punya MP3 (misalnya yang memuat nama pemain) dibacakan suara bawaan browser.
+Tuti membacakan teks dari file MP3 suara AI ceria berbahasa Indonesia (1.083 kalimat, 64 kbps, dibuat tanpa Azure/Google). Kalimat yang belum punya MP3 (misalnya yang memuat nama pemain) dibacakan suara bawaan browser. Langkah di bawah ini cara membuat ulang suaranya lewat Azure/Google bila suatu saat ingin diganti:
 
 1. Buat resource **Speech** (tier Free F0) di Azure, lalu simpan di `tools/azure-speech.txt`: baris 1 KEY 1, baris 2 region (misalnya `southeastasia`). Berkas ini diabaikan git. Sebagai alternatif, kunci Google Cloud Text-to-Speech bisa disimpan di `tools/tts-key.txt`.
 2. `node tools/make-voice.mjs sample` membuat contoh beberapa gaya suara di `tools/voice-samples/` untuk dipilih.

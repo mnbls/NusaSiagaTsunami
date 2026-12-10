@@ -2,11 +2,11 @@
 
 Perbarui berkas ini setiap selesai satu pekerjaan: isi **Status sekarang**, tambah baris di **Riwayat**, dan rapikan **Berikutnya**.
 
-## Status sekarang (24 November 2026, diperbarui)
+## Status sekarang (10 Desember 2026, diperbarui)
 
 - 8 pulau, masing-masing menampilkan 5 misi (40 misi, 120 bintang). 37 misi lain disembunyikan, tidak dihapus. Lihat `docs/LEVELS.md`.
 - Pemain wajib membuat akun **username + kata sandi** sebelum masuk peta dan bermain misi. Login Google dimatikan (kodenya disimpan, `AUTH_GOOGLE = false`). Papan peringkat online realtime aktif lewat Firebase.
-- Suara Tuti memakai suara bawaan browser: Google Bahasa Indonesia di Chrome, Gadis Natural di Edge. Jalur MP3 suara AI sudah ada tetapi belum diisi.
+- Suara Tuti memakai MP3 suara AI ceria berbahasa Indonesia: 1.083 kalimat di `assets/audio/voice/` (64 kbps, total sekitar 33 MB), daftarnya di `manifest.js`. Kalimat yang belum punya MP3 (misalnya yang memuat nama pemain) dibacakan suara bawaan browser sebagai cadangan.
 - Situs: https://mnbls.github.io/NusaSiagaTsunami/
 
 ## Fitur yang sudah jadi
@@ -25,7 +25,7 @@ Perbarui berkas ini setiap selesai satu pekerjaan: isi **Status sekarang**, tamb
 ## Keputusan penting
 
 - **Database**: Firebase (Spark, gratis). Proyek `nusa-siaga-bencanusa-siagana`. ID proyek tidak bisa diganti; nama tampilan boleh diganti di Project settings.
-- **Suara AI**: dibatalkan pemilik (tidak punya kartu kredit untuk Google Cloud; pendaftaran Azure for Students tidak dilanjutkan). Game tetap memakai suara browser.
+- **Suara AI**: jalur Azure/Google tidak dilanjutkan (tidak punya kartu kredit untuk Google Cloud; pendaftaran Azure for Students tidak dilanjutkan), tetapi MP3 suara Tuti akhirnya dibuat tanpa kedua layanan itu pada 10 Des 2026. Suara browser tetap jadi cadangan.
 - **Aplikasi Android**: dibatalkan pemilik. Tidak ada file Android di repo.
 - **Jumlah misi**: 5 per pulau, utamakan game interaktif, kuis dibatasi. Misi lain disembunyikan lewat `HIDDEN_LEVELS`.
 
@@ -43,6 +43,7 @@ Perbarui berkas ini setiap selesai satu pekerjaan: isi **Status sekarang**, tamb
 | 27 Nov 2026 | Perbaikan: memuat ulang halaman saat masuk dengan akun tidak lagi menghapus progres di perangkat (keluar baru dianggap terjadi setelah Firebase selesai memeriksa login). Akun uji `razka` dibuat pemilik, diisi 39 dari 40 misi (sisa misi f10). |
 | 27 Nov 2026 | Film diubah menjadi kartun bersambung berdurasi sekitar 80 detik (waktu mengikuti jam, kamera mengikuti tokoh, zoom, langit pagi–senja–mendung, kilat cahaya) dengan rekap pribadi di akhir (`playSummary` di game.js). Medali punya latar tema per pulau (`THEMES` di celebrate.js). |
 | 30 Nov 2026 | Folder dikelompokkan: `frontend/` (css, js), `backend/` (Firebase), `assets/` (audio, vendor), `docs/`, `tools/`. `index.html` tetap di akar. |
+| 10 Des 2026 | Suara Tuti diisi: 1.083 MP3 kalimat (suara ceria berbahasa Indonesia, 64 kbps mono, total sekitar 33 MB) di `assets/audio/voice/` dan `manifest.js` diperbarui, tanpa Azure/Google. Daftar kalimat di `tools/voice-corpus.json`. Penanda versi di `index.html` dinaikkan supaya browser mengambil manifest terbaru. |
 
 ## Berikutnya (usulan)
 
@@ -50,5 +51,5 @@ Perbarui berkas ini setiap selesai satu pekerjaan: isi **Status sekarang**, tamb
 - Laporan Kelas memakai profil di satu perangkat; dengan akun wajib, laporan kelas sebaiknya diambil dari Firestore (perlu akun guru dan aturan baca khusus).
 - Tombol **Usia 9–10 tahun** di beranda sekarang tidak berpengaruh: satu-satunya soal yang disaringnya ada di misi b5 (disembunyikan). Putuskan: sembunyikan tombolnya, atau terapkan ke misi yang tampil.
 - Tambah game interaktif baru untuk pulau yang masih banyak kartu, misalnya simulasi evakuasi berwaktu di Pulau Pulih.
-- Bila suatu saat ada akun Azure atau Google Cloud: jalankan `tools/make-voice.mjs` (langkah di README) untuk suara AI.
+- Bila teks game berubah: buat ulang MP3 kalimat baru dan perbarui `manifest.js`, lalu jalankan `node tools/bump-version.js` sebelum push.
 - Uji coba dengan anak kelas 4–6 lalu catat misi yang paling sering gagal (lihat Laporan Kelas).
