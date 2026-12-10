@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nusa-siaga-tsunami.vercel.app/sitemap.xml

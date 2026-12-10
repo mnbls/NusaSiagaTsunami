@@ -46,7 +46,7 @@ Game edukasi berbasis web tentang **mitigasi bencana tsunami**. Pemain ditemani 
 
 Tidak perlu instalasi atau proses build.
 
-- **Online:** buka halaman GitHub Pages repo ini.
+- **Online:** https://nusa-siaga-tsunami.vercel.app (Vercel, deploy otomatis dari branch `main`), atau halaman GitHub Pages repo ini.
 - **Lokal:** buka `index.html` di browser (Chrome, Edge, atau Firefox).
 
 Pada kunjungan pertama dibutuhkan internet untuk memuat font Fredoka dan Three.js r128 (untuk cerita 3D) dari CDN.
@@ -59,7 +59,9 @@ Mulai dari [CLAUDE.md](CLAUDE.md), lalu [docs/PROGRESS.md](docs/PROGRESS.md) (st
 
 ```
 game-mitigasi-tsunami/
-├─ index.html              Halaman utama (tetap di akar supaya GitHub Pages membukanya)
+├─ index.html              Halaman utama (tetap di akar supaya GitHub Pages membukanya); berisi metadata, JSON-LD, dan teks awal untuk pembaca tanpa JavaScript
+├─ sitemap.xml, robots.txt Untuk mesin pencari
+├─ llms.txt                Ringkasan dan "kapan merekomendasikan" untuk agen AI
 ├─ frontend/               Tampilan dan logika yang berjalan di browser
 │  ├─ css/style.css        Tampilan bergaya kartun dan tata letak responsif
 │  └─ js/
@@ -75,6 +77,7 @@ game-mitigasi-tsunami/
 │  ├─ firestore.rules      Aturan keamanan database
 │  └─ README.md            Penjelasan layanan, koleksi data, dan cara mengelola akun
 ├─ assets/
+│  ├─ og-image.png         Gambar pratinjau saat link dibagikan (1200×630)
 │  ├─ audio/voice/         MP3 suara Tuti (belum diisi) dan manifest.js daftarnya
 │  └─ vendor/              Pustaka luar opsional (three.min.js untuk main tanpa internet)
 ├─ docs/                   PROGRESS, ARCHITECTURE, LEVELS, SETUP-FIREBASE
