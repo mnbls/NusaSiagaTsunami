@@ -5094,6 +5094,17 @@
 
   // Antrean bicara: setiap kalimat diputar bergantian, MP3 dulu, suara browser bila MP3 tidak ada.
   let sayQueue = [], sayBusy = false, sayToken = 0, sayAudio = null;
+  const sayCache = new Map(); // kunci -> Audio yang sudah dimuat duluan, supaya antar kalimat tidak ada jeda unduh
+  function preloadSay(s) {
+    if (!s) return;
+    const key = voiceKey(s);
+    if (!voiceFiles()[key] || sayCache.has(key)) return;
+    const a = new Audio();
+    a.preload = 'auto';
+    a.src = VOICE_DIR + key + '.mp3';
+    sayCache.set(key, a);
+    if (sayCache.size > 24) sayCache.delete(sayCache.keys().next().value);
+  }
   function sayNext() {
     const s = sayQueue.shift();
     if (!s) { sayBusy = false; return; }
@@ -5102,13 +5113,17 @@
     const done = () => { if (token === sayToken) sayNext(); };
     const key = voiceKey(s);
     if (voiceFiles()[key]) {
-      const a = new Audio(VOICE_DIR + key + '.mp3');
+      const a = sayCache.get(key) || new Audio(VOICE_DIR + key + '.mp3');
+      sayCache.delete(key);
       sayAudio = a;
       a.onended = done;
       a.onerror = () => { if (token === sayToken) synth(s, done); };
+      // Muat kalimat berikutnya selagi yang ini diputar, jadi sambungannya mulus.
+      preloadSay(sayQueue[0]); preloadSay(sayQueue[1]);
       a.play().catch(() => { if (token === sayToken) synth(s, done); });
     } else {
       if (isDevHost) voiceMisses.add(s);
+      preloadSay(sayQueue[0]);
       synth(s, done);
     }
   }
@@ -5146,6 +5161,7 @@
     if (!activated) { pendingSay = textToSay; return; }
     if (!queue) stopSpeech();
     sayQueue.push(...sentencesOf(textToSay));
+    preloadSay(sayQueue[0]); preloadSay(sayQueue[1]);
     if (!sayBusy) sayNext();
   }
   // Suara otomatis hanya jika pengaturan "Tuti bicara" menyala.
