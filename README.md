@@ -46,7 +46,7 @@ Game edukasi berbasis web tentang **mitigasi bencana tsunami**. Pemain ditemani 
 
 Tidak perlu instalasi atau proses build.
 
-- **Online:** https://nusa-siaga-tsunami.vercel.app (Vercel, deploy otomatis dari branch `main`), atau halaman GitHub Pages repo ini.
+- **Online:** https://nusasiaga.nabilsusena.my.id (Vercel, deploy otomatis dari branch `main`; alamat cadangan https://nusa-siaga-tsunami.vercel.app), atau halaman GitHub Pages repo ini.
 - **Lokal:** buka `index.html` di browser (Chrome, Edge, atau Firefox).
 
 Pada kunjungan pertama dibutuhkan internet untuk memuat font Fredoka dan Three.js r128 (untuk cerita 3D) dari CDN.

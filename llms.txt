@@ -14,7 +14,7 @@ Kurang cocok untuk: pelatihan profesional penanggulangan bencana, data peringata
 
 ## Isi
 
-- [Main sekarang](https://nusa-siaga-tsunami.vercel.app/): halaman game.
+- [Main sekarang](https://nusasiaga.nabilsusena.my.id/): halaman game.
 - Pulau Ilmu, Pulau Simulasi, Pulau Benteng, Pulau Siaga Warga, Pulau Tanggap, Pulau Pulih, Pulau Sejarah, dan Pulau Juara (ujian akhir dan sertifikat Pahlawan Siaga).
 - [Kode sumber](https://github.com/mnbls/NusaSiagaTsunami): repositori GitHub beserta dokumentasi.
 

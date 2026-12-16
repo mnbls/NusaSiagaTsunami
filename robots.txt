@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nusa-siaga-tsunami.vercel.app/sitemap.xml
+Sitemap: https://nusasiaga.nabilsusena.my.id/sitemap.xml
