@@ -5845,10 +5845,13 @@
   const checkingLogin = () => cloudOn() && !cloud().state.ready && (store.current || '').startsWith('g_');
   const needAccount = () => REQUIRE_ACCOUNT && cloudOn() && !accountActive() && !checkingLogin();
 
+  // Nama di papan peringkat selalu username, bukan nama yang ditulis anak untuk tes atau sertifikat.
+  const publicName = name => USERNAME_RE.test(name) ? name : 'pemain';
+  const myPublicName = () => publicName(usernameOf(cloudOn() && cloud().user && cloud().user.email));
   function cloudPayload() {
     const p = store.profiles[store.current];
     return {
-      name: (p.name || 'Pemain').trim().slice(0, 40) || 'Pemain', cls: (p.cls || '').slice(0, 20), stars: starsSum(p),
+      name: myPublicName(), stars: starsSum(p),
       done: LEVELS.filter(lv => (p.stars[lv.id] || 0) > 0).length,
       progress: { name: p.name, cls: p.cls, stars: p.stars, explained: p.explained, stats: p.stats, tests: p.tests }
     };
@@ -5963,15 +5966,17 @@
   function onlineBoardHtml() {
     const c = cloud();
     const me = c.user && c.user.uid;
-    const rows = c.board.slice(0, 20);
-    const inBoard = rows.some(r => r.uid === me);
+    // Yang ditampilkan hanya username dan bintang. Baris lama yang masih memuat nama asli tampil sebagai "pemain".
+    const rows = (c.board || []).slice(0, 20).map(r => ({ name: publicName(r.name), stars: r.stars, me: r.uid === me }));
+    const inBoard = rows.some(r => r.me);
     const mineActive = me && store.current === cloudId(me);
     return `<div class="leader">
-      <p>${!c.user ? 'Masuk ke akunmu supaya namamu ikut tampil di sini.'
+      <p>${!c.state.ready ? 'Memeriksa akunmu...'
+        : !c.user ? 'Masuk ke akunmu untuk melihat papan peringkat.'
         : !mineActive ? 'Kamu sedang bermain tanpa akun. Masuk ke akunmu supaya bintangmu ikut tercatat.'
-        : inBoard ? 'Bintangmu langsung terlihat oleh semua pemain.' : 'Kumpulkan bintang untuk masuk 20 besar!'} <span class="live-dot">langsung</span></p>
-      ${rows.length ? `<ol>${rows.map((r, i) => leaderRow({ ...r, me: r.uid === me }, i + 1)).join('')}</ol>` : '<p class="muted-note">Belum ada pemain. Jadilah yang pertama!</p>'}
-      ${mineActive && !inBoard && starsSum(store.profiles[store.current]) > 0 ? `<ol>${leaderRow({ name: save.name, cls: save.cls, stars: totalStars(), me: true }, '-')}</ol>` : ''}
+        : inBoard ? 'Pemain lain hanya melihat username dan bintangmu.' : 'Kumpulkan bintang untuk masuk 20 besar!'} <span class="live-dot">langsung</span></p>
+      ${!c.user ? '' : rows.length ? `<ol>${rows.map((r, i) => leaderRow(r, i + 1)).join('')}</ol>` : `<p class="muted-note">${c.board ? 'Belum ada pemain. Jadilah yang pertama!' : 'Memuat papan peringkat...'}</p>`}
+      ${mineActive && !inBoard && starsSum(store.profiles[store.current]) > 0 ? `<ol>${leaderRow({ name: myPublicName(), stars: totalStars(), me: true }, '-')}</ol>` : ''}
     </div>`;
   }
 
@@ -5997,7 +6002,8 @@
         <button type="button" role="tab" data-mode="daftar" aria-selected="${daftar}">Daftar</button>
       </div>
       <form id="emailForm" class="acct-form">
-        <label class="field">Username<input id="acUser" maxlength="20" required autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="contoh: budi_5a"></label>
+        <label class="field">Username<input id="acUser" maxlength="20" required autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="contoh: penyu_biru7"${daftar ? ' aria-describedby="acSeen"' : ''}></label>
+        ${daftar ? '<p class="acct-hint near" id="acSeen">Pemain lain bisa melihat username ini. Jangan pakai nama lengkapmu, ya!</p>' : ''}
         ${daftar ? '<label class="field">Kelas<input id="acCls" maxlength="20" autocomplete="off" placeholder="contoh: 5A"></label>' : ''}
         <label class="field">Kata sandi<input id="acPass" type="password" minlength="6" required autocomplete="${daftar ? 'new-password' : 'current-password'}"></label>
         ${daftar ? '<label class="field">Ulangi kata sandi<input id="acPass2" type="password" minlength="6" required autocomplete="new-password"></label>' : ''}

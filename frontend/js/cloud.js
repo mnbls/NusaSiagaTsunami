@@ -2,14 +2,16 @@
    Login: Firebase Authentication (Google atau email + kata sandi).
    Database: Cloud Firestore.
      users/{uid}        progres pribadi (bintang, statistik, tes); hanya pemiliknya yang bisa membaca dan menulis.
-     leaderboard/{uid}  nama tampilan, kelas, bintang, misi tuntas; semua orang bisa membaca (papan peringkat).
+     leaderboard/{uid}  username, bintang, misi tuntas; hanya bisa dibaca pemain yang sudah masuk (papan peringkat).
+                        Nama asli dan kelas anak tidak pernah ditulis ke sini, hanya ke users/{uid}.
    Papan peringkat memakai onSnapshot, jadi berubah langsung (realtime) saat pemain lain mendapat bintang.
    game.js berkomunikasi lewat window.SiagaCloud dan event 'siaga-cloud'. */
 
 const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
 const cfg = window.SIAGA_FIREBASE_CONFIG;
 
-const state = { enabled: false, ready: false, user: null, board: [], error: '', saving: false, lastSaved: 0 };
+// board: null selama papan peringkat belum dimuat.
+const state = { enabled: false, ready: false, user: null, board: null, error: '', saving: false, lastSaved: 0 };
 const emit = type => window.dispatchEvent(new CustomEvent('siaga-cloud', { detail: { type } }));
 const off = () => Promise.reject(new Error('Login online belum diaktifkan.'));
 
@@ -63,18 +65,26 @@ if (cfg && cfg.apiKey && cfg.projectId) {
     const db = F.getFirestore(app);
     state.enabled = true;
 
+    // Papan peringkat realtime: 20 pemain dengan bintang terbanyak. Hanya didengarkan selama ada yang masuk,
+    // karena aturan keamanan menolak pembaca tanpa akun.
+    let stopBoard = null;
+    const watchBoard = on => {
+      if (stopBoard) stopBoard();
+      stopBoard = null;
+      state.board = null;
+      if (on) stopBoard = F.onSnapshot(
+        F.query(F.collection(db, 'leaderboard'), F.orderBy('stars', 'desc'), F.limit(20)),
+        snap => { state.board = snap.docs.map(d => ({ uid: d.id, ...d.data() })); emit('board'); },
+        err => { state.error = api.errorText(err); emit('error'); }
+      );
+    };
+
     A.onAuthStateChanged(auth, u => {
       state.user = u ? { uid: u.uid, name: u.displayName || (u.email || '').split('@')[0], email: u.email || '' } : null;
       state.ready = true;
+      watchBoard(!!u);
       emit('auth');
     });
-
-    // Papan peringkat realtime: 20 pemain dengan bintang terbanyak.
-    F.onSnapshot(
-      F.query(F.collection(db, 'leaderboard'), F.orderBy('stars', 'desc'), F.limit(20)),
-      snap => { state.board = snap.docs.map(d => ({ uid: d.id, ...d.data() })); emit('board'); },
-      err => { state.error = api.errorText(err); emit('error'); }
-    );
 
     api.signInGoogle = () => A.signInWithPopup(auth, new A.GoogleAuthProvider());
     api.signInEmail = (email, pass) => A.signInWithEmailAndPassword(auth, email, pass);
@@ -113,8 +123,9 @@ if (cfg && cfg.apiKey && cfg.projectId) {
       emit('saving');
       try {
         await F.setDoc(F.doc(db, 'users', u.uid), { ...d.progress, updatedAt: F.serverTimestamp() });
+        // cls sengaja kosong: kelas anak tidak dikirim, tetapi aturan keamanan yang lama mewajibkan kolomnya ada.
         await F.setDoc(F.doc(db, 'leaderboard', u.uid), {
-          name: d.name, cls: d.cls, stars: d.stars, done: d.done, updatedAt: F.serverTimestamp()
+          name: d.name, cls: '', stars: d.stars, done: d.done, updatedAt: F.serverTimestamp()
         });
         state.lastSaved = Date.now();
         state.error = '';

@@ -5,7 +5,7 @@ Nusa Siaga tidak punya server sendiri. Bagian backend memakai **Firebase** (pake
 | Layanan | Fungsi |
 |---|---|
 | Firebase Authentication | Akun pemain dengan username + kata sandi (disimpan sebagai `username@pemain.nusasiaga.id`). Login Google aktif di Console tetapi tombolnya disembunyikan di game. |
-| Cloud Firestore (lokasi Jakarta) | `users/{uid}`: progres pribadi (bintang, statistik, tes). `leaderboard/{uid}`: nama, kelas, bintang, misi tuntas untuk Papan Peringkat Online. |
+| Cloud Firestore (lokasi Jakarta) | `users/{uid}`: progres pribadi (bintang, statistik, tes). `leaderboard/{uid}`: username, bintang, misi tuntas untuk Papan Peringkat Online. Hanya bisa dibaca pemain yang sudah masuk, tanpa nama asli dan kelas. |
 
 ## Isi folder
 

@@ -444,6 +444,7 @@ body[data-screen="result"] { background: var(--sea-4); }
 .acct-form { display: grid; gap: 14px; margin-top: 18px; }
 .g-logo { flex: none; width: 24px; height: 24px; }
 .acct-hint { margin: 0; font-size: var(--t-s); color: var(--ink-2); }
+.acct-hint.near { margin-top: -8px; }
 .acct-who { display: flex; align-items: center; gap: 14px; }
 .acct-who small { display: block; font-size: var(--t-s); color: var(--ink-2); }
 .profile-list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }

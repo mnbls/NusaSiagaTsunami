@@ -87,4 +87,4 @@ localStorage `siaga-tsunami-v1`:
 ## Firebase
 
 Proyek `nusa-siaga-bencanusa-siagana` (paket Spark gratis). Auth Email/Password dipakai untuk username: `username@pemain.nusasiaga.id` (alamat buatan, tidak pernah dikirimi email). Google masih aktif di Console tetapi tombolnya disembunyikan (`AUTH_GOOGLE`). Akun wajib diatur `REQUIRE_ACCOUNT`; penjaganya `needAccount()` di `showMap`, `startLevel`, dan tombol Main. Firestore lokasi Jakarta:
-`users/{uid}` progres pribadi, `leaderboard/{uid}` nama, kelas, bintang, misi tuntas. Domain yang diizinkan: `localhost`, `mnbls.github.io`.
+`users/{uid}` progres pribadi (termasuk nama asli dan kelas), `leaderboard/{uid}` username, bintang, misi tuntas; hanya dibaca pemain yang sudah masuk, dan `cloud.js` baru mendengarkannya setelah login. Kolom `cls` di papan selalu kosong; kolomnya dipertahankan supaya kode diterima aturan lama dan baru. Domain yang diizinkan: `localhost`, `mnbls.github.io`.
