@@ -2,20 +2,22 @@
 
 Perbarui berkas ini setiap selesai satu pekerjaan: isi **Status sekarang**, tambah baris di **Riwayat**, dan rapikan **Berikutnya**.
 
-## Status sekarang (10 Desember 2026, diperbarui)
+## Status sekarang (23 Desember 2026)
 
 - 8 pulau, masing-masing menampilkan 5 misi (40 misi, 120 bintang). 37 misi lain disembunyikan, tidak dihapus. Lihat `docs/LEVELS.md`.
 - Pemain wajib membuat akun **username + kata sandi** sebelum masuk peta dan bermain misi. Login Google dimatikan (kodenya disimpan, `AUTH_GOOGLE = false`). Papan peringkat online realtime aktif lewat Firebase.
 - Suara Tuti memakai MP3 suara AI ceria berbahasa Indonesia: 1.083 kalimat di `assets/audio/voice/` (64 kbps, total sekitar 33 MB), daftarnya di `manifest.js`. Kalimat yang belum punya MP3 (misalnya yang memuat nama pemain) dibacakan suara bawaan browser sebagai cadangan.
-- Situs: https://mnbls.github.io/NusaSiagaTsunami/
+- Tampilan seluruh layar dirancang ulang di branch `redesign-ui`. Situs baru berubah setelah branch itu digabung ke `main`. Aturan tampilan: `docs/DESIGN-SYSTEM.md`, alasan dan hasilnya: `docs/LAPORAN-REDESIGN.md`.
+- Situs: https://nusasiaga.nabilsusena.my.id (Vercel, deploy otomatis dari `main`).
 
 ## Fitur yang sudah jadi
 
 | Bagian | Isi |
 |---|---|
-| Permainan | 8 pulau di peta kepulauan, animasi penjelasan di awal tiap pulau, cerita pembuka 3D, 3 nyawa per misi menjadi bintang. |
+| Permainan | Perkenalan pemain baru yang langsung dimainkan, 8 pulau di peta kepulauan, animasi penjelasan di awal tiap pulau, cerita pembuka 3D, 3 nyawa per misi menjadi bintang. |
 | Pulau | Ilmu, Simulasi (5 simulasi tampil, penyebab tsunami), Benteng (struktural), Siaga Warga (non-struktural), Tanggap, Pulih (pascabencana), Sejarah, Juara (ujian akhir). |
-| Ramah anak | Tuti bicara otomatis, tombol dengarkan, mode santai tanpa batas waktu, mode usia 9–10, petunjuk setelah 2 kesalahan, catatan penenang. |
+| Ramah anak | Tuti bicara otomatis, tombol dengarkan, mode santai tanpa batas waktu, mode usia 9–10, petunjuk setelah 2 kesalahan, catatan penenang. Penjelasan jawaban tetap terlihat sampai anak melangkah lagi. Semua sakelar ada di Pengaturan (gambar roda gigi). |
+| Tampilan | Satu sistem desain untuk semua layar, susunan khusus HP, Tuti sebagai kapten perahu dan pemandu misi. |
 | Sertifikat | Per pulau, Jalur Inti, dan Pahlawan Siaga (semua misi tampil tuntas). |
 | Perayaan | Upacara medali dengan nama pemain dan latar sesuai tema pulau setiap kali satu pulau tuntas. Film kartun bersambung (kamera mengikuti tokoh, tanpa slide) setelah misi terakhir, ditutup rekap hasil main pemain. Keduanya bisa diputar ulang dari halaman pulau. |
 | Pengolahan informasi (SIMB) | Tes Siaga awal (A) dan akhir (B), Laporan Belajar per siswa, Laporan Kelas dengan unduhan CSV, profil banyak siswa di satu perangkat. |
@@ -27,6 +29,8 @@ Perbarui berkas ini setiap selesai satu pekerjaan: isi **Status sekarang**, tamb
 - **Database**: Firebase (Spark, gratis). Proyek `nusa-siaga-bencanusa-siagana`. ID proyek tidak bisa diganti; nama tampilan boleh diganti di Project settings.
 - **Suara AI**: jalur Azure/Google tidak dilanjutkan (tidak punya kartu kredit untuk Google Cloud; pendaftaran Azure for Students tidak dilanjutkan), tetapi MP3 suara Tuti akhirnya dibuat tanpa kedua layanan itu pada 10 Des 2026. Suara browser tetap jadi cadangan.
 - **Aplikasi Android**: dibatalkan pemilik. Tidak ada file Android di repo.
+- **Tampilan**: yang bisa ditekan punya bibir bawah tebal, yang lain rata. Satu tombol utama (jingga) per layar. Lihat `docs/DESIGN-SYSTEM.md`.
+- **Three.js** hanya diunduh saat cerita pembuka dibuka, supaya halaman pertama ringan.
 - **Jumlah misi**: 5 per pulau, utamakan game interaktif, kuis dibatasi. Misi lain disembunyikan lewat `HIDDEN_LEVELS`.
 
 ## Riwayat
@@ -44,12 +48,15 @@ Perbarui berkas ini setiap selesai satu pekerjaan: isi **Status sekarang**, tamb
 | 27 Nov 2026 | Film diubah menjadi kartun bersambung berdurasi sekitar 80 detik (waktu mengikuti jam, kamera mengikuti tokoh, zoom, langit pagi–senja–mendung, kilat cahaya) dengan rekap pribadi di akhir (`playSummary` di game.js). Medali punya latar tema per pulau (`THEMES` di celebrate.js). |
 | 30 Nov 2026 | Folder dikelompokkan: `frontend/` (css, js), `backend/` (Firebase), `assets/` (audio, vendor), `docs/`, `tools/`. `index.html` tetap di akar. |
 | 10 Des 2026 | Suara Tuti diisi: 1.083 MP3 kalimat (suara ceria berbahasa Indonesia, 64 kbps mono, total sekitar 33 MB) di `assets/audio/voice/` dan `manifest.js` diperbarui, tanpa Azure/Google. Daftar kalimat di `tools/voice-corpus.json`. Penanda versi di `index.html` dinaikkan supaya browser mengambil manifest terbaru. |
+| 16 Des 2026 | Alamat utama situs pindah ke nusasiaga.nabilsusena.my.id (Vercel). |
+| 23 Des 2026 | Perancangan ulang tampilan di branch `redesign-ui`: beranda, perkenalan pemain baru, peta satu layar, halaman pulau, kerangka misi dengan pemandu Tuti, hasil dan hadiah, halaman guru, Pengaturan. `style.css` dipecah menjadi lima berkas, `tuti.js` dan `world.js` baru. Tombol kembali di HP mengikuti tombol Kembali di layar. Isi pelajaran, penilaian, dan format simpanan tidak berubah. |
 
 ## Berikutnya (usulan)
 
-- Uji daftar dan masuk dengan akun sungguhan di situs (belum dicoba dengan akun asli).
+- Uji daftar dan masuk dengan akun sungguhan setelah tampilan baru tayang (selama ini diuji dengan layanan tiruan).
+- Rekam sekitar 100 kalimat pendek yang belum punya MP3. Daftarnya sudah masuk `tools/voice-corpus.json`.
 - Laporan Kelas memakai profil di satu perangkat; dengan akun wajib, laporan kelas sebaiknya diambil dari Firestore (perlu akun guru dan aturan baca khusus).
-- Tombol **Usia 9–10 tahun** di beranda sekarang tidak berpengaruh: satu-satunya soal yang disaringnya ada di misi b5 (disembunyikan). Putuskan: sembunyikan tombolnya, atau terapkan ke misi yang tampil.
+- Di HP 360×640 beberapa misi masih perlu digulung sedikit, terutama m6, m1, p6, dan b4.
 - Tambah game interaktif baru untuk pulau yang masih banyak kartu, misalnya simulasi evakuasi berwaktu di Pulau Pulih.
 - Bila teks game berubah: buat ulang MP3 kalimat baru dan perbarui `manifest.js`, lalu jalankan `node tools/bump-version.js` sebelum push.
 - Uji coba dengan anak kelas 4–6 lalu catat misi yang paling sering gagal (lihat Laporan Kelas).

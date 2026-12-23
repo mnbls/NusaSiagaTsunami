@@ -8,19 +8,21 @@ Folder: `frontend/` (css, js), `backend/` (aturan Firestore), `assets/` (audio, 
 
 | File | Isi |
 |---|---|
-| `index.html` | Kerangka halaman. Urutan skrip: `assets/vendor/three.min.js` (cadangan CDN), lalu dari `frontend/js/`: `icons.js`, `intro.js`, `explain.js`, `music.js`, `celebrate.js`, `assets/audio/voice/manifest.js`, `firebase-config.js`, `game.js`, lalu `cloud.js` (module). Semua css/js memakai `?v=` (ganti lewat `tools/bump-version.js`). |
+| `index.html` | Kerangka halaman. Urutan skrip, dari `frontend/js/`: `icons.js`, `tuti.js`, `world.js`, `intro.js`, `explain.js`, `music.js`, `celebrate.js`, `assets/audio/voice/manifest.js`, `firebase-config.js`, `game.js`, lalu `cloud.js` (module). Semua css/js memakai `?v=` (ganti lewat `tools/bump-version.js`). |
 | `frontend/js/game.js` | Data pulau dan misi, mesin game, layar, simpanan, suara, tes, laporan, profil, akun online. |
-| `frontend/css/style.css` | Seluruh tampilan. |
-| `frontend/js/icons.js` | Ikon dan ilustrasi SVG (`window.SiagaIcons`: `svg`, `image`, `art`). |
-| `frontend/js/intro.js` | Cerita pembuka 3D (Three.js r128), 9 adegan (`window.SiagaIntro`). |
+| `frontend/css/` | `tokens.css` (warna, huruf, bentuk), `ui.css` (komponen), `screens.css` (layar), `mission.css` (misi), `stories.css` (cerita, medali, film). Aturan pakainya di `docs/DESIGN-SYSTEM.md`. |
+| `frontend/js/icons.js` | Ikon dan ilustrasi SVG (`window.SiagaIcons`: `svg`, `image`, `art` untuk pulau di peta, `scene` untuk pemandangan halaman pulau). |
+| `frontend/js/tuti.js` | Gambar Tuti: ekspresi, gerakan, dan potongan (`window.SiagaTuti.svg`). |
+| `frontend/js/world.js` | Perahu, langit, garis rute, bukit, bendera (`window.SiagaWorld`). |
+| `frontend/js/intro.js` | Cerita pembuka 3D, 9 adegan (`window.SiagaIntro`). Three.js r128 diunduh dari CDN saat cerita dibuka, dengan salinan lokal `assets/vendor/three.min.js` sebagai cadangan. |
 | `frontend/js/explain.js` | Animasi penjelasan di awal tiap pulau (`window.SiagaExplain`, data di `ISLAND_DATA`). |
-| `frontend/js/celebrate.js` | Perayaan: `medal()` upacara medali pulau, `medal()` memakai `THEMES` per pulau; `movie()` film kartun bersambung: satu dunia SVG x 0–2900, garis waktu `KID_X`/`MOM_X`/`DAD_X`, `camAt()`, `frame(t)` tiap requestAnimationFrame, waktu dari jam (`base`, `baseWall`), rekap `recapSvg()` mulai `T_RECAP` (SVG, gaya berawalan `.cel-` dan `.cm-` di frontend/css/style.css). `window.SiagaCelebrate`. |
+| `frontend/js/celebrate.js` | Perayaan: `medal()` upacara medali pulau, `medal()` memakai `THEMES` per pulau; `movie()` film kartun bersambung: satu dunia SVG x 0–2900, garis waktu `KID_X`/`MOM_X`/`DAD_X`, `camAt()`, `frame(t)` tiap requestAnimationFrame, waktu dari jam (`base`, `baseWall`), rekap `recapSvg()` mulai `T_RECAP` (SVG, gaya berawalan `.cel-` dan `.cm-` di `frontend/css/stories.css`). `window.SiagaCelebrate`. |
 | `frontend/js/music.js` | Musik latar Web Audio (`window.SiagaMusic`: `play`, `stop`, `mood`). |
 | `frontend/js/cloud.js` | Firebase Auth + Firestore (`window.SiagaCloud`, event `siaga-cloud`). |
 | `frontend/js/firebase-config.js` | Konfigurasi web Firebase (publik, bukan rahasia). |
 | `backend/firestore.rules` | Aturan keamanan Firestore (sudah diterbitkan di Console). |
-| `assets/audio/voice/manifest.js` | Daftar MP3 suara Tuti. Saat ini kosong, jadi game memakai suara browser. |
-| `tools/make-voice.mjs` | Pembuat MP3 suara AI (Azure atau Google). Butuh kunci API; belum dipakai. |
+| `assets/audio/voice/manifest.js` | Daftar 1.083 MP3 suara Tuti. Kalimat yang tidak ada di daftar dibacakan suara browser. |
+| `tools/make-voice.mjs` | Pembuat MP3 suara AI (Azure atau Google). Butuh kunci API. Daftar kalimatnya `tools/voice-corpus.json`. |
 
 ## Peta `game.js`
 
@@ -33,9 +35,11 @@ Cari penanda dengan Grep, misalnya `Grep "Mesin simulasi" frontend/js/game.js`.
 | `Materi tambahan`, `Pulau Pulih`, `Pulau Sejarah`, `Pulau Juara` | Data soal dan kartu untuk mesin game. |
 | `const PLAY = {` | Peta `type` misi ke fungsi mesin game. |
 | `Simpanan & suara` | `store`, `save`, `useProfile`, `persist`, efek bunyi `sfx`. |
-| `Navigasi` | `navMark(key, fn)` dipanggil di awal setiap layar utama; `navBack()` untuk tombol Kembali, `showHome()` mengosongkan riwayat. Layar baru wajib memanggil `navMark`. |
+| `Navigasi` | `navMark(key, fn)` dipanggil di awal setiap layar utama; `navBack()` untuk tombol Kembali, `showHome()` mengosongkan riwayat. Layar baru wajib memanggil `navMark`. Layar singgah (`PASSING`: misi, tes, perkenalan, pilih pemain) dilupakan begitu ditinggalkan. `guardBack()` membuat tombol kembali di HP dan browser mengikuti tombol Kembali di layar. |
+| `Pemandu misi` | `guideTask`, `showFeedback`, `guideNext`, `endMission`: satu tempat untuk petunjuk, umpan balik, dan tombol langkah berikutnya. |
+| `Perkenalan pemain baru` | `showWelcome(step)` tiga langkah, `showReady()` setelah nama tersimpan. Hanya latihan, tidak menyimpan bintang. |
 | `Perayaan pulau tuntas` | `celebrateIsland(id, fresh)` dan `playMovie()`. Dipicu di `finishLevel` saat pulau baru tuntas; Pulau Juara memutar film dulu lalu medali. `playSummary()` menyiapkan data rekap film. |
-| `Layar` | `showHome`, `showMap`, `showIsland`, `startLevel`, `winLevel`, `failLevel`, sertifikat (`certInfo`, `showCert`). |
+| `Layar` | `showHome`, `showBook`, `showMap`, `showIsland`, `showRewards`, `showRank`, `startLevel`, `finishLevel`, `failLevel`, sertifikat (`certInfo`, `showCert`), pengaturan (`SWITCHES`, `openSettings`). |
 | `Mesin "pasangkan"` dst. | Mesin game. Lihat daftar di bawah. |
 | `Pendukung belajar anak` | `CORE` (Jalur Inti), `GENTLE` (catatan penenang). |
 | `Narasi suara Tuti` | `SAY` (kalimat Tuti), `speak`, `autoSay`, antrean MP3 dengan cadangan Web Speech, `voiceCorpus`. |
@@ -75,7 +79,7 @@ localStorage `siaga-tsunami-v1`:
 
 ```
 { v: 2, current, profiles: { id: { name, cls, stars, explained, stats, tests } },
-  settings: { sound, relaxed, introSeen, young, talk } }
+  settings: { sound, relaxed, introSeen, young, talk, welcomed } }
 ```
 
 `save` adalah gabungan profil aktif dan pengaturan. Profil berawalan `g_` adalah salinan akun online. Bintang misi yang disembunyikan tetap tersimpan, hanya tidak dihitung.
