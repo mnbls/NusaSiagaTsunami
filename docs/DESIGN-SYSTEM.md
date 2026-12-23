@@ -137,7 +137,7 @@ Target sentuh paling kecil 48 px untuk tombol dan 44 px untuk benda permainan. P
 
 ## Yang dihindari
 
-- Gradasi, kaca buram, dan bayangan sebagai hiasan.
+- Gradasi, kaca buram, dan bayangan sebagai hiasan. Bayangan halus hanya lewat `--float`, untuk benda yang benar-benar melayang di atas isi halaman: kartu yang sedang diseret dan pesan singkat. Kotak dialog tidak memakainya karena latarnya sudah digelapkan.
 - Sinar berputar di belakang tokoh atau medali, karena menyerupai lambang militer Jepang.
 - Lambang palang merah pada tokoh, karena dilindungi hukum. Tanda pertolongan pertama di isi pelajaran tetap boleh.
 - Emoji sebagai ikon. Pakai `ic(nama)` dari `icons.js`.

@@ -159,7 +159,7 @@ body[data-screen="home"] .site-foot { max-width: none; padding: 14px 20px 18px; 
 /* ===== Kotak dialog ===== */
 .modal { position: fixed; inset: 0; z-index: var(--z-modal); display: none; place-items: center; padding: 16px; overflow-y: auto; background: rgba(8, 44, 68, .72); }
 .modal.open { display: grid; }
-.modal-card { position: relative; width: min(560px, 100%); padding: 26px 26px 28px; background: var(--paper); border-radius: var(--r-l); box-shadow: 0 18px 44px rgba(8, 30, 50, .34); animation: rise var(--mid) var(--ease); }
+.modal-card { position: relative; width: min(560px, 100%); padding: 26px 26px 28px; background: var(--paper); border-radius: var(--r-l); animation: rise var(--mid) var(--ease); }
 .modal-card h2 { margin: 0 52px 10px 0; font-size: var(--t-xl); color: var(--sea-1); }
 .modal-card p { margin: 0 0 12px; }
 .modal-x { position: absolute; top: 16px; right: 16px; display: grid; place-items: center; width: 48px; height: 48px; background: var(--foam); border: 0; border-radius: 50%; }
@@ -169,7 +169,7 @@ body[data-screen="home"] .site-foot { max-width: none; padding: 14px 20px 18px; 
 /* ===== Pesan singkat di luar misi ===== */
 .feedback {
   position: fixed; left: 50%; bottom: 18px; z-index: var(--z-toast); display: flex; align-items: center; gap: 14px; width: min(560px, calc(100% - 24px)); padding: 12px 18px 12px 12px;
-  background: var(--paper); border-radius: 22px; box-shadow: 0 10px 34px rgba(8, 30, 50, .3); transform: translate(-50%, 150%); visibility: hidden; transition: transform .3s var(--ease), visibility 0s .3s;
+  background: var(--paper); border-radius: 22px; box-shadow: var(--float); transform: translate(-50%, 150%); visibility: hidden; transition: transform .3s var(--ease), visibility 0s .3s;
 }
 .feedback.show { transform: translate(-50%, 0); visibility: visible; transition: transform .3s var(--ease); }
 .fb-body { flex: 1; }

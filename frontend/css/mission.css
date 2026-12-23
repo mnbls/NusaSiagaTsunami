@@ -75,7 +75,7 @@ body[data-screen="level"] { background: var(--sea-2) var(--floor) 0 0 / 100% 100
 @keyframes pop { 50% { transform: scale(1.18); } }
 .drag { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .lifting { opacity: .3; }
-.drag-ghost { position: fixed; z-index: var(--z-toast); margin: 0; pointer-events: none; opacity: 1; transform: translate(-50%, -50%) rotate(-4deg) scale(1.04); box-shadow: 0 16px 30px rgba(8, 30, 50, .4); transition: none; animation: none; }
+.drag-ghost { position: fixed; z-index: var(--z-toast); margin: 0; pointer-events: none; opacity: 1; transform: translate(-50%, -50%) rotate(-4deg) scale(1.04); box-shadow: var(--float); transition: none; animation: none; }
 
 /* ===== Pasangkan: dua kartu yang cocok disambung tali ===== */
 .match { display: grid; grid-template-columns: minmax(0, 330px) 78px minmax(0, 1fr); }
