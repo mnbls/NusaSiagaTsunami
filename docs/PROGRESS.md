@@ -7,7 +7,7 @@ Perbarui berkas ini setiap selesai satu pekerjaan: isi **Status sekarang**, tamb
 - 8 pulau, masing-masing menampilkan 5 misi (40 misi, 120 bintang). 37 misi lain disembunyikan, tidak dihapus. Lihat `docs/LEVELS.md`.
 - Pemain wajib membuat akun **username + kata sandi** sebelum masuk peta dan bermain misi. Login Google dimatikan (kodenya disimpan, `AUTH_GOOGLE = false`). Papan peringkat online realtime aktif lewat Firebase.
 - Suara Tuti memakai MP3 suara AI ceria berbahasa Indonesia: 1.083 kalimat di `assets/audio/voice/` (64 kbps, total sekitar 33 MB), daftarnya di `manifest.js`. Kalimat yang belum punya MP3 (misalnya yang memuat nama pemain) dibacakan suara bawaan browser sebagai cadangan.
-- Tampilan seluruh layar dirancang ulang di branch `redesign-ui`. Situs baru berubah setelah branch itu digabung ke `main`. Aturan tampilan: `docs/DESIGN-SYSTEM.md`, alasan dan hasilnya: `docs/LAPORAN-REDESIGN.md`.
+- Tampilan seluruh layar dirancang ulang dan tayang 23 Desember 2026. Aturan tampilan: `docs/DESIGN-SYSTEM.md`, alasan dan hasilnya: `docs/LAPORAN-REDESIGN.md`.
 - Situs: https://nusasiaga.nabilsusena.my.id (Vercel, deploy otomatis dari `main`).
 
 ## Fitur yang sudah jadi
@@ -49,7 +49,7 @@ Perbarui berkas ini setiap selesai satu pekerjaan: isi **Status sekarang**, tamb
 | 30 Nov 2026 | Folder dikelompokkan: `frontend/` (css, js), `backend/` (Firebase), `assets/` (audio, vendor), `docs/`, `tools/`. `index.html` tetap di akar. |
 | 10 Des 2026 | Suara Tuti diisi: 1.083 MP3 kalimat (suara ceria berbahasa Indonesia, 64 kbps mono, total sekitar 33 MB) di `assets/audio/voice/` dan `manifest.js` diperbarui, tanpa Azure/Google. Daftar kalimat di `tools/voice-corpus.json`. Penanda versi di `index.html` dinaikkan supaya browser mengambil manifest terbaru. |
 | 16 Des 2026 | Alamat utama situs pindah ke nusasiaga.nabilsusena.my.id (Vercel). |
-| 23 Des 2026 | Perancangan ulang tampilan di branch `redesign-ui`: beranda, perkenalan pemain baru, peta satu layar, halaman pulau, kerangka misi dengan pemandu Tuti, hasil dan hadiah, halaman guru, Pengaturan. `style.css` dipecah menjadi lima berkas, `tuti.js` dan `world.js` baru. Tombol kembali di HP mengikuti tombol Kembali di layar. Isi pelajaran, penilaian, dan format simpanan tidak berubah. |
+| 23 Des 2026 | Perancangan ulang tampilan: beranda, perkenalan pemain baru, peta satu layar, halaman pulau, kerangka misi dengan pemandu Tuti, hasil dan hadiah, halaman guru, Pengaturan. `style.css` dipecah menjadi lima berkas, `tuti.js` dan `world.js` baru. Tombol kembali di HP mengikuti tombol Kembali di layar. Isi pelajaran, penilaian, dan format simpanan tidak berubah. |
 
 ## Berikutnya (usulan)
 
