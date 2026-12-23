@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#23263a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="#ffd98a" stroke-width="3.5"/>
-  <circle cx="47" cy="17" r="7" fill="#ffc93c"/>
-  <path d="M5 50 C10 50 12 40 16 32 C22 20 32 13 42 15 C51 17 56 24 54 31 C53 36 47 37 45 33 C44 30 46 28 48 28 C46 23 40 22 35 26 C29 31 29 42 36 46 C40 49 48 50 59 50 V58 C59 59.5 58 60.5 56.5 60.5 H7.5 C6 60.5 5 59.5 5 58 Z" fill="#2f8ee0"/>
-  <path d="M21 31 C25 24 31 20 38 19" stroke="#ffffff" stroke-width="3.5"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-label="Nusa Siaga"><title>Nusa Siaga</title><rect width="16" height="16" rx="3.4" fill="#0b4a70"/><path d="M1 7.6C1 7 1.5 6.8 2 7L3.2 7.4C3.8 7.6 4 8 4 8.6V11C4 12.4 4.8 13 6 13H10C11.2 13 12 12.4 12 11V8.6C12 8 12.2 7.6 12.8 7.4L14 7C14.5 6.8 15 7 15 7.6C15 12.6 12.8 15 8 15S1 12.6 1 7.6Z" fill="#fff"/><path d="M4 10H12V11C12 12.4 11.2 13 10 13H6C4.8 13 4 12.4 4 11Z" fill="#ff8a26"/><path d="M4 5H12V7.4C12 9.8 10.6 11 8 11S4 9.8 4 7.4Z" fill="#8fdc68"/><path d="M4 4C4 2 5.6 1 8 1S12 2 12 4H12.2C12.8 4 13 4.4 13 5S12.8 6 12.2 6H3.8C3.2 6 3 5.6 3 5S3.2 4 3.8 4Z" fill="#ffc928"/><rect x="5" y="7" width="2" height="2" rx=".7" fill="#0a3553"/><rect x="9" y="7" width="2" height="2" rx=".7" fill="#0a3553"/><path d="M7 9.4C7.4 10 8.6 10 9 9.4" stroke="#0a3553" stroke-width=".6" stroke-linecap="round" fill="none"/></svg>

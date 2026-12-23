@@ -2,7 +2,7 @@
 
 Web statis: HTML, CSS, dan JavaScript biasa tanpa build. Semua logika permainan di `frontend/js/game.js` (satu IIFE). Backend memakai Firebase (lihat `backend/README.md`).
 
-Folder: `frontend/` (css, js), `backend/` (aturan Firestore), `assets/` (audio, vendor), `docs/`, `tools/`. `index.html` tetap di akar.
+Folder: `frontend/` (css, js), `backend/` (aturan Firestore), `assets/` (audio, logo, vendor), `docs/`, `tools/`. `index.html` tetap di akar.
 
 ## File
 

@@ -2971,7 +2971,7 @@
     render(`<section class="home">
       ${world.cloud()}${world.cloud()}${world.horizon()}
       <i class="band b1"></i><i class="band b2 rev"></i><i class="band b3"></i>
-      <h1>Nusa Siaga</h1>
+      <h1><picture><source media="(max-width: 860px), (max-height: 740px)" srcset="assets/logo/logo-mendatar.svg" width="6023" height="1608"><img src="assets/logo/logo.svg" alt="Nusa Siaga" width="3048" height="2404"></picture></h1>
       <div class="home-say bubble to-right"><p>${isNew ? 'Halo, aku <b>Tuti si Penyu</b>! Ikut aku berlayar ke 8 pulau dan belajar cara selamat dari tsunami, yuk.'
         : !played ? `Halo, <b>${esc(save.name)}</b>! Perahu kita sudah siap. Ayo mulai dari Pulau Ilmu.`
         : allDone() ? `Hebat, <b>${esc(save.name)}</b>! Semua pulau sudah tuntas. Mau kumpulkan bintang yang tersisa?`

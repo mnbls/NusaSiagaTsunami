@@ -59,6 +59,14 @@ Teks di atas warna harus punya kontras paling rendah 4,5:1. Teks besar (24 px ke
 - **Andika** (`--body`) untuk bacaan. Huruf ini dibuat untuk orang yang baru belajar membaca: bentuk a, g, l, dan I mudah dibedakan.
 - Bacaan paling kecil 16 px (`--t-s`), keterangan pendek paling kecil 14 px (`--t-xs`). Tidak ada teks di bawah 14 px.
 
+## Logo
+
+Satu ide: Tuti duduk di dalam huruf U, dan huruf U itu menjadi perahunya. Semua versi ada di `assets/logo/`, kegunaannya dijelaskan di [README-nya](../assets/logo/README.md).
+
+- Beranda memakai `logo.svg` di layar lega. HP dan layar yang tingginya 740 px ke bawah memakai `logo-mendatar.svg`. Syaratnya ditulis di tiga tempat dan harus sama: `<picture>` di `showHome`, `.home h1` di `screens.css`, dan `preload` di `index.html`.
+- Ikon tab (`favicon.svg`, `favicon-32.png`) berasal dari `ikon-tab.svg`, ikon HP (`apple-touch-icon.png`) dari `ikon.svg`. Kalau gambarnya diganti, naikkan `?v=` di `index.html`.
+- Warna oranye dan kuning di logo adalah rompi dan helm Tuti, bukan tanda tombol atau bintang.
+
 ## Komponen
 
 | Kelas | Kegunaan |

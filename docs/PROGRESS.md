@@ -52,6 +52,7 @@ Perbarui berkas ini setiap selesai satu pekerjaan: isi **Status sekarang**, tamb
 | 16 Des 2026 | Alamat utama situs pindah ke nusasiaga.nabilsusena.my.id (Vercel). |
 | 23 Des 2026 | Perancangan ulang tampilan: beranda, perkenalan pemain baru, peta satu layar, halaman pulau, kerangka misi dengan pemandu Tuti, hasil dan hadiah, halaman guru, Pengaturan. `style.css` dipecah menjadi lima berkas, `tuti.js` dan `world.js` baru. Tombol kembali di HP mengikuti tombol Kembali di layar. Isi pelajaran, penilaian, dan format simpanan tidak berubah. |
 | 23 Des 2026 | Privasi papan peringkat. Sebelumnya nama yang ditulis anak untuk tes atau sertifikat, beserta kelasnya, ikut terkirim dan bisa dibaca siapa saja. Sekarang yang dikirim hanya username dan bintang, papan hanya dibaca setelah masuk, dan formulir Daftar mengingatkan anak supaya tidak memakai nama lengkap. |
+| 23 Des 2026 | Logo baru: Tuti duduk di dalam huruf U yang menjadi perahunya. Dipakai di beranda (bertumpuk di layar lega, mendatar di HP dan layar pendek), ikon tab, ikon HP, dan gambar pratinjau link. Berkasnya di `assets/logo/`, aturannya di `docs/DESIGN-SYSTEM.md` bagian Logo. |
 
 ## Berikutnya (usulan)
 

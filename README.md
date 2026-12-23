@@ -82,6 +82,7 @@ game-mitigasi-tsunami/
 │  ├─ firestore.rules      Aturan keamanan database
 │  └─ README.md            Penjelasan layanan, koleksi data, dan cara mengelola akun
 ├─ assets/
+│  ├─ logo/                Logo dan ikon (SVG dan PNG), dengan README berisi kegunaan tiap berkas
 │  ├─ og-image.png         Gambar pratinjau saat link dibagikan (1200×630)
 │  ├─ audio/voice/         1.083 MP3 suara Tuti (64 kbps, sekitar 33 MB) dan manifest.js daftarnya
 │  └─ vendor/              Pustaka luar opsional (three.min.js untuk main tanpa internet)

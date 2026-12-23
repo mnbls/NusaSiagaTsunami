@@ -19,7 +19,7 @@
 .home {
   position: relative; isolation: isolate; overflow: hidden; display: grid;
   grid-template: "title boat" auto "say boat" auto "cta boat" 1fr "dock dock" auto / minmax(0, 1fr) minmax(0, 1.06fr);
-  column-gap: 28px; min-height: max(100svh, 620px); padding: calc(var(--bar-h) + 3.5svh) max(24px, 5vw) 22px; background: var(--sky);
+  column-gap: 28px; min-height: max(100svh, 620px); padding: calc(var(--bar-h) + 2svh) max(24px, 5vw) 22px; background: var(--sky);
 }
 .home > .cloud:nth-of-type(1) { left: 65%; top: 9%; width: clamp(130px, 15vw, 230px); }
 .home > .cloud:nth-of-type(2) { right: -3%; top: 25%; width: clamp(110px, 12vw, 180px); }
@@ -29,9 +29,12 @@
 .home .b3 { --c: var(--sea-3); --h: 25%; }
 .home .b4 { --c: var(--sea-2); --h: 18%; z-index: 2; }
 .home .b5 { --c: var(--sea-1); --h: 12.5%; z-index: 2; }
-.home h1 { grid-area: title; position: relative; font-size: var(--t-hero); line-height: .95; letter-spacing: -.01em; color: var(--sea-1); -webkit-text-stroke: 14px var(--sky-low); paint-order: stroke fill; }
-.home-say { grid-area: say; position: relative; max-width: 500px; margin-top: 22px; }
-.home-cta { grid-area: cta; position: relative; z-index: 1; align-self: start; display: grid; justify-items: start; gap: 14px; margin-top: 26px; }
+/* Logo. Layar lega memakai logo bertumpuk; HP dan layar pendek memakai logo mendatar (dipilih <picture> di showHome) supaya perahu dan tombol tidak terdorong turun.
+   Warna dan huruf di sini hanya terlihat kalau gambarnya gagal dimuat. */
+.home h1 { --logo: min(34vw, 90svh - 365px, 540px); grid-area: title; position: relative; justify-self: start; font-size: var(--t-2xl); color: var(--sea-1); }
+.home h1 img { display: block; width: var(--logo); height: auto; }
+.home-say { grid-area: say; position: relative; max-width: 500px; margin-top: 16px; }
+.home-cta { grid-area: cta; position: relative; z-index: 1; align-self: start; display: grid; justify-items: start; gap: 14px; margin-top: 20px; }
 .home-cta .btn.big { min-width: 290px; }
 .home-cta .btn.big span { display: grid; text-align: left; gap: 3px; }
 .home-cta .btn.big small { font: 700 var(--t-s)/1.2 var(--body); }
@@ -48,16 +51,17 @@
 .dock { grid-area: dock; position: relative; z-index: 3; display: flex; justify-content: center; gap: 14px; }
 .dock .btn { flex: 0 1 236px; }
 
+@media (max-height: 740px) { .home h1 { --logo: min(42vw, 540px); } }
 @media (max-width: 860px) {
   .home { grid-template: "title" auto "say" auto "boat" auto "cta" 1fr "dock" auto / minmax(0, 1fr); padding: calc(var(--bar-h) + 6px) 16px 16px; text-align: center; }
-  .home h1 { font-size: clamp(3.1rem, 16.6vw, 5.4rem); -webkit-text-stroke-width: 11px; }
+  .home h1 { --logo: min(100vw - 32px, 440px); justify-self: center; }
   .home > .cloud:nth-of-type(1) { left: -12%; top: 25%; }
   .home > .cloud:nth-of-type(2) { right: -9%; top: 32%; }
   .home .horizon { bottom: 53%; height: 130px; }
-  .home .b1 { --h: 53.5%; } .home .b2 { --h: 49%; } .home .b3 { --h: 42%; } .home .b4 { --h: 36%; } .home .b5 { --h: 15%; }
+  .home .b1 { --h: 53.5%; } .home .b2 { --h: 49%; } .home .b3 { --h: 42%; } .home .b4 { --h: 34%; } .home .b5 { --h: 15%; }
   .home-say { justify-self: center; max-width: 440px; margin-top: 10px; padding: 10px 16px; }
   .home-say.bubble::after { left: 62%; right: auto; bottom: -17px; clip-path: polygon(0 0, 100% 0, 30% 100%); }
-  .home-boat { width: min(88vw, 43svh); margin: 4px 0 0; }
+  .home-boat { width: min(82vw, 41svh); margin: 4px 0 0; }
   .home-cta { z-index: 3; justify-items: center; margin-top: 6px; }
   .home-note { color: #fff; }
   .dock { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin-top: 14px; }
@@ -68,7 +72,7 @@
 /* HP mendatar */
 @media (max-height: 520px) and (min-width: 560px) {
   .home { grid-template: "title boat" auto "say boat" auto "cta boat" 1fr "dock dock" auto / minmax(0, 1fr) minmax(0, .8fr); min-height: 424px; padding-top: 60px; text-align: left; }
-  .home h1 { font-size: 3.2rem; }
+  .home h1 { --logo: min(40vw, 320px); justify-self: start; }
   .home-say { justify-self: start; margin-top: 8px; padding: 8px 14px; font-size: var(--t-s); }
   .home-say.bubble::after { left: auto; right: -18px; bottom: 18px; clip-path: polygon(0 0, 100% 72%, 0 100%); }
   .home-cta { justify-items: start; margin-top: 12px; }

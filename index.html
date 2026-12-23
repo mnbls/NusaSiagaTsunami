@@ -7,16 +7,17 @@
 <meta name="description" content="Nusa Siaga: game edukasi mitigasi tsunami gratis untuk anak kelas 4–6 SD. Jelajahi 8 pulau bersama Tuti si Penyu dan pelajari cara selamat dari tsunami.">
 <meta name="keywords" content="game edukasi mitigasi tsunami, mitigasi bencana, siaga tsunami, game edukasi SD">
 <link rel="canonical" href="https://nusasiaga.nabilsusena.my.id/">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- ?v= pada ikon: naikkan angkanya kalau gambarnya diganti, supaya browser tidak memakai ikon lama. -->
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <meta name="theme-color" content="#0b4a70">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nusa Siaga">
 <meta property="og:title" content="Nusa Siaga — Petualangan Mitigasi Tsunami">
 <meta property="og:description" content="Game edukasi mitigasi tsunami gratis untuk anak SD: 8 pulau, simulasi interaktif, dan sertifikat Pahlawan Siaga.">
 <meta property="og:url" content="https://nusasiaga.nabilsusena.my.id/">
-<meta property="og:image" content="https://nusasiaga.nabilsusena.my.id/assets/og-image.png">
+<meta property="og:image" content="https://nusasiaga.nabilsusena.my.id/assets/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="id_ID">
@@ -47,12 +48,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Lilita+One&display=swap" rel="stylesheet">
+<!-- Logo beranda dimuat lebih awal. Syarat layarnya sama dengan <picture> di showHome (game.js). -->
+<link rel="preload" as="image" type="image/svg+xml" href="assets/logo/logo.svg" media="(min-width: 860.1px) and (min-height: 740.1px)">
+<link rel="preload" as="image" type="image/svg+xml" href="assets/logo/logo-mendatar.svg" media="(max-width: 860px), (max-height: 740px)">
 <!-- Gaya: tokens (warna, huruf, jarak), ui (komponen), screens (layar), mission (misi), stories (cerita, medali, film). -->
-<link rel="stylesheet" href="frontend/css/tokens.css?v=202612230421">
-<link rel="stylesheet" href="frontend/css/ui.css?v=202612230421">
-<link rel="stylesheet" href="frontend/css/screens.css?v=202612230421">
-<link rel="stylesheet" href="frontend/css/mission.css?v=202612230421">
-<link rel="stylesheet" href="frontend/css/stories.css?v=202612230421">
+<link rel="stylesheet" href="frontend/css/tokens.css?v=202612231205">
+<link rel="stylesheet" href="frontend/css/ui.css?v=202612231205">
+<link rel="stylesheet" href="frontend/css/screens.css?v=202612231205">
+<link rel="stylesheet" href="frontend/css/mission.css?v=202612231205">
+<link rel="stylesheet" href="frontend/css/stories.css?v=202612231205">
 </head>
 <body>
 
@@ -99,18 +103,18 @@
 <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
 <div id="modal" class="modal"></div>
 
-<script src="frontend/js/icons.js?v=202612230421"></script>
-<script src="frontend/js/tuti.js?v=202612230421"></script>
-<script src="frontend/js/world.js?v=202612230421"></script>
+<script src="frontend/js/icons.js?v=202612231205"></script>
+<script src="frontend/js/tuti.js?v=202612231205"></script>
+<script src="frontend/js/world.js?v=202612231205"></script>
 <!-- intro.js mengambil Three.js sendiri, hanya saat cerita 3D dibuka. -->
-<script src="frontend/js/intro.js?v=202612230421"></script>
-<script src="frontend/js/explain.js?v=202612230421"></script>
-<script src="frontend/js/music.js?v=202612230421"></script>
-<script src="frontend/js/celebrate.js?v=202612230421"></script>
-<script src="assets/audio/voice/manifest.js?v=202612230421"></script>
-<script src="frontend/js/firebase-config.js?v=202612230421"></script>
-<script src="frontend/js/game.js?v=202612230421"></script>
+<script src="frontend/js/intro.js?v=202612231205"></script>
+<script src="frontend/js/explain.js?v=202612231205"></script>
+<script src="frontend/js/music.js?v=202612231205"></script>
+<script src="frontend/js/celebrate.js?v=202612231205"></script>
+<script src="assets/audio/voice/manifest.js?v=202612231205"></script>
+<script src="frontend/js/firebase-config.js?v=202612231205"></script>
+<script src="frontend/js/game.js?v=202612231205"></script>
 <!-- Login dan database online (Firebase). Tanpa konfigurasi, game tetap berjalan dalam mode tamu. -->
-<script type="module" src="frontend/js/cloud.js?v=202612230421"></script>
+<script type="module" src="frontend/js/cloud.js?v=202612231205"></script>
 </body>
 </html>

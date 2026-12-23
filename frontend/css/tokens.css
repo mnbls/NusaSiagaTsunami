@@ -51,7 +51,6 @@
   --t-m: 1.125rem;
   --t-xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);
   --t-2xl: clamp(1.9rem, 1.4rem + 2vw, 2.9rem);
-  --t-hero: clamp(3.4rem, 1.6rem + 7.4vw, 7rem);
 
   --gap: 24px;            /* jarak antarbagian di panel dan halaman */
 
