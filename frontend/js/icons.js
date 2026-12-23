@@ -50,6 +50,10 @@
     'book': { body: `<path d="M32 16 C24 10 14 10 7 12 V51 C14 49 24 49 32 55 C40 49 50 49 57 51 V12 C50 10 40 10 32 16 Z" fill="${C.white}"/>
       <path d="M32 16 V55"/><path d="M13 22 C18 21 23 21 27 23 M13 30 C18 29 23 29 27 31 M37 23 C41 21 46 21 51 22 M37 31 C41 29 46 29 51 30" stroke="${C.seaL}"/>
       <path d="M7 12 V51" stroke="${C.coral}" stroke-width="4"/>` },
+    'gear': { body: `<rect x="27" y="5" width="10" height="13" rx="3" transform="rotate(0 32 32)" fill="${C.seaL}"/><rect x="27" y="5" width="10" height="13" rx="3" transform="rotate(45 32 32)" fill="${C.seaL}"/><rect x="27" y="5" width="10" height="13" rx="3" transform="rotate(90 32 32)" fill="${C.seaL}"/><rect x="27" y="5" width="10" height="13" rx="3" transform="rotate(135 32 32)" fill="${C.seaL}"/><rect x="27" y="5" width="10" height="13" rx="3" transform="rotate(180 32 32)" fill="${C.seaL}"/><rect x="27" y="5" width="10" height="13" rx="3" transform="rotate(225 32 32)" fill="${C.seaL}"/><rect x="27" y="5" width="10" height="13" rx="3" transform="rotate(270 32 32)" fill="${C.seaL}"/><rect x="27" y="5" width="10" height="13" rx="3" transform="rotate(315 32 32)" fill="${C.seaL}"/><circle cx="32" cy="32" r="18" fill="${C.seaL}"/><circle cx="32" cy="32" r="7.5" fill="${C.white}"/>` },
+    'medal': { body: `<path d="M20 6 L29 28 M44 6 L35 28" stroke-width="13"/><path d="M20 7 L29 28" stroke="${C.red}" stroke-width="7.5" stroke-linecap="butt"/><path d="M44 7 L35 28" stroke="${C.white}" stroke-width="7.5" stroke-linecap="butt"/>
+      <circle cx="32" cy="42" r="16.5" fill="${C.sun}"/><path d="M32 33 L34.7 38.6 L40.8 39.4 L36.4 43.7 L37.4 49.8 L32 46.9 L26.6 49.8 L27.6 43.7 L23.2 39.4 L29.3 38.6 Z" fill="${C.white}" stroke-width="2.4"/>` },
+    'teacher': { body: `<rect x="7" y="9" width="50" height="33" rx="4" fill="${C.brown}"/><rect x="12" y="14" width="40" height="23" rx="2" fill="${C.grassD}"/><path d="M18 21 H34 M18 29 H28" stroke="#fff"/><path d="M38 31 L45 20" stroke="${C.sun}" stroke-width="3.4"/><path d="M32 42 V48 M20 57 L32 47 L44 57" stroke-width="4"/>` },
     'print': { body: `<rect x="18" y="8" width="28" height="16" rx="2" fill="${C.white}"/><rect x="7" y="22" width="50" height="24" rx="6" fill="${C.grey}"/>
       <circle cx="47" cy="30" r="2.5" fill="${C.grass}"/><rect x="18" y="38" width="28" height="18" rx="2" fill="${C.white}"/><path d="M23 45 H41 M23 50 H35" stroke="${C.greyD}"/>` },
     'trophy': { body: `<path d="M20 16 H11 C11 27 15 31 22 31 M44 16 H53 C53 27 49 31 42 31" stroke-width="4"/>
@@ -251,6 +255,10 @@
     'ripple': { body: `<rect x="3" y="14" width="58" height="40" rx="9" fill="${C.seaL}"/>
       <ellipse cx="32" cy="34" rx="26" ry="15" stroke="${C.white}" stroke-width="3"/><ellipse cx="32" cy="34" rx="17" ry="10" stroke="${C.white}" stroke-width="3"/><ellipse cx="32" cy="34" rx="8" ry="5" stroke="${C.white}" stroke-width="3"/>
       <rect x="3" y="14" width="58" height="40" rx="9"/><circle cx="32" cy="34" r="3.5" fill="${C.coral}" stroke-width="2"/>` },
+    'river': { body: `<rect x="5" y="7" width="54" height="50" rx="7" fill="${C.grass}"/>
+      <path d="M27 7 C19 18 37 22 31 32 C28 37 22 39 21 45 H49 C47 39 50 34 49 28 C47 19 34 18 40 7 Z" fill="${C.seaL}" stroke-width="3"/>
+      <path d="M5 45 C11 40 16 40 21 45 S31 50 37 45 S48 40 53 44 L59 45 V50 C59 55 56 57 52 57 H12 C8 57 5 55 5 50 Z" fill="${C.sea}"/>
+      <path d="M39 39 V26 M33 32 L39 25 L45 32" stroke="${C.white}" stroke-width="3.5"/>` },
     'shoal': { body: `<path d="M2 58 H62 V30 C46 38 26 50 2 54 Z" fill="${C.sand}"/>
       <path d="M2 42 C8 40 12 40 16 42 C21 44 25 37 31 32 C37 22 46 16 54 20 C60 23 58 30 54 30 C52 27 48 27 47 30 C46 34 46 39 48 41 C34 46 18 50 2 52 Z" fill="${C.sea}"/>
       <path d="M36 27 C39 22 43 20 47 20" stroke="${C.white}" stroke-width="3"/>` },
@@ -297,9 +305,10 @@
   };
 
   /* Ilustrasi besar (bukan ikon 64×64): pulau-pulau di peta dan peta jalur evakuasi. */
-  const isle = inner => `
+  const SHORE = `
     <path d="M8 118 C16 113 24 113 32 118 S48 123 56 118 M140 122 C148 117 156 117 164 122 S180 127 188 122" stroke="${C.seaL}" stroke-width="3"/>
-    <ellipse cx="100" cy="100" rx="88" ry="22" fill="${C.sand}"/><ellipse cx="100" cy="92" rx="72" ry="17" fill="${C.grass}"/>${inner}`;
+    <ellipse cx="100" cy="100" rx="88" ry="22" fill="${C.sand}"/><ellipse cx="100" cy="92" rx="72" ry="17" fill="${C.grass}"/>`;
+  const isle = inner => SHORE + inner;
   const tinyHouse = (x, y, roof) => `<rect x="${x}" y="${y}" width="16" height="13" fill="${C.paper}"/><path d="M${x - 3} ${y + 1} L${x + 8} ${y - 9} L${x + 19} ${y + 1} Z" fill="${roof}"/>`;
   const ART = {
     'island-basic': { vb: '0 0 200 130', body: isle(`
@@ -310,7 +319,7 @@
       <path d="M174 58 L190 74" stroke-width="10"/><path d="M174 58 L190 74" stroke="${C.brown}" stroke-width="5"/>
       <circle cx="162" cy="46" r="17" fill="${C.sky}"/><path d="M152 44 C155 39 160 37 165 37" stroke="${C.white}" stroke-width="3"/>
       <path d="M154 50 C158 46 162 46 166 50 S174 54 172 48" stroke="${C.sea}" stroke-width="3"/>`) },
-    'island-struct': { vb: '0 0 200 130', body: isle(`
+    'island-struct': { vb: '0 0 200 130', view: '8 38 186 96', body: isle(`
       <rect x="44" y="121" width="18" height="7" rx="2" fill="${C.greyD}"/><rect x="92" y="124" width="18" height="7" rx="2" fill="${C.greyD}"/><rect x="140" y="121" width="18" height="7" rx="2" fill="${C.greyD}"/>
       <path d="M26 104 Q100 128 174 104" stroke="${C.ink}" stroke-width="11"/><path d="M26 104 Q100 128 174 104" stroke="${C.grey}" stroke-width="6"/>
       <circle cx="40" cy="92" r="9" fill="${C.grassD}"/><circle cx="54" cy="97" r="8" fill="${C.grassD}"/><path d="M38 100 V106 M54 104 V110" stroke="${C.brownD}"/>
@@ -384,6 +393,13 @@
     return `<svg class="art ${cls}" viewBox="${def.vb}" fill="none" stroke="${C.ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">${def.body}</svg>`;
   }
 
+  // Pemandangan di halaman pulau: bangunan yang sama dengan di peta, berdiri di lapangan rumput tanpa laut di sekelilingnya.
+  function scene(name) {
+    const def = ART[name];
+    if (!def) return '';
+    return `<svg class="land-scene" viewBox="${def.view || '8 16 186 94'}" fill="none" stroke="${C.ink}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><ellipse cx="101" cy="96" rx="92" ry="${def.view ? 34 : 12}" fill="#8bcf78" stroke="none"/>${def.body.slice(SHORE.length)}</svg>`;
+  }
+
   function wrap(name, cls = '', size) {
     const def = ICONS[name];
     if (!def) return '';
@@ -405,5 +421,5 @@
     return imgCache[name];
   }
 
-  window.SiagaIcons = { svg: wrap, image, art, names: Object.keys(ICONS) };
+  window.SiagaIcons = { svg: wrap, image, art, scene, names: Object.keys(ICONS) };
 })();

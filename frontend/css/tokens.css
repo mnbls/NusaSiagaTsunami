@@ -1,0 +1,128 @@
+/* Nusa Siaga — token desain. Semua warna, huruf, jarak, dan gerak diambil dari file ini.
+   Penjelasan dan aturan pakainya: docs/DESIGN-SYSTEM.md */
+:root {
+  color-scheme: light;
+
+  /* Tinta dan kertas */
+  --ink: #23263a;
+  --ink-2: #4b5169;       /* teks pendukung, kontras 7:1 di atas putih */
+  --paper: #ffffff;
+  --cream: #fffaf0;
+  --line: #cfdde4;
+
+  /* Laut bertingkat seperti garis kedalaman di peta: 1 paling dalam, 5 paling dangkal */
+  --sea-1: #0b4a70;
+  --sea-2: #126b98;
+  --sea-3: #2595c2;
+  --sea-4: #58c2d6;
+  --sea-5: #a9e3e4;
+  --foam: #e8f7f5;
+  --sky: #cdeff2;
+  --sky-low: #fdf3d3;
+  --sand: #ffdf9e;
+  --sand-2: #efc26f;
+  --leaf: #6fc65a;
+  --leaf-2: #419447;
+  /* Dasar laut: arus gelap yang melintang di belakang peta dan misi. */
+  --floor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 40C14 34 22 52 36 49C52 45 58 38 72 45C84 51 92 44 100 48V57C90 54 84 62 70 57C56 52 50 60 36 61C22 62 12 50 0 55Z' fill='%230f5f8a'/%3E%3C/svg%3E");
+
+  /* Warna yang punya arti. Jangan dipakai untuk hiasan. */
+  --go: #ff9229;          /* tindakan utama: warna rompi pelampung Tuti */
+  --go-lip: #c25a00;
+  --star: #ffc93c;        /* bintang dan hadiah */
+  --ok: #2b9a48;          /* benar, aman, selesai */
+  --ok-ink: #17652d;
+  --ok-bg: #dcf5df;
+  --bad: #e5484d;         /* keliru, bahaya, nyawa */
+  --bad-ink: #a51b23;
+  --bad-bg: #ffe5e2;
+  --tip-bg: #fff3cd;      /* catatan dan petunjuk */
+
+  /* Lis perahu bawaan (dipakai bila layar tidak punya pulau) */
+  --lv: #58c2d6;
+  --lv-d: #0b4a70;
+  --lv-bg: #e2f5f6;
+
+  /* Huruf */
+  --display: "Lilita One", "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Andika", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --t-xs: .875rem;
+  --t-s: 1rem;
+  --t-m: 1.125rem;
+  --t-xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --t-2xl: clamp(1.9rem, 1.4rem + 2vw, 2.9rem);
+  --t-hero: clamp(3.4rem, 1.6rem + 7.4vw, 7rem);
+
+  --gap: 24px;            /* jarak antarbagian di panel dan halaman */
+
+  /* Bentuk. Lambung: sudut atas kecil, sudut bawah besar, seperti lambung perahu. */
+  --r-m: 16px;
+  --r-l: 22px;
+  --hull: 14px 14px 26px 26px;
+  --hull-s: 11px 11px 19px 19px;
+  --lip: 6px;             /* bibir bawah: tanda benda ini bisa ditekan */
+  --lip-s: 4px;
+
+  /* Gerak */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --fast: .12s;
+  --mid: .26s;
+
+  /* Urutan lapisan */
+  --z-top: 20;
+  --z-toast: 40;
+  --z-modal: 60;
+  --z-story: 90;
+  --z-cel: 200;
+
+  --bar-h: 64px;
+}
+
+/* Lis perahu tiap pulau: --lv warna utama, --lv-d warna tua (teks), --lv-bg latar muda.
+   Hanya penanda pulau. Status memakai warna arti di atas. */
+[data-island="basic"]     { --lv: #f5b72c; --lv-d: #7d4f00; --lv-bg: #fff3cf; }
+[data-island="sim"]       { --lv: #46a6e8; --lv-d: #125a92; --lv-bg: #e0f1fd; }
+[data-island="struct"]    { --lv: #e2714f; --lv-d: #8f311d; --lv-bg: #ffe9e2; }
+[data-island="nonstruct"] { --lv: #9379de; --lv-d: #4a3598; --lv-bg: #eeeaff; }
+[data-island="response"]  { --lv: #35b267; --lv-d: #12643a; --lv-bg: #dff6e7; }
+[data-island="recovery"]  { --lv: #1fb3a6; --lv-d: #0a6159; --lv-bg: #d9f5f1; }
+[data-island="history"]   { --lv: #dd6793; --lv-d: #8a2850; --lv-bg: #ffe8f0; }
+[data-island="final"]     { --lv: #3a5fb8; --lv-d: #1d3473; --lv-bg: #e5ebfc; }
+
+@media (max-width: 640px) {
+  :root { --bar-h: 56px; --t-m: 1.0625rem; }
+}
+
+/* ===== Dasar ===== */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-color: var(--sea-3) transparent; }
+html, body { margin: 0; }
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: hidden;
+  font: 400 var(--t-m)/1.5 var(--body);
+  color: var(--ink);
+  background: var(--foam);
+  accent-color: var(--sea-2);
+  -webkit-tap-highlight-color: transparent;
+}
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 400; font-synthesis: none; line-height: 1.08; letter-spacing: .005em; text-wrap: balance; }
+p { text-wrap: pretty; }
+b, strong { font-weight: 700; }
+::selection { background: var(--star); color: var(--ink); }
+input { caret-color: var(--go-lip); }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+#app:focus { outline: none; box-shadow: none; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.ico { display: inline-block; width: 1em; height: 1em; flex: none; vertical-align: -.14em; overflow: visible; }
+.art { display: block; width: 100%; height: auto; }
+.tuti { display: block; width: 100%; height: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important; }
+}

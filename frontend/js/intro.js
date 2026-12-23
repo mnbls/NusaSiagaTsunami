@@ -7,7 +7,7 @@
 
   const SCENES = [
     {
-      key: 'title', tag: 'Tsunami Awareness', phase: '',
+      key: 'title', tag: 'Pembuka', phase: '',
       title: 'Memahami, Bersiap, dan Tetap Aman',
       text: 'Halo! Aku Tuti si Penyu. Sebelum mulai bermain, ikut aku mengenal tsunami dulu, yuk. Kita akan belajar dari pulau kecil ini.'
     },
@@ -78,21 +78,21 @@
     {
       key: 'ready', tag: 'Ayo mulai!', phase: '',
       title: 'Siap jadi Pahlawan Siaga?',
-      text: 'Sekarang saatnya mempraktikkan semua yang kamu pelajari. Jelajahi 4 pulau: Pulau Ilmu (mengenal tsunami), Pulau Benteng (mitigasi struktural), Pulau Siaga Warga (mitigasi non-struktural), dan Pulau Tanggap (sebelum, saat, dan sesudah tsunami).',
+      text: 'Sekarang saatnya mempraktikkan semua yang kamu pelajari. Ayo jelajahi pulau-pulau, selesaikan misinya, dan jadi Pahlawan Siaga Tsunami!',
       credit: 'Sumber materi: presentasi "Tsunami Awareness: Understanding, Preparing, and Staying Safe" (UPN "Veteran" Yogyakarta).'
     }
   ];
 
   // Posisi kamera dan suasana untuk tiap adegan.
   const CAMS = {
-    title:  { pos: [0, 45, 100],   look: [0, 4, 0],     sky: 0x8fd3ff, light: 1,    orbit: 0.35 },
-    what:   { pos: [150, 80, 120], look: [0, 4, 48],    sky: 0x8fd3ff, light: 1,    orbit: 0 },
-    cause:  { pos: [-28, 24, 16],  look: [-82, 12, -56], sky: 0x9cc4e6, light: 0.9, orbit: 0 },
+    title:  { pos: [0, 45, 100],   look: [0, 4, 0],     sky: 0xa9e3e4, light: 1,    orbit: 0.35 },
+    what:   { pos: [150, 80, 120], look: [0, 4, 48],    sky: 0xa9e3e4, light: 1,    orbit: 0 },
+    cause:  { pos: [-28, 24, 16],  look: [-82, 12, -56], sky: 0xa3cdd8, light: 0.9, orbit: 0 },
     impact: { pos: [36, 20, 48],   look: [0, 2, 12],    sky: 0x6f7f9c, light: 0.7,  orbit: 0 },
-    pre:    { pos: [-55, 36, 62],  look: [0, 4, 6],     sky: 0x9fe0ff, light: 1.05, orbit: 0 },
+    pre:    { pos: [-55, 36, 62],  look: [0, 4, 6],     sky: 0xb9ecef, light: 1.05, orbit: 0 },
     during: { pos: [-105, 55, 80], look: [0, 4, 28],    sky: 0x7f93b5, light: 0.8,  orbit: 0 },
-    after:  { pos: [-30, 30, 20],  look: [-4, 10, -9],  sky: 0xaee0ff, light: 1,    orbit: 0 },
-    mitig:  { pos: [92, 48, 112],  look: [0, 0, 34],    sky: 0x8fd3ff, light: 1,    orbit: 0 },
+    after:  { pos: [-30, 30, 20],  look: [-4, 10, -9],  sky: 0xbdeaea, light: 1,    orbit: 0 },
+    mitig:  { pos: [92, 48, 112],  look: [0, 0, 34],    sky: 0xa9e3e4, light: 1,    orbit: 0 },
     ready:  { pos: [0, 70, 130],   look: [0, 2, 0],     sky: 0xffc48a, light: 1,    orbit: 0.5 }
   };
 
@@ -130,16 +130,16 @@
       <canvas class="intro-canvas" aria-hidden="true"></canvas>
       <div class="intro-top">
         <div class="intro-progress">
-          ${SCENES.map((s, i) => `<button class="seg" type="button" data-i="${i}" aria-label="Bagian ${i + 1}: ${esc(s.title)}"><i></i></button>`).join('')}
+          ${SCENES.map((s, i) => `<button class="st-seg" type="button" data-i="${i}" aria-label="Bagian ${i + 1}: ${esc(s.title)}"><i></i></button>`).join('')}
         </div>
-        <button class="btn small ghost intro-skip" type="button">Lewati ${ic('cross')}</button>
+        <button class="btn small white intro-skip" type="button">Lewati ${ic('cross')}</button>
       </div>
-      <section class="intro-panel card">
+      <section class="intro-panel">
         <div class="intro-body" aria-live="polite"></div>
         <div class="intro-nav">
-          <button class="btn ghost intro-prev" type="button">${ic('arrow-left')} Kembali</button>
+          <button class="btn intro-prev" type="button">${ic('arrow-left')} Kembali</button>
           <span class="intro-count"></span>
-          <button class="btn green intro-next" type="button"></button>
+          <button class="btn go intro-next" type="button"></button>
         </div>
       </section>`;
     document.body.appendChild(root);
@@ -147,7 +147,7 @@
     root.querySelector('.intro-prev').addEventListener('click', () => go(idx - 1));
     root.querySelector('.intro-next').addEventListener('click', () => (idx === SCENES.length - 1 ? close('finish') : go(idx + 1)));
     root.querySelector('.intro-skip').addEventListener('click', () => close('skip'));
-    root.querySelectorAll('.seg').forEach(b => b.addEventListener('click', () => go(Number(b.dataset.i))));
+    root.querySelectorAll('.st-seg').forEach(b => b.addEventListener('click', () => go(Number(b.dataset.i))));
     window.addEventListener('keydown', e => {
       if (!root.classList.contains('open')) return;
       if (e.key === 'ArrowRight') { e.preventDefault(); root.querySelector('.intro-next').click(); }
@@ -162,13 +162,34 @@
     build();
     root.classList.add('open');
     document.body.classList.add('intro-open');
-    if (!world) world = createWorld(root.querySelector('.intro-canvas'));
-    if (!world) root.classList.add('no3d');
     go(0, true);
     last = 0;
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(loop);
     root.querySelector('.intro-next').focus();
+    // Teks cerita langsung terbaca. Dunia 3D menyusul begitu Three.js selesai diunduh.
+    if (!world) loadThree().then(() => {
+      if (!world) world = createWorld(root.querySelector('.intro-canvas'));
+      root.classList.toggle('no3d', !world);
+      if (world) { world.resize(); world.setScene(SCENES[idx].key, true); }
+    });
+  }
+
+  // Three.js diambil dari CDN. Tanpa internet, dicoba salinan lokal di assets/vendor/ kalau ada.
+  let threeLoad = null;
+  function loadThree() {
+    if (window.THREE) return Promise.resolve();
+    const add = src => new Promise((ok, no) => {
+      const el = document.createElement('script');
+      el.src = src;
+      el.onload = ok;
+      el.onerror = () => { el.remove(); no(); };
+      document.head.appendChild(el);
+    });
+    threeLoad = threeLoad || add('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js')
+      .catch(() => add('assets/vendor/three.min.js'))
+      .catch(() => { threeLoad = null; });
+    return threeLoad;
   }
 
   function close(reason) {
@@ -179,7 +200,12 @@
     if (opts.onClose) opts.onClose(reason);
   }
 
-  const sceneSay = s => `${s.title}. ${s.text || (s.chips ? s.chips.map(c => c.t).join(', ') + '.' : '')}${s.note ? ' ' + s.note : ''}`;
+  // Mode usia 9-10 tahun: bagian radiasi nuklir tidak ditampilkan dan tidak dibacakan.
+  const chipsOf = s => (s.chips || []).filter(c => !(opts.young && c.ic === 'radiation'));
+  const sceneSay = s => {
+    const all = chipsOf(s).length === (s.chips || []).length;
+    return `${s.title}. ${s.text || (s.chips && all ? s.chips.map(c => c.t).join(', ') + '.' : '')}${s.note ? ' ' + s.note : ''}`;
+  };
 
   function go(i, instant) {
     if (i < 0 || i >= SCENES.length) return;
@@ -191,10 +217,10 @@
     const body = root.querySelector('.intro-body');
     body.innerHTML = `
       <div class="ip-head">${mascot}
-        <div>${s.tag ? `<span class="phase-tag ${s.phase}">${esc(s.tag)}</span>` : ''}<h2>${esc(s.title)}</h2></div>
+        <div><h2>${esc(s.title)}</h2>${s.tag ? `<span class="tag">${esc(s.tag)}</span>` : ''}</div>
       </div>
       ${s.text ? `<p class="ip-text">${esc(s.text)}</p>` : ''}
-      ${s.chips ? `<ul class="ip-chips">${s.chips.map((c, n) => `<li style="--d:${n}">
+      ${s.chips ? `<ul class="ip-chips">${chipsOf(s).map((c, n) => `<li style="--d:${n}">
           <span class="ic-emo" aria-hidden="true">${ic(c.ic)}</span><div><b>${esc(c.t)}</b><span>${esc(c.d)}</span></div></li>`).join('')}</ul>` : ''}
       ${s.groups ? `<div class="ip-groups">${s.groups.map((g, n) => `<div class="ip-group" style="--d:${n}"><h3>${esc(g.h)}</h3>
           <ul>${g.items.map(([name, label]) => `<li>${ic(name)}<span>${esc(label)}</span></li>`).join('')}</ul></div>`).join('')}</div>` : ''}
@@ -205,7 +231,7 @@
     void body.offsetWidth;
     body.classList.add('swap');
 
-    root.querySelectorAll('.seg').forEach((b, n) => {
+    root.querySelectorAll('.st-seg').forEach((b, n) => {
       b.classList.toggle('done', n < i);
       b.classList.toggle('active', n === i);
       b.setAttribute('aria-current', n === i ? 'step' : 'false');
@@ -239,9 +265,9 @@
 
     const INK = 0x23263a;
     const scene = new T.Scene();
-    const sky = new T.Color(0x8fd3ff);
+    const sky = new T.Color(0xa9e3e4);
     scene.background = sky;
-    scene.fog = new T.Fog(0x8fd3ff, 200, 560);
+    scene.fog = new T.Fog(0xa9e3e4, 200, 560);
     const camera = new T.PerspectiveCamera(45, 1, 0.5, 1200);
 
     // Toon shading 3 tingkat + garis tepi (inverted hull) untuk kesan kartun.
@@ -273,7 +299,7 @@
     waterGeo.rotateX(-Math.PI / 2);
     const wPos = waterGeo.attributes.position;
     const wBase = Float32Array.from(wPos.array);
-    const water = new T.Mesh(waterGeo, toon(0x2f8ee0));
+    const water = new T.Mesh(waterGeo, toon(0x1f8ab6));
     scene.add(water);
 
     // --- Pulau ---
@@ -427,7 +453,7 @@
     });
 
     // Banjir dan puing (adegan dampak)
-    const floodMat = new T.MeshBasicMaterial({ color: 0x3a8fd6, transparent: true, opacity: 0.78 });
+    const floodMat = new T.MeshBasicMaterial({ color: 0x2f93b8, transparent: true, opacity: 0.78 });
     const flood = new T.Mesh(new T.CircleGeometry(29, 48), floodMat);
     flood.rotation.x = -Math.PI / 2;
     flood.position.y = -1;
@@ -512,7 +538,7 @@
     const lineGeo = toWorld(new T.ExtrudeGeometry(new T.Shape(grown), { depth: 151, bevelEnabled: false }));
     lineGeo.translate(0.5, 0, 0);
     const wave = new T.Group();
-    wave.add(mk(waveGeo, toon(0x1565b8), 0, 0, 0, 0));
+    wave.add(mk(waveGeo, toon(0x0f6a97), 0, 0, 0, 0));
     wave.add(new T.Mesh(lineGeo, outlineMat));
     const foam = [];
     for (let i = 0; i < 16; i++) {
@@ -579,7 +605,7 @@
       const panel = root.querySelector('.intro-panel');
       const pr = panel ? panel.getBoundingClientRect() : null;
       let ox = 0, oy = 0;
-      if (pr && w > 760) ox = -(pr.right) / 2.4;
+      if (pr && pr.right < w * 0.75) ox = -(pr.right) / 2.4;
       else if (pr) oy = (h - pr.top) / 2.2;
       camera.setViewOffset(w, h, ox, oy, w, h);
       camera.updateProjectionMatrix();

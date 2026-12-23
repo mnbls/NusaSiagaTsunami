@@ -10,7 +10,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#2f8ee0">
+<meta name="theme-color" content="#0b4a70">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nusa Siaga">
 <meta property="og:title" content="Nusa Siaga — Petualangan Mitigasi Tsunami">
@@ -46,34 +46,32 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="frontend/css/style.css?v=202612101726">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Lilita+One&display=swap" rel="stylesheet">
+<!-- Gaya: tokens (warna, huruf, jarak), ui (komponen), screens (layar), mission (misi), stories (cerita, medali, film). -->
+<link rel="stylesheet" href="frontend/css/tokens.css?v=202612230326">
+<link rel="stylesheet" href="frontend/css/ui.css?v=202612230326">
+<link rel="stylesheet" href="frontend/css/screens.css?v=202612230326">
+<link rel="stylesheet" href="frontend/css/mission.css?v=202612230326">
+<link rel="stylesheet" href="frontend/css/stories.css?v=202612230326">
 </head>
 <body>
 
-<div class="deco" aria-hidden="true">
-  <span class="sun"></span>
-  <span class="cloud c1"></span>
-  <span class="cloud c2"></span>
-  <span class="cloud c3"></span>
-  <div class="waves"></div>
-</div>
-
-<header class="topbar">
-  <div class="top-left">
-    <button class="pill nav-btn" id="backBtn" type="button" hidden aria-label="Kembali"><span data-ico="arrow-left" aria-hidden="true"></span><span class="nav-lbl">Kembali</span></button>
-    <button class="pill nav-btn" id="homeBtn" type="button" hidden aria-label="Beranda"><span data-ico="house" aria-hidden="true"></span><span class="nav-lbl">Beranda</span></button>
-    <button class="logo" id="logoBtn" type="button"><span class="logo-ico" data-ico="wave" aria-hidden="true"></span> Nusa Siaga</button>
+<header class="topbar" id="topbar">
+  <div class="tb-side">
+    <button class="tb-btn" id="backBtn" type="button" hidden aria-label="Kembali"><span data-ico="arrow-left" aria-hidden="true"></span><span class="tb-lbl">Kembali</span></button>
+    <button class="tb-btn" id="homeBtn" type="button" hidden aria-label="Beranda"><span data-ico="house" aria-hidden="true"></span><span class="tb-lbl">Beranda</span></button>
+    <button class="tb-btn tb-player" id="playerBtn" type="button"></button>
   </div>
-  <div class="top-right">
-    <span class="pill" title="Total bintang"><span data-ico="star" aria-hidden="true"></span> <b id="starTotal">0</b>/<span id="starMax">0</span></span>
-    <button class="pill icon" id="soundBtn" type="button" aria-pressed="true" aria-label="Suara"></button>
+  <div class="tb-side">
+    <button class="tb-btn" id="starBtn" type="button" hidden><span data-ico="star" aria-hidden="true"></span><b id="starTotal">0</b><small>/<span id="starMax">0</span></small></button>
+    <button class="tb-btn" id="soundBtn" type="button" aria-pressed="true" aria-label="Suara"></button>
+    <button class="tb-btn" id="setBtn" type="button" aria-label="Pengaturan" title="Pengaturan"><span data-ico="gear" aria-hidden="true"></span></button>
   </div>
 </header>
 
 <main id="app" tabindex="-1">
   <!-- Isi awal untuk pembaca tanpa JavaScript (mesin pencari, agen AI). game.js langsung menggantinya saat dimuat. -->
-  <section class="card">
+  <section class="doc">
     <h1>Nusa Siaga: Petualangan Mitigasi Tsunami</h1>
     <p>Nusa Siaga adalah game edukasi gratis berbasis web tentang mitigasi bencana tsunami untuk anak kelas 4–6 SD. Pemain ditemani Tuti si Penyu menjelajahi 8 pulau dan menyelesaikan 40 misi interaktif: simulasi, lari ke tempat tinggi, menyusun rute evakuasi, dan memasangkan kartu. Setiap jawaban disertai penjelasan, dan setiap misi ditutup dengan rangkuman.</p>
     <h2>Delapan pulau</h2>
@@ -101,18 +99,18 @@
 <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
 <div id="modal" class="modal"></div>
 
-<!-- Three.js: pakai salinan lokal di assets/vendor/ jika ada (bisa tanpa internet), kalau tidak ada ambil dari CDN. -->
-<script src="assets/vendor/three.min.js"></script>
-<script>window.THREE || document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');</script>
-<script src="frontend/js/icons.js?v=202612101726"></script>
-<script src="frontend/js/intro.js?v=202612101726"></script>
-<script src="frontend/js/explain.js?v=202612101726"></script>
-<script src="frontend/js/music.js?v=202612101726"></script>
-<script src="frontend/js/celebrate.js?v=202612101726"></script>
-<script src="assets/audio/voice/manifest.js?v=202612101726"></script>
-<script src="frontend/js/firebase-config.js?v=202612101726"></script>
-<script src="frontend/js/game.js?v=202612101726"></script>
+<script src="frontend/js/icons.js?v=202612230326"></script>
+<script src="frontend/js/tuti.js?v=202612230326"></script>
+<script src="frontend/js/world.js?v=202612230326"></script>
+<!-- intro.js mengambil Three.js sendiri, hanya saat cerita 3D dibuka. -->
+<script src="frontend/js/intro.js?v=202612230326"></script>
+<script src="frontend/js/explain.js?v=202612230326"></script>
+<script src="frontend/js/music.js?v=202612230326"></script>
+<script src="frontend/js/celebrate.js?v=202612230326"></script>
+<script src="assets/audio/voice/manifest.js?v=202612230326"></script>
+<script src="frontend/js/firebase-config.js?v=202612230326"></script>
+<script src="frontend/js/game.js?v=202612230326"></script>
 <!-- Login dan database online (Firebase). Tanpa konfigurasi, game tetap berjalan dalam mode tamu. -->
-<script type="module" src="frontend/js/cloud.js?v=202612101726"></script>
+<script type="module" src="frontend/js/cloud.js?v=202612230326"></script>
 </body>
 </html>

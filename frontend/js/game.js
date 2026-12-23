@@ -1056,11 +1056,11 @@
     { ic: 'ripple', short: 'Hanya 1 gelombang', label: 'Tsunami hanya terdiri dari satu gelombang.', zone: 'false', why: 'Salah. Tsunami bisa datang berkali-kali, dan gelombang pertama belum tentu yang terbesar.' },
     { ic: 'tectonic', short: 'Paling sering: gempa', label: 'Gempa bawah laut adalah penyebab tsunami yang paling sering terjadi.', zone: 'true', why: 'Benar! Sebagian besar tsunami dipicu oleh gempa tektonik bawah laut.' },
     { ic: 'rain', short: 'Hanya saat badai', label: 'Tsunami hanya bisa terjadi saat cuaca buruk.', zone: 'false', why: 'Salah. Tsunami tidak bergantung pada cuaca dan bisa datang saat langit cerah.' },
-    { ic: 'no-entry', short: 'Lewat muara sungai', label: 'Gelombang tsunami bisa merambat naik lewat muara sungai.', zone: 'true', why: 'Benar! Karena itu, jauhi sungai dan muara saat evakuasi.' }
+    { ic: 'river', short: 'Lewat muara sungai', label: 'Gelombang tsunami bisa merambat naik lewat muara sungai.', zone: 'true', why: 'Benar! Karena itu, jauhi sungai dan muara saat evakuasi.' }
   ];
   const TF_CFG = {
-    left: { key: 'true', label: 'Benar', sub: 'pernyataan tepat', ic: 'verified', cls: 'z-safe', btn: 'green' },
-    right: { key: 'false', label: 'Salah', sub: 'pernyataan keliru', ic: 'no-entry', cls: 'z-risk', btn: 'red' },
+    left: { key: 'true', label: 'Benar', sub: 'pernyataan tepat', ic: 'verified', cls: 'z-safe' },
+    right: { key: 'false', label: 'Salah', sub: 'pernyataan keliru', ic: 'no-entry', cls: 'z-risk' },
     unit: 'Pernyataan', statement: true
   };
 
@@ -1345,8 +1345,8 @@
     { ic: 'house', short: 'Menyapu daratan', label: 'Gelombang menghantam dan masuk jauh ke daratan.', zone: 'shore', why: 'Di pantai, tsunami bisa merusak bangunan dan masuk jauh ke daratan.' }
   ];
   const DEEP_CFG = {
-    left: { key: 'deep', label: 'Laut dalam', sub: 'jauh dari pantai', ic: 'ripple', cls: 'z-deepsea', btn: 'blue' },
-    right: { key: 'shore', label: 'Dekat pantai', sub: 'laut dangkal', ic: 'shoal', cls: 'z-shoresea', btn: '' },
+    left: { key: 'deep', label: 'Laut dalam', sub: 'jauh dari pantai', ic: 'ripple', cls: 'z-deepsea' },
+    right: { key: 'shore', label: 'Dekat pantai', sub: 'laut dangkal', ic: 'shoal', cls: 'z-shoresea' },
     unit: 'Kartu', statement: true
   };
 
@@ -1360,8 +1360,8 @@
     { ic: 'house', short: 'Masuk jauh ke darat', label: 'Bisa masuk jauh ke daratan dan merusak bangunan.', zone: 'tsunami', why: 'Tsunami bisa menerjang jauh ke daratan, tidak seperti ombak biasa.' }
   ];
   const WAVE_CFG = {
-    left: { key: 'wind', label: 'Ombak biasa', sub: 'karena angin', ic: 'gull', cls: 'z-deepsea', btn: 'blue' },
-    right: { key: 'tsunami', label: 'Tsunami', sub: 'karena gangguan dasar laut', ic: 'wave', cls: 'z-risk', btn: 'red' },
+    left: { key: 'wind', label: 'Ombak biasa', sub: 'karena angin', ic: 'gull', cls: 'z-deepsea' },
+    right: { key: 'tsunami', label: 'Tsunami', sub: 'karena gangguan dasar laut', ic: 'wave', cls: 'z-risk' },
     unit: 'Kartu', statement: true
   };
 
@@ -1508,8 +1508,8 @@
     { ic: 'crack', short: 'Biarkan retak', label: 'Membiarkan retakan tanggul tanpa diperbaiki.', zone: 'harm', why: 'Retakan kecil yang dibiarkan bisa membuat tanggul jebol saat dibutuhkan.' }
   ];
   const CARE_CFG = {
-    left: { key: 'care', label: 'Merawat', sub: 'menjaga pertahanan pantai', ic: 'verified', cls: 'z-safe', btn: 'green' },
-    right: { key: 'harm', label: 'Merusak', sub: 'melemahkan pertahanan', ic: 'no-entry', cls: 'z-risk', btn: 'red' },
+    left: { key: 'care', label: 'Merawat', sub: 'menjaga pertahanan pantai', ic: 'verified', cls: 'z-safe' },
+    right: { key: 'harm', label: 'Merusak', sub: 'melemahkan pertahanan', ic: 'no-entry', cls: 'z-risk' },
     unit: 'Tindakan', statement: true
   };
 
@@ -1602,8 +1602,8 @@
     { ic: 'send', short: 'Katanya dari orang lain', label: 'Kabar dari teman yang katanya mendengar dari orang lain.', zone: 'hoax', why: 'Kabar dari mulut ke mulut belum tentu benar. Cek sumber resminya.' }
   ];
   const HOAX_CFG = {
-    left: { key: 'official', label: 'Info resmi', sub: 'boleh dipercaya', ic: 'verified', cls: 'z-safe', btn: 'green' },
-    right: { key: 'hoax', label: 'Hoaks', sub: 'belum pasti benar', ic: 'no-entry', cls: 'z-risk', btn: 'red' },
+    left: { key: 'official', label: 'Info resmi', sub: 'boleh dipercaya', ic: 'verified', cls: 'z-safe' },
+    right: { key: 'hoax', label: 'Hoaks', sub: 'belum pasti benar', ic: 'no-entry', cls: 'z-risk' },
     unit: 'Informasi', statement: true
   };
 
@@ -1737,8 +1737,8 @@
   ];
 
   const ZONE_CFG = {
-    left: { key: 'risk', label: 'Zona rawan', sub: 'dekat pantai', ic: 'wave', cls: 'z-risk', btn: 'red' },
-    right: { key: 'safe', label: 'Zona aman', sub: 'tinggi / jauh dari pantai', ic: 'mountain', cls: 'z-safe', btn: 'green' },
+    left: { key: 'risk', label: 'Zona rawan', sub: 'dekat pantai', ic: 'wave', cls: 'z-risk' },
+    right: { key: 'safe', label: 'Zona aman', sub: 'tinggi / jauh dari pantai', ic: 'mountain', cls: 'z-safe' },
     unit: 'Bangunan'
   };
 
@@ -1867,8 +1867,8 @@
     { ic: 'swim', short: 'Main di genangan', label: 'Bermain di genangan air bercampur puing.', zone: 'danger', why: 'Genangan bisa berisi benda tajam, kuman, dan arus listrik.' }
   ];
   const AFTER_SORT_CFG = {
-    left: { key: 'safe', label: 'Aman', sub: 'boleh dilakukan', ic: 'verified', cls: 'z-safe', btn: 'green' },
-    right: { key: 'danger', label: 'Bahaya', sub: 'jangan dilakukan', ic: 'no-entry', cls: 'z-risk', btn: 'red' },
+    left: { key: 'safe', label: 'Aman', sub: 'boleh dilakukan', ic: 'verified', cls: 'z-safe' },
+    right: { key: 'danger', label: 'Bahaya', sub: 'jangan dilakukan', ic: 'no-entry', cls: 'z-risk' },
     unit: 'Tindakan', statement: true
   };
 
@@ -1927,8 +1927,8 @@
     { ic: 'building', short: 'Layanan publik lebih baik', label: 'Peningkatan fungsi pelayanan publik.', zone: 'rekon', why: 'Meningkatkan fungsi pelayanan publik termasuk rekonstruksi.' }
   ];
   const REHAB_CFG = {
-    left: { key: 'rehab', label: 'Rehabilitasi', sub: 'memperbaiki dan memulihkan', ic: 'broom', cls: 'z-safe', btn: 'green' },
-    right: { key: 'rekon', label: 'Rekonstruksi', sub: 'membangun kembali lebih baik', ic: 'crane', cls: 'z-deepsea', btn: 'blue' },
+    left: { key: 'rehab', label: 'Rehabilitasi', sub: 'memperbaiki dan memulihkan', ic: 'broom', cls: 'z-safe' },
+    right: { key: 'rekon', label: 'Rekonstruksi', sub: 'membangun kembali lebih baik', ic: 'crane', cls: 'z-deepsea' },
     unit: 'Kegiatan', statement: true
   };
 
@@ -2155,8 +2155,8 @@
     { ic: 'megaphone', short: 'Kearifan lokal', label: 'Kearifan lokal seperti smong bisa menyelamatkan nyawa.', zone: 'fact', why: 'Fakta! Smong membuat warga Simeulue segera lari ke bukit pada 2004.' }
   ];
   const MYTH_CFG = {
-    left: { key: 'fact', label: 'Fakta', sub: 'sesuai kenyataan', ic: 'verified', cls: 'z-safe', btn: 'green' },
-    right: { key: 'myth', label: 'Mitos', sub: 'anggapan keliru', ic: 'no-entry', cls: 'z-risk', btn: 'red' },
+    left: { key: 'fact', label: 'Fakta', sub: 'sesuai kenyataan', ic: 'verified', cls: 'z-safe' },
+    right: { key: 'myth', label: 'Mitos', sub: 'anggapan keliru', ic: 'no-entry', cls: 'z-risk' },
     unit: 'Pernyataan', statement: true
   };
 
@@ -2241,8 +2241,8 @@
     { ic: 'zoning', short: 'Tata ruang', label: 'Mengatur tata ruang pesisir.', zone: 'nonstruct', why: 'Aturan tata ruang termasuk mitigasi non-struktural.' }
   ];
   const FINAL_KIND_CFG = {
-    left: { key: 'struct', label: 'Struktural', sub: 'membangun secara fisik', ic: 'seawall', cls: 'z-deepsea', btn: 'blue' },
-    right: { key: 'nonstruct', label: 'Non-struktural', sub: 'pengetahuan dan aturan', ic: 'siren', cls: 'z-safe', btn: 'green' },
+    left: { key: 'struct', label: 'Struktural', sub: 'membangun secara fisik', ic: 'seawall', cls: 'z-deepsea' },
+    right: { key: 'nonstruct', label: 'Non-struktural', sub: 'pengetahuan dan aturan', ic: 'siren', cls: 'z-safe' },
     unit: 'Upaya', statement: true
   };
 
@@ -2482,7 +2482,7 @@
     truefalse: lv => playSort(lv, TF_ITEMS, TF_CFG),
     formation: lv => playSequence(lv, FORM_STEPS, 0),
     causes: lv => playMatch(lv, CAUSE_PAIRS, { hint: 'Ketuk satu penyebab di kiri, lalu ketuk penjelasannya di kanan.', wrong: 'Penjelasan' }),
-    lab: playLab,
+    lab: lv => playSim(lv, SIM_LAB),
     quizImpact: lv => playQuiz(lv, save.young ? IMPACT_QS.filter(q => q.ic !== 'radiation') : IMPACT_QS, 0),
     match: lv => playMatch(lv, PAIRS, { hint: 'Ketuk satu bangunan di kiri, lalu ketuk fungsinya di kanan.', wrong: 'Fungsi' }),
     mangrove: playMangrove,
@@ -2507,7 +2507,7 @@
   // Simpanan versi 2: beberapa profil siswa di satu perangkat dan pengaturan bersama.
   // `save` adalah tampilan profil yang sedang bermain, digabung dengan pengaturan, supaya kode lain tetap memakai save.xxx.
   const PROFILE_KEYS = ['name', 'cls', 'stars', 'explained', 'stats', 'tests'];
-  const SETTING_KEYS = ['sound', 'relaxed', 'introSeen', 'young', 'talk'];
+  const SETTING_KEYS = ['sound', 'relaxed', 'introSeen', 'young', 'talk', 'welcomed'];
   const store = loadStore();
   const save = {};
   useProfile(store.current);
@@ -2517,7 +2517,7 @@
   }
   function loadStore() {
     const obj = v => (v && typeof v === 'object' ? v : {});
-    const defaults = { sound: true, relaxed: false, introSeen: false, young: false, talk: true };
+    const defaults = { sound: true, relaxed: false, introSeen: false, young: false, talk: true, welcomed: false };
     let raw = null;
     try { raw = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (e) { /* penyimpanan tidak tersedia */ }
     if (raw && raw.v === 2 && raw.profiles && typeof raw.profiles === 'object') {
@@ -2620,12 +2620,20 @@
   const music = window.SiagaMusic || { play() {}, stop() {}, mood() {} };
   /* ----- Navigasi: tombol Kembali dan Beranda di bilah atas ----- */
   // Setiap layar utama mencatat dirinya. Kembali membuka layar sebelumnya, Beranda membuka layar awal.
+  // Layar singgah (misi, tes, perkenalan, pilih pemain) dilupakan begitu ditinggalkan, dan layar yang sudah pernah dibuka
+  // tidak ditumpuk dua kali. Jadi Kembali dari pulau selalu ke peta, tidak masuk lagi ke misi yang baru ditinggalkan.
   let navStack = [];
+  const PASSING = ['level', 'test', 'welcome', 'profiles', 'ready'];
   function navMark(key, fn) {
-    const top = navStack[navStack.length - 1];
-    if (top && top.key === key) top.fn = fn;
-    else navStack.push({ key, fn });
-    if (navStack.length > 30) navStack.shift();
+    const kind = k => k.split(':')[0];
+    const top = () => (navStack.length ? kind(navStack[navStack.length - 1].key) : '');
+    while (PASSING.includes(top()) && top() !== kind(key)) navStack.pop();
+    if (top() === 'level') navStack.pop();
+    const seen = navStack.findIndex(x => x.key === key);
+    if (seen >= 0) navStack.length = seen;
+    // Masuk pulau langsung dari beranda (tombol Lanjutkan): Kembali tetap lewat peta dulu.
+    if (kind(key) === 'island' && navStack.length === 1) navStack.push({ key: 'map', fn: showMap });
+    navStack.push({ key, fn });
     updateNav();
   }
   function navBack() {
@@ -2635,50 +2643,75 @@
   }
   function updateNav() {
     const onHome = navStack.length <= 1 && (!navStack[0] || navStack[0].key === 'home');
-    const back = document.getElementById('backBtn'), home = document.getElementById('homeBtn');
-    if (back) back.hidden = onHome;
-    if (home) home.hidden = onHome;
+    $('#backBtn').hidden = onHome;
+    $('#homeBtn').hidden = onHome;
+    $('#playerBtn').hidden = !onHome;
+    if (!onHome) guardBack();
   }
+  // Tombol kembali di HP dan browser mengikuti tombol Kembali di layar. Selama anak di luar beranda, satu langkah
+  // cadangan disimpan di riwayat browser, jadi tombol itu tidak menutup game di tengah misi.
+  const INSIDE = 'di-dalam-game';
+  function guardBack() {
+    try { if (history.state !== INSIDE) history.pushState(INSIDE, ''); } catch (e) { /* riwayat tidak tersedia */ }
+  }
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.addEventListener('popstate', () => {
+    if (history.state === INSIDE) return;
+    const layer = $('#modal.open .modal-card') || $('.intro.open, .xp.open, .cel, .cm');
+    if (layer) layer.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    else if ($('#backMap')) $('#backMap').click();
+    else if ($('#homeBtn').hidden) { history.back(); return; }
+    else navBack();
+    if (!$('#homeBtn').hidden) guardBack();
+  });
 
-  function render(html) {
+  // screen menentukan kerangka halaman (lihat body[data-screen] di CSS): home, welcome, map, island, level, result, doc.
+  // island memberi warna lis pulau ke seluruh halaman.
+  function render(html, { screen = 'doc', island = '' } = {}) {
     if (window.SiagaCelebrate && window.SiagaCelebrate.open) window.SiagaCelebrate.close(true);
     screenName = '';
+    missionLive = false;
     clearScreen();
     music.mood('calm');
     closeModal();
+    document.body.dataset.screen = screen;
+    document.body.dataset.island = island;
     app.innerHTML = html;
     window.scrollTo(0, 0);
     app.focus({ preventScroll: true });
   }
 
+  // Misi yang sedang berjalan tidak langsung ditinggalkan, karena harus diulang dari awal.
+  let missionLive = false;
+  function leaveMission(fn) {
+    if (!missionLive) { fn(); return; }
+    openModal(`<h2>Keluar dari misi?</h2>
+      <p>Misi ini belum selesai. Kalau keluar sekarang, nanti mulai lagi dari awal.</p>
+      <div class="row"><button class="btn go" id="stayBtn" type="button">Lanjut main</button>
+        <button class="btn" id="leaveBtn" type="button">Keluar</button></div>`, { label: 'Keluar dari misi?' });
+    $('#stayBtn').onclick = closeModal;
+    $('#leaveBtn').onclick = () => { closeModal(); fn(); };
+  }
+  // Permainan berwaktu berhenti sebentar selama kotak dialog terbuka.
+  const paused = () => $('#modal').classList.contains('open');
+
   /* ================= Komponen ================= */
 
-  function mascot(mood = 'happy', cls = '') {
-    const mouth = mood === 'sad'
-      ? '<path d="M52 60 Q60 53 68 60" fill="none" stroke="#23263a" stroke-width="3.5" stroke-linecap="round"/>'
-      : '<path d="M51 54 Q60 63 69 54" fill="none" stroke="#23263a" stroke-width="3.5" stroke-linecap="round"/>';
-    const brows = mood === 'sad'
-      ? '<path d="M44 38 L54 41 M76 38 L66 41" stroke="#23263a" stroke-width="3" stroke-linecap="round"/>'
-      : '';
-    return `<svg class="mascot ${cls}" viewBox="0 0 120 112" aria-hidden="true">
-      <ellipse cx="60" cy="105" rx="40" ry="6" fill="#23263a" opacity=".15"/>
-      <ellipse cx="32" cy="94" rx="13" ry="9" fill="#8ee06a" stroke="#23263a" stroke-width="3"/>
-      <ellipse cx="88" cy="94" rx="13" ry="9" fill="#8ee06a" stroke="#23263a" stroke-width="3"/>
-      <ellipse cx="104" cy="66" rx="8" ry="13" transform="rotate(35 104 66)" fill="#8ee06a" stroke="#23263a" stroke-width="3"/>
-      <path d="M12 94 C12 54 108 54 108 94 Z" fill="#4fa83a" stroke="#23263a" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M30 76 L46 68 L60 72 L74 68 L90 76 M46 68 L44 92 M74 68 L76 92 M60 72 L60 92" fill="none" stroke="#2f7a2a" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="60" cy="42" r="27" fill="#8ee06a" stroke="#23263a" stroke-width="3"/>
-      <path d="M33 36 C33 6 87 6 87 36 Z" fill="#ffc93c" stroke="#23263a" stroke-width="3" stroke-linejoin="round"/>
-      <rect x="28" y="32" width="64" height="8" rx="4" fill="#ffc93c" stroke="#23263a" stroke-width="3"/>
-      <path d="M56 18 h8 M60 14 v8" stroke="#ff6b6b" stroke-width="3.5" stroke-linecap="round"/>
-      ${brows}
-      <circle cx="50" cy="48" r="5" fill="#23263a"/><circle cx="51.8" cy="46.2" r="1.7" fill="#fff"/>
-      <circle cx="70" cy="48" r="5" fill="#23263a"/><circle cx="71.8" cy="46.2" r="1.7" fill="#fff"/>
-      <ellipse cx="41" cy="56" rx="5" ry="3" fill="#ff9aa2" opacity=".85"/>
-      <ellipse cx="79" cy="56" rx="5" ry="3" fill="#ff9aa2" opacity=".85"/>
-      ${mouth}
-    </svg>`;
+  // Tuti (lihat tuti.js). mascot() dipakai cerita 3D, animasi pulau, dan film: dengan kelas = kepala saja.
+  const tuti = (o = {}) => (window.SiagaTuti ? window.SiagaTuti.svg(o) : '');
+  const tutiFace = (mood = 'happy') => `<span class="tuti-face" aria-hidden="true">${tuti({ mood, pose: 'rest', crop: 'bust' })}</span>`;
+  const mascot = (mood = 'happy', cls = '') => (cls ? tutiFace(mood) : tuti({ mood, pose: 'wave' }));
+  const nest = (svg, x, y, w, h) => svg.replace('<svg ', `<svg x="${x}" y="${y}" width="${w}" height="${h}" `);
+  const world = window.SiagaWorld;
+
+  // Perahu Tuti: bendera menyala untuk tiap pulau yang tuntas, nama pemain tertulis di lambung.
+  function boatHtml(mood = 'talk', pose = 'wave') {
+    const flags = Object.fromEntries(ISLANDS.map(is => [is.id, islandDone(is.id)]));
+    return world.boat({ flags, captain: (save.name || '').split(' ')[0].slice(0, 14), tuti: nest(tuti({ mood, pose }), 276, 166, 236, 275) });
   }
+  const boatMini = () => world.boatMini(nest(tuti({ mood: 'happy', pose: 'rest', crop: 'bust' }), 52, 22, 48, 48));
+  // Ruas kemajuan: n dari total sudah terisi.
+  const pips = (n, total) => `<span class="pips" aria-hidden="true">${Array.from({ length: total }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;
 
   function starRow(n) {
     return [1, 2, 3].map(i => (i <= n ? ic('star', 'on') : ic('star-empty', 'off'))).join('');
@@ -2704,55 +2737,209 @@
     return i === 0 || starsOf(list[i - 1]) > 0;
   }
   const allDone = () => LEVELS.every(lv => starsOf(lv) > 0);
-  const SHORT_TAG = { basic: 'Dasar', struct: 'Struktural', nonstruct: 'Non-struktural', hist: 'Sejarah', sim: 'Simulasi', final: 'Ujian' };
-  const shortTag = lv => SHORT_TAG[lv.phaseKey] || lv.phase;
   function updateHeader() {
     $('#starTotal').textContent = totalStars();
     $('#starMax').textContent = MAX_STARS;
-    const sb = $('#soundBtn');
-    sb.innerHTML = ic(save.sound ? 'sound-on' : 'sound-off');
-    sb.setAttribute('aria-pressed', String(save.sound));
-    sb.setAttribute('aria-label', save.sound ? 'Matikan suara' : 'Nyalakan suara');
+    $('#starBtn').hidden = !store.current;
+    $('#starBtn').setAttribute('aria-label', `${totalStars()} dari ${MAX_STARS} bintang. Buka hadiahku`);
+    const pb = $('#playerBtn');
+    pb.innerHTML = store.current
+      ? `<span class="ava" aria-hidden="true">${esc((save.name || '?').charAt(0).toUpperCase())}</span><b>${esc(save.name || 'Pemain')}</b>`
+      : `<span class="ava" aria-hidden="true">${ic('kid')}</span><b>Masuk</b>`;
+    pb.setAttribute('aria-label', store.current ? `Pemain: ${save.name}. Ganti pemain` : 'Masuk ke akunmu');
+    $$('#soundBtn, #hudSound').forEach(sb => {
+      sb.innerHTML = ic(save.sound ? 'sound-on' : 'sound-off');
+      sb.setAttribute('aria-pressed', String(save.sound));
+      sb.setAttribute('aria-label', save.sound ? 'Matikan suara' : 'Nyalakan suara');
+    });
+  }
+  function toggleSound() {
+    save.sound = !save.sound;
+    persist();
+    updateHeader();
+    sfx.click();
+    if (save.sound) music.play(); else { music.stop(); stopSpeech(); }
   }
 
   let fbTimer = 0;
-  function showFeedback({ good = true, title, text, next = null, nextLabel = 'Lanjut', nextIcon = 'arrow-right', autoHide = 2800, sayPrefix = '' }) {
-    autoSay(`${sayPrefix ? sayPrefix + ' ' : ''}${good ? cheer() + ' ' : 'Tidak apa-apa. '}${title}. ${text}`);
+  // Umpan balik. Di dalam misi, Tuti menjelaskannya di panel pemandu dan penjelasannya menetap sampai langkah berikutnya.
+  // Di layar lain, pesannya muncul sebentar di bawah layar.
+  // say = kalimat yang dibacakan, bila perlu berbeda dari yang tertulis.
+  function showFeedback({ good = true, title, text, say = text, next = null, nextLabel = 'Lanjut', nextIcon = 'arrow-right', autoHide = 4200, sayPrefix = '' }) {
+    autoSay(`${sayPrefix ? sayPrefix + ' ' : ''}${good ? cheer() + ' ' : 'Tidak apa-apa. '}${title}. ${say}`);
+    if ($('#guide')) {
+      guideSay({ kind: good ? 'good' : 'bad', title, text, say });
+      if (next) guideNext(nextLabel, next, nextIcon);
+      return;
+    }
     const fb = $('#feedback');
     clearTimeout(fbTimer);
     fb.className = 'feedback show ' + (good ? 'good' : 'bad');
-    fb.innerHTML = `${mascot(good ? 'happy' : 'sad', 'mini')}
-      <div class="fb-body"><strong>${esc(title)} ${sayBtn(title + '. ' + text)}</strong><p>${esc(text)}</p>
-      ${next ? `<button class="btn small green" id="fbNext" type="button">${esc(nextLabel)} ${ic(nextIcon)}</button>` : ''}</div>`;
-    if (next) {
-      const b = $('#fbNext');
-      b.addEventListener('click', () => { hideFeedback(); next(); });
-      b.focus({ preventScroll: true });
-    } else {
-      fbTimer = setTimeout(hideFeedback, autoHide);
-    }
+    fb.innerHTML = `${tutiFace(good ? 'proud' : 'sad')}<div class="fb-body"><strong>${esc(title)}</strong><p>${esc(text)}</p></div>`;
+    fbTimer = setTimeout(hideFeedback, autoHide);
+  }
+
+  /* ----- Pemandu misi: satu tempat tetap untuk petunjuk, umpan balik, dan tombol langkah berikutnya ----- */
+  const MOOD = { tell: 'talk', good: 'proud', bad: 'sad', hint: 'think' };
+  function guideSay({ kind = 'tell', title = '', text = '', say = text }) {
+    const g = $('#guide');
+    if (!g) return;
+    g.className = 'guide ' + kind;
+    $('.guide-tuti', g).innerHTML = tuti({ mood: MOOD[kind], pose: kind === 'good' ? 'cheer' : kind === 'hint' ? 'think' : kind === 'bad' ? 'rest' : 'point' });
+    $('.guide-face', g).innerHTML = tutiFace(MOOD[kind]);
+    $('.guide-text', g).innerHTML = `${title ? `<strong>${kind === 'good' ? ic('check') : kind === 'bad' ? ic('cross') : ''}${esc(title)}</strong>` : ''}<p>${esc(text)}</p>`;
+    $('.guide-say', g).innerHTML = sayBtn(title ? `${title}. ${say}` : say);
+    $('.guide-next', g).innerHTML = '';
+    fx($('.guide-box', g), 'say-in');
+  }
+  // Petunjuk singkat di area main tidak punya rekaman; tombol dengar membacakan kalimat pembuka misi yang sudah direkam.
+  const guideTask = (lv, text) => guideSay({ text, say: `${lv.mission} ${lv.how[0]}` });
+  function guideNext(label, fn, icon = 'arrow-right') {
+    const box = $('#guide .guide-next');
+    if (!box) return;
+    box.innerHTML = `<button class="btn go" id="fbNext" type="button">${esc(label)} ${ic(icon)}</button>`;
+    const b = $('#fbNext');
+    b.onclick = () => { b.disabled = true; sfx.click(); fn(); };
+    b.focus({ preventScroll: true });
+  }
+  // Setelah anak melangkah benar, pesan keliru tadi diganti petunjuk misi supaya tidak terus menempel.
+  function guideCalm(lv) {
+    if ($('#guide.bad')) guideSay({ text: lv.mission });
+  }
+  // Akhir misi: penjelasan jawaban terakhir tetap terbaca sampai anak menekan tombolnya sendiri.
+  function endMission(lv, won) {
+    missionLive = false;
+    if (won) guideNext('Lihat hasil', () => finishLevel(lv, lives), 'star');
+    else guideNext('Lihat petunjuk', () => failLevel(lv), 'bulb');
+  }
+  function showTip(text) {
+    const t = $('#tip');
+    if (!t) return;
+    t.hidden = !text;
+    t.innerHTML = text ? `${ic('bulb')}<span><b>Petunjuk Tuti:</b> ${esc(text)}</span>` : '';
+  }
+  // Mainkan animasi singkat; kelasnya dilepas dulu supaya bisa diulang.
+  function fx(el, cls) {
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+  }
+  // Hitung mundur di bilah atas. Berhenti sebentar selama kotak dialog terbuka. Mengembalikan fungsi untuk menghentikannya.
+  function countdown(secs, onEnd, grace = 0) {
+    const bar = $('#tbar');
+    let left = secs + grace, last = performance.now();
+    $('#timer').hidden = false;
+    bar.style.width = '100%';
+    bar.className = '';
+    const id = setInterval(() => {
+      const now = performance.now();
+      if (!paused()) left -= (now - last) / 1000;
+      last = now;
+      const part = Math.max(0, Math.min(1, left / secs));
+      bar.style.width = part * 100 + '%';
+      bar.classList.toggle('low', part < 0.3);
+      if (left <= 0) { clearInterval(id); onEnd(); }
+    }, 100);
+    const stop = () => clearInterval(id);
+    onCleanup(stop);
+    return stop;
+  }
+  // Benda yang bisa diseret ke wadah. targets() = daftar wadah; ketukan biasa dan tombol Enter menjalankan onTap.
+  function draggable(el, { targets, onDrop, onTap = null }) {
+    el.classList.add('drag');
+    el.addEventListener('pointerdown', e => {
+      if (el.disabled || e.button > 0) return;
+      const sx = e.clientX, sy = e.clientY;
+      let ghost = null, at = null;
+      const find = ev => targets().find(t => {
+        const r = t.getBoundingClientRect();
+        return ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
+      }) || null;
+      const move = ev => {
+        if (!ghost && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 8) {
+          ghost = el.cloneNode(true);
+          ghost.removeAttribute('id');
+          ghost.classList.add('drag-ghost');
+          ghost.style.width = el.offsetWidth + 'px';
+          document.body.appendChild(ghost);
+          el.classList.add('lifting');
+        }
+        if (!ghost) return;
+        ghost.style.left = ev.clientX + 'px';
+        ghost.style.top = ev.clientY + 'px';
+        const t = find(ev);
+        if (t !== at) {
+          if (at) at.classList.remove('hover');
+          if (t) t.classList.add('hover');
+          at = t;
+        }
+      };
+      const stop = () => {
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', end);
+        window.removeEventListener('pointercancel', end);
+        if (ghost) ghost.remove();
+        if (at) at.classList.remove('hover');
+        el.classList.remove('lifting');
+      };
+      const end = ev => {
+        const dragged = !!ghost, t = ev.type === 'pointerup' ? find(ev) : null;
+        stop();
+        if (dragged) { if (t) onDrop(t); } else if (ev.type === 'pointerup' && onTap) onTap();
+      };
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', end);
+      window.addEventListener('pointercancel', end);
+      onCleanup(stop);
+    });
+    if (onTap) el.addEventListener('click', e => { if (e.detail === 0) onTap(); });
+  }
+  // Kemajuan misi di bilah atas: n langkah selesai dari total.
+  function setProgress(n, total) {
+    const el = $('#prog');
+    if (!el) return;
+    el.innerHTML = total <= 8 ? pips(n, total) : `<span class="bar"><i style="width:${Math.round(n / total * 100)}%"></i></span>`;
+    el.setAttribute('aria-label', `Kemajuan: ${n} dari ${total}`);
   }
   function hideFeedback() {
     clearTimeout(fbTimer);
     $('#feedback').classList.remove('show');
   }
 
-  function openModal(html) {
+  let modalBack = null;
+  function openModal(html, { label = '', close = true } = {}) {
     const m = $('#modal');
-    m.innerHTML = `<div class="modal-card card" role="dialog" aria-modal="true">${html}</div>`;
+    if (!m.classList.contains('open')) modalBack = document.activeElement;
+    m.innerHTML = `<div class="modal-card" role="dialog" aria-modal="true" ${label ? `aria-label="${esc(label)}"` : ''}>${html}
+      ${close ? `<button class="modal-x" type="button" aria-label="Tutup">${ic('cross')}</button>` : ''}</div>`;
     m.classList.add('open');
+    guardBack();
+    const x = $('.modal-x', m);
+    if (x) x.onclick = closeModal;
     const first = m.querySelector('button, input');
     if (first) first.focus();
   }
   function closeModal() {
     const m = $('#modal');
+    if (!m.classList.contains('open')) return;
     m.classList.remove('open');
     m.innerHTML = '';
+    if (modalBack && modalBack.isConnected) modalBack.focus({ preventScroll: true });
+    modalBack = null;
   }
+  // Papan ketik di kotak dialog: Escape menutup, Tab berputar di dalamnya.
+  $('#modal').addEventListener('keydown', e => {
+    if (e.key === 'Escape' && $('.modal-x')) { e.stopPropagation(); closeModal(); return; }
+    if (e.key !== 'Tab') return;
+    const items = $$('button:not(:disabled), input', $('#modal'));
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
 
   function confetti() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const colors = ['#ff6b6b', '#ffc93c', '#7cd35a', '#6cc4ff', '#c084fc'];
+    const colors = Object.values(world.LIVERY);
     for (let i = 0; i < 44; i++) {
       const p = document.createElement('i');
       p.className = 'confetti';
@@ -2767,82 +2954,219 @@
 
   /* ================= Layar ================= */
 
+  // Misi yang disarankan: lanjutkan pulau yang terakhir dibuka, lalu pulau yang sudah dimulai, lalu pulau berikutnya.
+  let lastIsland = null, homeNew = true;
+  function nextMission() {
+    const open = ISLANDS.filter(is => !islandDone(is.id) && (is.id !== 'final' || finalOpen()));
+    const is = open.find(x => x.id === lastIsland) || open.find(x => totalStars(levelsOf(x.id)) > 0) || open[0];
+    return is ? levelsOf(is.id).find(lv => !starsOf(lv)) : null;
+  }
+
   function showHome() {
     navStack = [{ key: 'home', fn: showHome }];
-    updateNav();
-    render(`<section class="screen home">
-      <div class="hero card">
-        <div class="hero-art">${mascot('happy', 'big bob')}</div>
-        <div class="hero-text">
-          <p class="player-chip">${ic('kid')} Pemain: <b>${esc(save.name || '-')}</b>${save.cls ? ` · Kelas ${esc(save.cls)}` : ''}${store.current && store.current.startsWith('g_') ? ` <span class="cloud-tag">${ic('verified')} akun online</span>` : ''}
-            <button class="btn ghost small" id="switchBtn" type="button">Ganti pemain</button></p>
-          <p class="kicker">Petualangan mitigasi tsunami</p>
-          <h1>Nusa Siaga</h1>
-          <p class="lead">Halo, aku <b>Tuti si Penyu</b>! Ayo jelajahi <b>${ISLANDS.length} pulau</b> dan selesaikan
-            <b>${LEVELS.length} misi</b> tentang mitigasi bencana tsunami.</p>
-          <div class="row">
-            <button class="btn big" id="playBtn" type="button">${ic('play')} Main sekarang</button>
-            <button class="btn ghost" id="howBtn" type="button">${ic('question')} Cara main</button>
-            <button class="btn blue" id="storyBtn" type="button">${ic('book')} Cerita pembuka</button>
-          </div>
-          <div class="row">
-            <button class="btn ghost small" id="testBtnHome" type="button">${ic('doc')} Tes Siaga</button>
-            <button class="btn ghost small" id="reportBtn" type="button">${ic('monitor')} Laporan Belajar</button>
-            <button class="btn ghost small" id="relaxBtn" type="button" aria-pressed="${save.relaxed}">${ic('timer')} Mode santai: <b>${save.relaxed ? 'Nyala' : 'Mati'}</b></button>
-            <button class="btn ghost small" id="talkBtn" type="button" aria-pressed="${save.talk}">${ic('sound-on')} Tuti bicara: <b>${save.talk ? 'Nyala' : 'Mati'}</b></button>
-            <button class="btn ghost small" id="youngBtn" type="button" aria-pressed="${save.young}">${ic('kid')} Usia 9–10 tahun: <b>${save.young ? 'Nyala' : 'Mati'}</b></button>
-          </div>
-        </div>
+    const isNew = homeNew = !store.current || needAccount();
+    const played = !isNew && totalStars() > 0;
+    const next = nextMission();
+    const cleared = ISLANDS.filter(is => islandDone(is.id)).length;
+    render(`<section class="home">
+      ${world.cloud()}${world.cloud()}${world.horizon()}
+      <i class="band b1"></i><i class="band b2 rev"></i><i class="band b3"></i>
+      <h1>Nusa Siaga</h1>
+      <div class="home-say bubble to-right"><p>${isNew ? 'Halo, aku <b>Tuti si Penyu</b>! Ikut aku berlayar ke 8 pulau dan belajar cara selamat dari tsunami, yuk.'
+        : !played ? `Halo, <b>${esc(save.name)}</b>! Perahu kita sudah siap. Ayo mulai dari Pulau Ilmu.`
+        : allDone() ? `Hebat, <b>${esc(save.name)}</b>! Semua pulau sudah tuntas. Mau kumpulkan bintang yang tersisa?`
+        : `Halo lagi, <b>${esc(save.name)}</b>! Kita lanjut berlayar ke ${esc(islandOf(next).name)}, ya.`}</p></div>
+      <div class="home-boat">${boatHtml()}</div>
+      <div class="home-cta">
+        <button class="btn big go" id="playBtn" type="button">${ic('play')}${played && next
+          ? `<span>Lanjutkan<small>Misi ${levelNo(next)}: ${esc(next.title)}</small></span>` : 'Main sekarang'}</button>
+        ${isNew ? '<button class="btn small white" id="loginBtn" type="button">Aku sudah punya akun</button>'
+          : `<p class="home-note">${ic('flag')} ${cleared ? `${cleared} dari ${ISLANDS.length} pulau tuntas. Satu pulau, satu bendera!` : 'Tuntaskan satu pulau, satu bendera menyala!'}</p>`}
       </div>
-      <ul class="phase-row">
-        ${ISLANDS.map(is => `<li class="card ${is.tag}"><span class="ph-art">${art(is.art)}</span>
-          <b>Pulau ${is.no}: ${esc(is.name)}</b><span>${esc(is.theme)}</span></li>`).join('')}
-      </ul>
-    </section>`);
-    $('#playBtn').onclick = () => { sfx.click(); if (store.current && !needAccount()) showMap(); else showProfiles(); };
-    $('#switchBtn').onclick = () => { sfx.click(); showProfiles(); };
-    $('#youngBtn').onclick = () => {
-      save.young = !save.young;
-      persist();
-      sfx.click();
-      showHome();
-      showFeedback({ good: true, title: save.young ? 'Mode usia 9–10 tahun menyala' : 'Mode usia 9–10 tahun mati',
-        text: save.young ? 'Soal yang terlalu berat untuk anak kelas 4, seperti radiasi nuklir, disembunyikan.' : 'Semua soal ditampilkan kembali.' });
-    };
-    $('#howBtn').onclick = showHowTo;
-    $('#storyBtn').onclick = openIntro;
-    $('#talkBtn').onclick = () => {
-      save.talk = !save.talk;
-      persist();
-      sfx.click();
-      showHome();
-      if (save.talk) speak(SAY.talkOn);
-      else stopSpeech();
-    };
+      <i class="band b4 rev"></i><i class="band b5"></i>
+      <nav class="dock" aria-label="Menu beranda">
+        ${isNew ? '' : `<button class="btn small white" id="mapBtnHome" type="button">${ic('map')} Peta</button>
+        <button class="btn small white" id="testBtnHome" type="button">${ic('doc')} Tes Siaga</button>`}
+        <button class="btn small white" id="bookBtn" type="button">${ic('book')} Cerita dan cara main</button>
+        <button class="btn small white" id="teacherBtn" type="button">${ic('teacher')} Untuk guru</button>
+      </nav>
+    </section>`, { screen: 'home' });
+    screenName = 'home';
+    updateHeader();
+    updateNav();
+    const on = (id, fn) => { const b = $(id); if (b) b.onclick = () => { sfx.click(); fn(); }; };
+    on('#playBtn', () => {
+      if (isNew) { if (save.welcomed || Object.keys(store.profiles).length) showProfiles(); else showWelcome(0); }
+      else if (played && next) startLevel(next.id);
+      else showMap();
+    });
+    on('#loginBtn', () => { emailMode = 'masuk'; showProfiles(); });
+    on('#mapBtnHome', showMap);
+    on('#testBtnHome', showTestMenu);
+    on('#bookBtn', showBook);
+    on('#teacherBtn', showTeacher);
     if (greetedFor !== store.current) {
       greetedFor = store.current;
-      autoSay(SAY.home(save.name));
+      autoSay(SAY.home(isNew ? '' : save.name, !played));
     }
-    $('#testBtnHome').onclick = () => { sfx.click(); showTestMenu(); };
-    $('#reportBtn').onclick = () => { sfx.click(); showReport(); };
-    $('#relaxBtn').onclick = () => {
-      save.relaxed = !save.relaxed;
-      persist();
+  }
+
+  /* ----- Pengaturan: semua sakelar di satu tempat ----- */
+  const SWITCHES = [
+    ['sound', 'sound-on', 'Suara', 'Musik, bunyi, dan suara Tuti.'],
+    ['talk', 'megaphone', 'Tuti bicara', 'Tuti membacakan cerita, soal, dan penjelasan.'],
+    ['relaxed', 'timer', 'Mode santai', 'Main tanpa batas waktu.'],
+    ['young', 'kid', 'Usia 9–10 tahun', 'Petunjuk Tuti muncul lebih cepat, dan materi radiasi nuklir disembunyikan.']
+  ];
+  function openSettings() {
+    openModal(`<h2>Pengaturan</h2>
+      <ul class="switches">${SWITCHES.map(([k, icon, name, desc]) => `<li><button class="switch" type="button" role="switch" data-set="${k}" aria-checked="${!!save[k]}">
+        ${ic(icon)}<span><b>${name}</b><small>${desc}</small></span><i aria-hidden="true"></i></button></li>`).join('')}</ul>`, { label: 'Pengaturan' });
+    $$('.switch').forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.set;
+      if (k === 'sound') toggleSound();
+      else {
+        save[k] = !save[k];
+        persist();
+        sfx.click();
+        if (k === 'talk') { if (save.talk) speak(SAY.talkOn); else stopSpeech(); }
+      }
+      b.setAttribute('aria-checked', String(!!save[k]));
+    }));
+  }
+
+  /* ----- Perkenalan pemain baru: kenalan, buka pulau, coba satu soal, lalu simpan nama ----- */
+  // Hanya latihan: tidak menyimpan bintang dan soalnya tidak ada di Tes Siaga.
+  let welcomeReplay = false;
+  function showWelcome(step = 0) {
+    navMark('welcome:' + step, () => showWelcome(step));
+    render(`<section class="welcome ${step === 1 ? 'chart' : ''}">
+      ${world.horizon()}<i class="band b1"></i><i class="band b2 rev"></i><i class="band b3"></i><i class="band b4 rev"></i>
+      <header class="wl-top">
+        <button class="tb-btn" id="wlBack" type="button" aria-label="Kembali">${ic('arrow-left')}</button>
+        ${pips(step + 1, 3)}<span class="sr-only">Langkah ${step + 1} dari 3</span>
+        <span class="wl-acts"><button class="tb-btn" id="hudSound" type="button"></button>
+          <button class="btn small white" id="skipBtn" type="button">Lewati</button></span>
+      </header>
+      <div class="wl-stage" id="wlStage"></div>
+      <div class="wl-talk" id="wlTalk"></div>
+    </section>`, { screen: 'welcome' });
+    updateHeader();
+    $('#hudSound').onclick = toggleSound;
+    $('#wlBack').onclick = () => { sfx.click(); navBack(); };
+    $('#skipBtn').onclick = () => { sfx.click(); endWelcome(); };
+    [welcomeHello, welcomeIsland, welcomeTry][step]();
+  }
+  function welcomeTalk({ face = '', title = '', text = '', next = null }) {
+    $('#wlTalk').className = 'wl-talk' + (face ? '' : ' solo');
+    $('#wlTalk').innerHTML = `${face ? tutiFace(face) : ''}<div class="bubble ${face ? 'to-left' : ''}">${title ? `<h1>${title}</h1>` : ''}<p>${text}</p></div>
+      ${next ? `<div class="row"><button class="btn big go" id="wlNext" type="button">${next[0]}</button></div>` : ''}`;
+    if (next) $('#wlNext').onclick = () => { sfx.click(); next[1](); };
+  }
+  function endWelcome() {
+    const replay = welcomeReplay;
+    welcomeReplay = false;
+    save.welcomed = true;
+    persist();
+    if (replay) showBook();
+    else if (!store.current || needAccount()) { emailMode = 'daftar'; showProfiles(); }
+    else showMap();
+  }
+  // 1. Siapa Tuti dan apa tujuan petualangannya.
+  function welcomeHello() {
+    $('#wlStage').innerHTML = `<div class="wl-tuti wave-hi">${tuti({ mood: 'talk', pose: 'wave' })}</div>`;
+    welcomeTalk({
+      title: 'Aku Tuti si Penyu', text: 'Aku berlayar keliling Nusantara supaya semua anak siaga tsunami. Bantu aku menyelesaikan misi di 8 pulau, lalu kamu jadi Pahlawan Siaga!',
+      next: ['Halo, Tuti!', () => showWelcome(1)]
+    });
+    autoSay('Halo, teman baru! Aku Tuti si Penyu. Ayo jelajahi pulau-pulau, selesaikan misinya, dan jadi Pahlawan Siaga Tsunami!');
+  }
+  // 2. Peta, pulau, dan misi: anak mengetuk pulau dan perahunya berlayar ke sana.
+  function welcomeIsland() {
+    const isle = (id, pos, now) => `<li style="${pos}"><button class="isle ${now ? 'now' : 'locked'}" data-island="${id}" type="button" ${now ? '' : 'disabled'}>
+      <span class="isle-art" aria-hidden="true">${art('island-' + id)}</span>
+      <span class="isle-plate"><b class="isle-name">${esc(ISLANDS.find(x => x.id === id).name)}</b></span>
+      ${now ? `<span class="isle-go" aria-hidden="true">${ic('play')} Ketuk di sini</span>` : ''}</button></li>`;
+    const home = seaPos([31, 43], [28, 42]);
+    $('#wlStage').innerHTML = `<ol class="map-isles">${isle('basic', home, true)}${isle('struct', seaPos([70, 37], [73, 30]), false)}</ol>
+      <div class="map-boat" id="wlBoat" style="${seaPos([50, 90], [54, 88], 0, 0)}" aria-hidden="true">${boatMini()}</div>`;
+    welcomeTalk({ face: 'talk', text: 'Ini peta kita. Ketuk <b>Pulau Ilmu</b> supaya perahunya berlayar ke sana.' });
+    autoSay('Ini Peta Kepulauan. Ketuk pulau yang ingin kamu jelajahi. Mulai dari Pulau Ilmu, ya!');
+    $('.isle.now').onclick = e => {
+      const b = e.currentTarget;
+      b.onclick = null;
+      $('.isle-go', b).remove();
       sfx.click();
-      showHome();
-      showFeedback({ good: true, title: save.relaxed ? 'Mode santai menyala' : 'Mode santai mati',
-        text: save.relaxed ? 'Kuis dan susun langkah tidak memakai batas waktu.' : 'Batas waktu kembali dipakai, dengan waktu baca dulu sebelum hitung mundur.' });
+      $('#wlBoat').style.cssText = home;
+      later(() => {
+        sfx.good();
+        autoSay('Selamat datang di Pulau Ilmu!');
+        welcomeTalk({ face: 'proud', title: 'Sampai!', text: 'Setiap pulau punya 5 misi seru. Selesaikan satu misi, misi berikutnya langsung terbuka.', next: ['Coba satu misi', () => showWelcome(2)] });
+      }, 750);
     };
+  }
+  // 3. Nyawa dan bintang: satu soal ringan yang memperlihatkan nyawa berubah menjadi bintang.
+  function welcomeTry() {
+    let hearts = 3;
+    const row = won => `<span class="wl-lives" role="img" aria-label="${won ? `${hearts} bintang` : `${hearts} nyawa`}">${[0, 1, 2].map(i => `<span class="${won ? 'turn' : ''}" style="--i:${i}">${ic(won ? (i < hearts ? 'star' : 'star-empty') : (i < hearts ? 'heart' : 'heart-empty'))}</span>`).join('')}</span>`;
+    $('#wlStage').innerHTML = `<div class="wl-quiz"><div id="wlLives">${row(false)}</div>
+      <h2>Tuti mau berlayar. Apa yang membuat Tuti aman di laut?</h2>
+      <div class="wl-opts"><button class="wl-opt tap" data-ok="1" type="button">${ic('lifebuoy')}Pelampung</button>
+        <button class="wl-opt tap" type="button">${ic('umbrella')}Payung</button></div></div>`;
+    welcomeTalk({ face: 'talk', text: 'Setiap misi memberimu <b>3 nyawa</b>. Pilihan yang salah mengurangi 1 nyawa.' });
+    autoSay('Pilihan yang salah mengurangi 1 nyawa.');
+    $$('.wl-opt').forEach(b => b.addEventListener('click', () => {
+      if (b.disabled) return;
+      if (!b.dataset.ok) {
+        hearts--;
+        b.disabled = true;
+        b.classList.add('no', 'shake');
+        sfx.bad();
+        $('#wlLives').innerHTML = row(false);
+        welcomeTalk({ face: 'sad', text: 'Payung tidak bisa mengapung. Nyawamu tinggal 2, tapi tidak apa-apa. Coba pilih yang satunya!' });
+        autoSay('Tidak apa-apa.');
+        return;
+      }
+      $$('.wl-opt').forEach(x => { x.disabled = true; });
+      b.classList.add('yes');
+      sfx.win();
+      $('#wlLives').innerHTML = row(true);
+      autoSay(`Hore! Kamu dapat ${hearts} bintang.`);
+      const keep = !store.current || needAccount();
+      welcomeTalk({
+        face: 'proud', title: `Kamu dapat ${hearts} bintang!`,
+        text: `Sisa nyawa berubah jadi bintang. ${welcomeReplay || !keep ? 'Kumpulkan sebanyak-banyaknya, ya!' : 'Sekarang buat akunmu, supaya bintang dan misimu selalu tersimpan.'}`,
+        next: [welcomeReplay ? 'Selesai' : keep ? 'Simpan namaku' : 'Buka peta', endWelcome]
+      });
+    }));
+  }
+  // Setelah punya nama: perahu memakai nama pemain, lalu anak memilih langsung main atau menonton cerita dulu.
+  function showReady() {
+    navMark('ready', showReady);
+    render(`<section class="welcome">
+      ${world.horizon()}<i class="band b1"></i><i class="band b2 rev"></i><i class="band b3"></i>
+      <div class="wl-stage"><div class="wl-ready">${boatHtml('proud', 'cheer')}</div></div>
+      <i class="band b4 rev"></i>
+      <div class="wl-talk solo"><div class="bubble"><h1>Perahumu siap, Kapten ${esc((save.name || '').split(' ')[0])}!</h1>
+        <p>Mau menonton cerita Tuti tentang tsunami dulu, atau langsung berlayar?</p></div>
+        <div class="row"><button class="btn big go" id="sailBtn" type="button">${ic('map')} Berlayar</button>
+          <button class="btn big white" id="storyBtn" type="button">${ic('book')} Tonton cerita</button></div></div>
+    </section>`, { screen: 'welcome' });
+    autoSay('Siap jadi Pahlawan Siaga?');
+    $('#sailBtn').onclick = () => { sfx.click(); save.introSeen = true; persist(); showMap(); };
+    $('#storyBtn').onclick = () => { sfx.click(); openIntro(); };
   }
 
   function openIntro() {
     if (!window.SiagaIntro) return;
+    const from = document.body.dataset.screen;
     window.SiagaIntro.open({
       mascot,
+      young: save.young,
       onClose: reason => {
         save.introSeen = true;
         persist();
-        if (reason === 'finish') showMap();
+        if (reason === 'finish' || from === 'welcome') showMap();
       }
     });
   }
@@ -2861,34 +3185,47 @@
     });
   }
 
-  function showHowTo() {
-    openModal(`<h2>Cara main</h2>
-      <ul class="how icon-list">
-        <li>${ic('map')}<span>Pilih pulau di <b>Peta Kepulauan</b>. Semua pulau bisa dijelajahi kapan saja.</span></li>
-        <li>${ic('lock')}<span>Di dalam pulau, misi berikutnya terbuka setelah misi sebelumnya selesai.</span></li>
-        <li>${ic('heart')}<span>Di setiap misi kamu punya 3 nyawa. Pilihan yang salah mengurangi 1 nyawa.</span></li>
-        <li>${ic('star')}<span>Sisa nyawa saat menang = jumlah bintang yang kamu dapat.</span></li>
-        <li>${ic('bulb')}<span>Baca penjelasan Tuti setiap kali kamu memilih, supaya tahu alasannya.</span></li>
-        <li>${ic('sound-on')}<span>Tekan tombol <b>Dengarkan</b> kalau ingin soal dan penjelasan dibacakan.</span></li>
-        <li>${ic('timer')}<span>Kuis berwaktu memberi waktu baca dulu. Nyalakan <b>Mode santai</b> di beranda kalau ingin bermain tanpa batas waktu.</span></li>
-      </ul>
-      <button class="btn green" id="okHow" type="button">Mengerti! ${ic('check')}</button>`);
-    $('#okHow').onclick = closeModal;
+  /* ----- Cerita dan cara main ----- */
+  function showBook() {
+    navMark('book', showBook);
+    render(`<div class="doc">
+      <div class="doc-head"><h1>Cerita dan cara main</h1></div>
+      <section class="story-hero"><div><h2>Cerita Tuti tentang tsunami</h2>
+          <p>Perjalanan 3D dalam 9 bagian: dari penyebab tsunami, tanda bahaya, sampai cara memulihkan desa.</p>
+          <button class="btn go" id="storyBtn" type="button">${ic('play')} Tonton cerita</button></div>
+        ${tuti({ mood: 'talk', pose: 'point' })}</section>
+      <section><h2>Cara main</h2>
+        <ul class="rules">
+          <li>${ic('map')}<span><b>Pilih pulau</b><span>Ketuk pulau di Peta Kepulauan. Pulau Juara terbuka setelah semua misi Inti atau ${FINAL_NEED} pulau lain tuntas.</span></span></li>
+          <li>${ic('flag')}<span><b>Selesaikan misi</b><span>Misi berikutnya terbuka setelah misi sebelumnya selesai.</span></span></li>
+          <li>${ic('heart')}<span><b>Jaga 3 nyawamu</b><span>Pilihan yang salah mengurangi 1 nyawa. Tuti selalu menjelaskan alasannya.</span></span></li>
+          <li>${ic('star')}<span><b>Kumpulkan bintang</b><span>Sisa nyawa saat menang menjadi bintang. Misi boleh diulang untuk menambah bintang.</span></span></li>
+          <li>${ic('timer')}<span><b>Butuh waktu lebih?</b><span>Nyalakan Mode santai di Pengaturan supaya tidak ada batas waktu.</span></span></li>
+          <li>${ic('sound-on')}<span><b>Dengarkan Tuti</b><span>Tekan gambar pengeras suara kalau ingin soal dan penjelasan dibacakan.</span></span></li>
+        </ul>
+        <div class="row"><button class="btn" id="tryBtn" type="button">${ic('retry')} Ulangi latihan bersama Tuti</button></div></section>
+      <section><h2>Animasi tiap pulau</h2><p>Penjelasan singkat bergambar. Boleh ditonton kapan saja.</p>
+        <ul class="reels">${ISLANDS.map(is => `<li><button class="reel tap" data-reel="${is.id}" data-island="${is.id}" type="button">${art(is.art)}<b>${ic('play')} ${esc(is.name)}</b></button></li>`).join('')}</ul></section>
+    </div>`);
+    $('#storyBtn').onclick = () => { sfx.click(); openIntro(); };
+    $('#tryBtn').onclick = () => { sfx.click(); welcomeReplay = true; showWelcome(0); };
+    $$('.reel').forEach(b => b.addEventListener('click', () => { sfx.click(); openExplain(b.dataset.reel); }));
   }
 
   // Peta Kepulauan: pulau-pulau di laut yang langsung diklik.
   // Posisi pulau (persen dari lebar/tinggi peta): peta lebar untuk layar besar, peta tinggi untuk HP.
   const ISLAND_SPOT = {
-    basic: { wide: [15, 17], tall: [32, 6] },
-    sim: { wide: [50, 16], tall: [68, 18.5] },
-    struct: { wide: [85, 19], tall: [32, 31] },
-    nonstruct: { wide: [82, 50], tall: [68, 43.5] },
-    response: { wide: [48, 50], tall: [32, 56] },
-    recovery: { wide: [16, 54], tall: [68, 68.5] },
-    history: { wide: [28, 85], tall: [32, 81] },
-    final: { wide: [72, 84], tall: [56, 93] }
+    basic: { wide: [14.5, 24], tall: [27, 11] },
+    sim: { wide: [38, 20], tall: [74, 13] },
+    struct: { wide: [62, 25], tall: [73, 36.5] },
+    nonstruct: { wide: [86, 21], tall: [26, 34.5] },
+    response: { wide: [86, 69], tall: [27, 59] },
+    recovery: { wide: [62, 73], tall: [74, 61] },
+    history: { wide: [38, 68], tall: [73, 84.5] },
+    final: { wide: [14.5, 72], tall: [26, 83] }
   };
-  const MAP_HINT = 'Klik pulau yang ingin kamu jelajahi. Semua pulau bisa dibuka kapan saja.';
+  // Letak di laut untuk layar lebar (w) dan tegak (t), dalam persen. Perahu merapat di sisi kanan (1) atau kiri (-1) pulau.
+  const seaPos = (w, t, sideW = w[0] > 75 ? -1 : 1, sideT = t[0] < 50 ? 1 : -1) => `--wx:${w[0]}%;--wy:${w[1]}%;--tx:${t[0]}%;--ty:${t[1]}%;--sw:${sideW};--st:${sideT}`;
 
   // Papan peringkat bintang dengan lawan rekaan. Peringkat 1 selalu 3 bintang di atas pemain,
   // jadi selalu ada yang dikejar. Lawan lain punya target tetap yang bisa disalip, tapi tidak pernah melewati peringkat 1.
@@ -2910,21 +3247,22 @@
 
   function leaderboardHtml() {
     if (cloudOn()) return onlineBoardHtml();
-    const rows = leaderRows();
-    return `<section class="leader card" aria-labelledby="leaderTitle">
-      <h3 id="leaderTitle">${ic('trophy')} Papan Peringkat Latihan</h3>
-      <p class="leader-note">${allDone()
-        ? 'Hebat! Semua misi tuntas, kamu juara satu!'
-        : 'Lawanmu adalah tokoh latihan. Tuntaskan semua misi di semua pulau untuk merebut peringkat 1!'}</p>
-      <ol class="leader-list">
-        ${rows.map((r, i) => `<li class="${r.me ? 'me' : ''} ${i === 0 ? 'top' : ''}">
-          <span class="lb-rank">${i + 1}</span>
-          <span class="lb-ava" aria-hidden="true">${esc(r.name.charAt(0).toUpperCase())}</span>
-          <span class="lb-name">${esc(r.name)}${r.me && save.name ? ' <small>(kamu)</small>' : ''}</span>
-          <span class="lb-stars">${ic('star')} ${r.stars}</span>
-        </li>`).join('')}
-      </ol>
-    </section>`;
+    return `<div class="leader">
+      <p>${allDone() ? 'Hebat! Semua misi tuntas, kamu juara satu!' : 'Lawanmu adalah tokoh latihan. Tuntaskan semua misi di semua pulau untuk merebut peringkat 1!'}</p>
+      <ol>${leaderRows().map((r, i) => leaderRow(r, i + 1)).join('')}</ol>
+    </div>`;
+  }
+  function leaderRow(r, rank) {
+    return `<li class="${r.me ? 'me' : ''}"><span class="lb-rank">${rank}</span>
+      <span class="lb-ava" aria-hidden="true">${esc(String(r.name || '?').charAt(0).toUpperCase())}</span>
+      <span class="lb-name">${esc(r.name || 'Pemain')}${r.cls ? ` <small>${esc(r.cls)}</small>` : ''}${r.me ? ' <small>(kamu)</small>' : ''}</span>
+      <span class="lb-stars">${ic('star')} ${Number(r.stars) || 0}</span></li>`;
+  }
+  function showRank() {
+    if (needAccount()) { askAccount(); return; }
+    navMark('rank', showRank);
+    render(`<div class="doc narrow"><div class="doc-head"><h1>Papan Peringkat</h1></div>${leaderboardHtml()}</div>`);
+    screenName = 'rank';
   }
 
   // Akun wajib: tanpa akun, pemain diarahkan ke layar masuk atau daftar.
@@ -2932,59 +3270,48 @@
     showProfiles();
     showFeedback({ good: false, title: 'Masuk dulu, ya!', text: 'Buat akun atau masuk dengan username dan kata sandi supaya levelmu tersimpan dan bisa dilanjutkan.' });
   }
+  const MAP_HINT = 'Ketuk pulau yang ingin kamu jelajahi. Semua pulau boleh dibuka kapan saja, kecuali Pulau Juara.';
   function showMap() {
-    if (needAccount()) { askAccount(); return; }
+    if (needAccount() || !store.current) { askAccount(); return; }
     navMark('map', showMap);
-    const done = allDone();
-    render(`<section class="screen">
-      <div class="screen-head">
-        <h2>Peta Kepulauan</h2>
-        <p>Klik pulau yang ingin kamu jelajahi. Setiap pulau berisi misi tentang satu jenis pengetahuan mitigasi.</p>
+    const next = nextMission(), here = next ? next.island : null;
+    const spots = k => ISLANDS.map(is => ISLAND_SPOT[is.id][k]);
+    const pos = id => seaPos(ISLAND_SPOT[id].wide, ISLAND_SPOT[id].tall);
+    render(`<section class="map">
+      <h1>Peta Kepulauan</h1>
+      <div class="map-sea">
+        ${world.trail(spots('wide'), 'map-route wide')}${world.trail(spots('tall'), 'map-route tall')}
+        <ol class="map-isles">${ISLANDS.map(is => {
+          const list = levelsOf(is.id);
+          const n = list.filter(lv => starsOf(lv) > 0).length;
+          const got = totalStars(list), max = list.length * 3;
+          const locked = is.id === 'final' && !finalOpen(), done = n === list.length;
+          const state = locked ? 'terkunci' : done ? 'tuntas' : n ? 'sedang dijelajahi' : 'belum dimulai';
+          return `<li style="${pos(is.id)}"><button class="isle ${locked ? 'locked' : done ? 'done' : ''}" data-island="${is.id}" type="button"
+              aria-label="Pulau ${is.no}, ${esc(is.name)}, ${esc(is.theme)}: ${state}, ${locked ? `tuntaskan semua misi Inti atau ${FINAL_NEED} pulau dulu` : `${n} dari ${list.length} misi, ${got} dari ${max} bintang`}">
+            <span class="isle-art" aria-hidden="true">${done ? world.flag(world.LIVERY[is.id], 'isle-flag') : ''}${art(is.art)}</span>
+            <span class="isle-plate" aria-hidden="true"><b class="isle-name">${esc(is.name)}</b>
+              <span class="isle-state">${locked ? `${ic('lock')} Inti ${coreCount()} dari ${CORE.size}` : done ? `${ic('check')} Tuntas ${ic('star')} ${got}/${max}` : `${pips(n, list.length)} ${n}/${list.length}`}</span></span>
+            ${is.id === here ? `<span class="isle-go" aria-hidden="true">${ic('play')} ${totalStars() ? 'Lanjut' : 'Mulai'} di sini</span>` : ''}
+          </button></li>`;
+        }).join('')}</ol>
+        <div class="map-boat" id="mapBoat" style="${pos(here || 'final')}" aria-hidden="true">${boatMini()}</div>
       </div>
-      <div class="sea-map">
-        <svg class="sea-route wide" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M150 170 C280 80 400 100 500 160 C620 200 740 100 850 190 C960 280 900 420 820 500 C720 600 600 420 480 500 C380 570 280 420 160 540 C60 640 140 780 280 850 C420 920 580 920 720 840"/></svg>
-        <svg class="sea-route tall" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M320 60 C600 70 760 110 680 185 C600 260 180 230 320 310 C460 390 820 360 680 435 C540 510 160 480 320 560 C480 640 840 610 680 685 C520 760 160 730 320 810 C440 860 640 860 560 930"/></svg>
-        <span class="sea-boat" aria-hidden="true">${ic('boat')}</span>
-        <ol class="sea-islands">
-          ${ISLANDS.map(is => {
-            const list = levelsOf(is.id);
-            const got = totalStars(list);
-            const max = list.length * 3;
-            const finished = list.every(lv => starsOf(lv) > 0);
-            const spot = ISLAND_SPOT[is.id];
-            const locked = is.id === 'final' && !finalOpen();
-            return `<li class="${is.tag}" style="--wx:${spot.wide[0]}%;--wy:${spot.wide[1]}%;--tx:${spot.tall[0]}%;--ty:${spot.tall[1]}%">
-              <button class="isle" data-island="${is.id}" type="button"
-                aria-label="Pulau ${is.no}: ${esc(is.name)}, ${esc(is.theme)}, ${locked ? `terkunci, tuntaskan semua misi Inti atau ${FINAL_NEED} pulau dulu` : `${got} dari ${max} bintang${finished ? ', tuntas' : ''}`}">
-                <span class="isle-art" aria-hidden="true">
-                  ${art(is.art)}
-                  <span class="isle-no">${is.no}</span>
-                  ${finished ? `<span class="isle-done">${ic('check')}</span>` : ''}
-                  ${locked ? `<span class="isle-lock">${ic('lock')}</span>` : ''}
-                </span>
-                <span class="isle-plate" aria-hidden="true">
-                  <b class="isle-name">${esc(is.name)}</b>
-                  <span class="isle-theme">${esc(is.theme)}</span>
-                  <span class="isle-stars">${locked ? `${ic('lock')} Inti ${coreCount()}/${CORE.size}` : `${ic('star')} ${got}/${max}`}</span>
-                </span>
-              </button></li>`;
-          }).join('')}
-        </ol>
-      </div>
-      <div class="map-hint">${mascot('happy', 'mini')}<p id="mapInfo">${MAP_HINT}</p></div>
-      ${leaderboardHtml()}
-      ${certShelfHtml()}
-    </section>`);
+      <div class="map-bar">${tutiFace('talk')}<p id="mapInfo">${MAP_HINT}</p>
+        <button class="btn small white" id="prizeBtn" type="button">${ic('medal')} Hadiahku</button>
+        <button class="btn small white" id="rankBtn" type="button">${ic('trophy')} Peringkat</button></div>
+    </section>`, { screen: 'map' });
+    updateHeader();
     screenName = 'map';
     if (!mapGreeted) {
       mapGreeted = true;
       autoSay(SAY.map);
     }
-    // Penjelasan pulau muncul di bawah peta saat disorot kursor atau fokus keyboard.
-    const info = $('#mapInfo');
+    const info = $('#mapInfo'), boat = $('#mapBoat');
+    let sailing = false;
     $$('.isle').forEach(b => {
       const is = ISLANDS.find(x => x.id === b.dataset.island);
-      const show = () => { info.innerHTML = `<b>${esc(is.name)}</b> · ${esc(is.theme)}. ${esc(is.desc)}`; };
+      const show = () => { info.innerHTML = `<b>${esc(is.name)}: ${esc(is.theme)}.</b> ${esc(is.desc)}`; };
       const reset = () => { info.textContent = MAP_HINT; };
       b.addEventListener('mouseenter', () => { show(); autoSay(SAY.islandHover(is)); });
       b.addEventListener('focus', show);
@@ -2995,61 +3322,75 @@
           showFeedback({ good: false, title: 'Pulau Juara masih terkunci', text: `Tuntaskan semua misi Inti (sekarang ${coreCount()} dari ${CORE.size}) atau ${FINAL_NEED} pulau lain (sekarang ${doneIslands()}).` });
           return;
         }
-        sfx.click(); showIsland(is.id);
+        if (sailing) return;
+        sailing = true;
+        sfx.click();
+        // Perahu berlayar dulu ke pulau yang dipilih.
+        const still = is.id === here || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        boat.style.cssText = pos(is.id);
+        if (still) showIsland(is.id); else later(() => showIsland(is.id), 520);
       });
     });
-    $$('.cert-stamp').forEach(b => b.addEventListener('click', () => {
-      const kind = b.dataset.cert;
-      if (certReady(kind)) { sfx.click(); showCert(kind); return; }
-      showFeedback({ good: false, title: 'Sertifikat belum didapat', text: kind === 'full' ? 'Tuntaskan semua misi di semua pulau dulu.'
-        : kind === 'core' ? `Tuntaskan semua misi Inti dulu. Sekarang ${coreCount()} dari ${CORE.size}.`
-        : `Tuntaskan semua misi di ${ISLANDS.find(x => x.id === kind).name} dulu.` });
-    }));
+    $('#prizeBtn').onclick = () => { sfx.click(); showRewards(); };
+    $('#rankBtn').onclick = () => { sfx.click(); showRank(); };
   }
 
   // Layar satu pulau: daftar misinya.
+  // Kata kerja permainan tiap mesin, supaya anak tahu apa yang akan dilakukan tanpa membaca panjang.
+  const VERBS = {
+    Pilah: ['truefalse', 'deepshore', 'hoax', 'afterSort', 'mythSort', 'finalKind', 'finalTf', 'sort', 'care', 'wavetype', 'sundaSort', 'rehabSort'],
+    Susun: ['formation', 'ews', 'drill', 'fullDrill', 'recoverySteps', 'timeline', 'finalSteps'],
+    Pasangkan: ['causes', 'match', 'signsmatch', 'heartMatch', 'triggerMatch', 'lessonMatch', 'betterMatch', 'finalTerms', 'terms', 'solutions'],
+    Simulasi: ['lab', 'simQuake', 'simVolcano', 'simSlide', 'simMeteor', 'simSpeed', 'simArrival'],
+    Pilih: ['safehouse', 'signs', 'shelterPick', 'cleanPick', 'towerpick', 'familyplan', 'familybag', 'finalPick'],
+    'Cari jalan': ['route', 'routeTower', 'routeSchool', 'finalRoute'],
+    Lari: ['runner', 'finalRun', 'nightRun'], Tanam: ['mangrove'], Bangun: ['builder'], Kemas: ['bag']
+  };
+  const verbOf = lv => (Object.entries(VERBS).find(([, types]) => types.includes(lv.type)) || ['Kuis'])[0];
+  // Letak misi di bukit (persen) untuk layar lebar dan tegak.
+  const STOPS = [[12, 85], [31.5, 74], [50.5, 61], [69, 45], [87, 27]];
+  const STOPS_TALL = [[30, 90], [70, 72], [30, 54], [70, 36], [30, 18]];
+
+  // Layar satu pulau: misi sebagai perhentian di jalan setapak, dari pantai ke puncak bukit.
   function showIsland(id) {
     navMark('island:' + id, () => showIsland(id));
+    lastIsland = id;
     const is = ISLANDS.find(x => x.id === id);
     const list = levelsOf(id);
-    render(`<section class="screen">
-      <div class="island-head card ${is.tag}">
-        <div class="island-actions">
-          <button class="btn ghost small" id="backWorld" type="button">${ic('arrow-left')} Peta Kepulauan</button>
-          <button class="btn blue small" id="explainBtn" type="button">${ic('play')} Animasi penjelasan</button>
-          ${islandDone(id) ? `<button class="btn green small" id="islandCertBtn" type="button">${ic('trophy')} Sertifikat pulau</button>
-          <button class="btn small" id="islandMedalBtn" type="button">${ic('star')} Medali</button>${id === 'final' ? `
-          <button class="btn blue small" id="islandMovieBtn" type="button">${ic('play')} Tonton film</button>` : ''}` : ''}
+    const n = list.filter(lv => starsOf(lv) > 0).length;
+    const cleared = n === list.length;
+    const now = list.find(lv => !starsOf(lv) && isUnlocked(lv));
+    const spots = list.map((_, i) => STOPS[Math.min(i, STOPS.length - 1)]);
+    render(`<section class="land">
+      ${world.cloud()}${world.hill([[3, 92], ...spots, [97, 15]])}
+      <header class="land-head">
+        <h1>${esc(is.name)}</h1>
+        <p class="theme">${esc(is.theme)}</p>
+        <p class="desc">${esc(is.desc)}</p>
+        <p class="land-prog"><span>${pips(n, list.length)} ${n} dari ${list.length} misi</span><span>${ic('star')} ${totalStars(list)} dari ${list.length * 3}</span></p>
+        <div class="land-acts">
+          <button class="btn small white" id="explainBtn" type="button">${ic('play')} Animasi pulau</button>
+          ${cleared ? `<button class="btn small white" id="islandCertBtn" type="button">${ic('doc')} Sertifikat</button>
+          <button class="btn small white" id="islandMedalBtn" type="button">${ic('medal')} Medali</button>${id === 'final' ? `
+          <button class="btn small white" id="islandMovieBtn" type="button">${ic('tv')} Tonton film</button>` : ''}` : ''}
         </div>
-        <div class="island-head-main">
-          <span class="island-head-art" aria-hidden="true">${art(is.art)}</span>
-          <div>
-            <p class="kicker">Pulau ${is.no}</p>
-            <h2>${esc(is.name)}</h2>
-            <span class="phase-tag ${is.tag}">${esc(is.theme)}</span>
-            <p>${esc(is.desc)}</p>
-          </div>
-        </div>
-      </div>
-      ${list.some(lv => CORE.has(String(lv.id))) ? `<p class="core-hint">${ic('star')} Misi bertanda <b>Inti</b> adalah jalur wajib untuk belajar di kelas. Misi lain adalah bonus.</p>` : ''}
-      <ol class="level-map">
-        ${list.map((lv, i) => {
-          const open = isUnlocked(lv);
-          const st = starsOf(lv);
-          return `<li><button class="node card ${lv.phaseKey} ${open ? '' : 'locked'}" data-id="${lv.id}" type="button"
-              aria-label="Misi ${i + 1}: ${esc(lv.title)}${open ? `, ${st} bintang` : ', terkunci'}">
-            <span class="node-num">${i + 1}</span>${CORE.has(String(lv.id)) ? '<span class="node-core">Inti</span>' : ''}
-            <span class="node-icon" aria-hidden="true">${ic(open ? lv.icon : 'lock')}</span>
-            <span class="node-title">${esc(lv.title)}</span>
-            <span class="phase-tag ${lv.phaseKey}">${esc(shortTag(lv))}</span>
-            <span class="node-stars" aria-hidden="true">${starRow(st)}</span>
-          </button></li>`;
-        }).join('')}
-      </ol>
-    </section>`);
-    $('#backWorld').onclick = showMap;
+      </header>
+      <div class="path-wrap">${world.hill([[50, 99], ...STOPS_TALL, [50, 3]], true)}${ic('palm', 'land-palm')}${window.SiagaIcons.scene(is.art)}<ol class="path">${list.map((lv, i) => {
+        const open = isUnlocked(lv), st = starsOf(lv), isNow = lv === now;
+        const core = CORE.has(String(lv.id));
+        return `<li style="--x:${spots[i][0]}%;--y:${spots[i][1]}%"><button class="node tap ${open ? '' : 'locked'} ${st ? 'done' : ''} ${isNow ? 'now' : ''}" data-id="${lv.id}" type="button"
+            aria-label="Misi ${i + 1}: ${esc(lv.title)}. ${verbOf(lv)}. ${core ? 'Misi Inti' : 'Misi bonus'}. ${!open ? 'Terkunci' : st ? `Selesai, ${st} bintang` : 'Belum dimainkan'}">
+          <span class="node-num" aria-hidden="true">${st ? ic('check') : i + 1}</span>
+          <span class="node-icon" aria-hidden="true">${ic(open ? lv.icon : 'lock')}</span>
+          <span class="node-title">${esc(lv.title)}</span>
+          <span class="node-meta">${isNow ? `<b>${ic('play')} Main</b>` : st ? `<span class="stars">${starRow(st)}</span>` : `<span>${verbOf(lv)}</span>`}<span class="tag ${core ? 'core' : ''}">${core ? 'Inti' : 'Bonus'}</span></span>
+          ${isNow ? `<span class="node-tuti" aria-hidden="true">${tuti({ mood: 'happy', pose: 'wave' })}</span>` : ''}
+        </button></li>`;
+      }).join('')}</ol></div>
+    </section>`, { screen: 'island', island: id });
+    updateHeader();
     $('#explainBtn').onclick = () => { sfx.click(); openExplain(id); };
-    if (islandDone(id)) {
+    if (cleared) {
       $('#islandCertBtn').onclick = () => { sfx.click(); showCert(id); };
       $('#islandMedalBtn').onclick = () => { sfx.click(); celebrateIsland(id); };
       if ($('#islandMovieBtn')) $('#islandMovieBtn').onclick = () => { sfx.click(); playMovie(); };
@@ -3059,6 +3400,9 @@
       if (isUnlocked(lv)) { sfx.click(); startLevel(lv.id); }
       else showFeedback({ good: false, title: 'Masih terkunci', text: 'Selesaikan misi sebelumnya di pulau ini dulu, ya!' });
     }));
+    // Di HP jalannya dibaca dari bawah ke atas, jadi layar langsung dibuka di misi yang sekarang.
+    const at = $('.node.now');
+    if (at && at.getBoundingClientRect().bottom > window.innerHeight) at.scrollIntoView({ block: 'center' });
     autoSay(SAY.islandWelcome(is));
     if (!save.explained[id]) openExplain(id);
   }
@@ -3067,58 +3411,89 @@
   function setLives(n) {
     const lost = n < lives;
     lives = Math.max(0, n);
-    // Setelah dua kesalahan, Tuti memberi petunjuk dari rangkuman misi.
-    if (lost && lives === 1 && currentLv) {
-      const b = $('.mission .bubble');
-      if (b) b.innerHTML = `${ic('bulb')} <b>Petunjuk Tuti:</b> ${esc(currentLv.recap[0])}`;
+    // Tuti memberi petunjuk dari rangkuman misi setelah dua kesalahan, atau setelah satu kesalahan di mode usia 9–10 tahun.
+    if (lost && lives > 0 && lives <= (save.young ? 2 : 1) && currentLv && !hinted) {
+      hinted = true;
       const hintLv = currentLv;
+      showTip(hintLv.recap[0]);
       setTimeout(() => autoSay(SAY.hint(hintLv), true), 0);
     }
     const el = $('#hearts');
     if (!el) return;
     el.innerHTML = [0, 1, 2].map(i => {
       const alive = i < lives;
-      const cls = alive ? '' : (lost && i === lives ? ' lost just-lost' : ' lost');
-      return `<span class="heart${cls}">${ic(alive ? 'heart' : 'heart-empty')}</span>`;
+      return `<span class="heart${alive ? '' : lost && i === lives ? ' lost just-lost' : ' lost'}">${ic(alive ? 'heart' : 'heart-empty')}</span>`;
     }).join('');
     el.setAttribute('aria-label', `Nyawa: ${lives} dari 3`);
   }
 
+  let hinted = false;
   function startLevel(id) {
     const lv = LEVEL_BY_ID[String(id)];
     if (!lv || !isUnlocked(lv)) return;
     if (needAccount()) { askAccount(); return; }
     navMark('level:' + lv.id, () => startLevel(lv.id));
-    render(`<section class="screen level">
-      <div class="hud card">
-        <button class="btn ghost small" id="backMap" type="button">${ic('arrow-left')} Pulau</button>
-        <div class="hud-title">
-          <span class="phase-tag ${lv.phaseKey}">${esc(tagLabel(lv))}</span>
-          <h2>Misi ${levelNo(lv)}: ${esc(lv.title)}</h2>
-        </div>
+    lastIsland = lv.island;
+    render(`<section class="level" data-engine="${esc(lv.type)}">
+      <header class="hud">
+        <button class="tb-btn" id="backMap" type="button" aria-label="Keluar ke ${esc(islandOf(lv).name)}">${ic('cross')}</button>
+        <h1>${esc(lv.title)}<small>Misi ${levelNo(lv)}, ${esc(islandOf(lv).name)}</small></h1>
+        <div class="hud-prog" id="prog" role="img"></div>
         <div class="hearts" id="hearts" role="img"></div>
+        <button class="tb-btn" id="hudSound" type="button"></button>
+        <span class="timer" id="timer" hidden><i id="tbar"></i></span>
+      </header>
+      <div class="play">
+        <aside class="guide" id="guide" aria-live="polite">
+          <div class="guide-box"><div class="guide-face" aria-hidden="true"></div><div class="guide-say"></div><div class="guide-text"></div>
+            <p class="guide-tip" id="tip" hidden></p><div class="guide-next"></div></div>
+          <div class="guide-tuti" aria-hidden="true"></div>
+        </aside>
+        <div class="stage" id="stage" tabindex="-1"></div>
       </div>
-      <div class="mission">${mascot('happy', 'small')}<p class="bubble">${esc(lv.mission)}</p>${sayBtn(lv.mission)}</div>
-      <div id="stage"></div>
-    </section>`);
+    </section>`, { screen: 'level', island: lv.island });
+    // Tinggi dok Tuti di HP dipakai CSS supaya tombol utama misi selalu terlihat di atasnya.
+    if (window.ResizeObserver) {
+      const dock = new ResizeObserver(([e]) => $('.play').style.setProperty('--dock', `${e.target.offsetHeight}px`));
+      dock.observe($('#guide'));
+      onCleanup(() => dock.disconnect());
+    }
     currentLv = lv;
+    hinted = false;
     lives = 3;
     setLives(3);
-    $('#backMap').onclick = () => showIsland(lv.island);
-    openModal(`<div class="intro-head">${mascot('happy', 'small')}
-        <div><span class="phase-tag ${lv.phaseKey}">${esc(islandOf(lv).name)} · ${esc(tagLabel(lv))}</span><h2>Misi ${levelNo(lv)}: ${esc(lv.title)}</h2></div>
-      </div>
-      <p class="intro-mission"><b>Misi:</b> ${esc(lv.mission)} ${sayBtn(lv.mission)}</p>
-      ${GENTLE.has(String(lv.id)) ? `<p class="gentle-note">${ic('heart')}<span>Misi ini membahas hal yang menyedihkan. Kalau kamu merasa takut atau sedih, berhenti sebentar dan ceritakan kepada orang dewasa yang kamu percaya. Sekarang kamu aman.</span></p>` : ''}
-      <ol class="how">${lv.how.map(h => `<li>${esc(h)}</li>`).join('')}</ol>
-      <button class="btn big green" id="goBtn" type="button">Ayo mulai! ${ic('play')}</button>`);
+    updateHeader();
+    $('#hudSound').onclick = toggleSound;
+    $('#backMap').onclick = () => { sfx.click(); leaveMission(() => showIsland(lv.island)); };
+    $('.level').classList.add('briefing');
+    $('#stage').innerHTML = `<div class="brief">
+      <div class="brief-tuti" aria-hidden="true">${tuti({ mood: 'talk', pose: 'point' })}</div>
+      <div class="brief-body">
+        <h2>${esc(lv.mission)}</h2>
+        <ol class="steps">${lv.how.map(h => `<li>${esc(h)}</li>`).join('')}</ol>
+        ${GENTLE.has(String(lv.id)) ? `<p class="note gentle">${ic('heart')}<span>Misi ini membahas hal yang menyedihkan. Kalau kamu merasa takut atau sedih, berhenti sebentar dan ceritakan kepada orang dewasa yang kamu percaya. Sekarang kamu aman.</span></p>` : ''}
+        <div class="row"><button class="btn big go" id="goBtn" type="button">Ayo mulai! ${ic('play')}</button>${sayBtn(SAY.levelIntro(lv))}</div>
+      </div></div>`;
     autoSay(SAY.levelIntro(lv));
-    $('#goBtn').onclick = () => { closeModal(); sfx.click(); music.mood('mission'); recordPlay(lv, 'start'); PLAY[lv.type](lv); };
+    $('#goBtn').focus({ preventScroll: true });
+    $('#goBtn').onclick = () => {
+      stopSpeech();
+      sfx.click();
+      music.mood('mission');
+      recordPlay(lv, 'start');
+      $('.level').classList.remove('briefing');
+      $('#stage').innerHTML = '';
+      guideSay({ text: lv.mission });
+      missionLive = true;
+      PLAY[lv.type](lv);
+      // Pemain papan ketik: tombol Tab berikutnya langsung masuk ke area main.
+      $('#stage').focus({ preventScroll: true });
+    };
   }
 
   function finishLevel(lv, stars) {
     stars = Math.max(1, Math.min(3, stars));
-    const wasDone = islandDone(lv.island);
+    const wasDone = islandDone(lv.island), coreBefore = coreDone(), before = starsOf(lv);
     recordPlay(lv, 'win', 3 - stars);
     save.stars[lv.id] = Math.max(stars, starsOf(lv));
     persist();
@@ -3126,38 +3501,43 @@
     const list = levelsOf(lv.island);
     const nextLv = list[list.indexOf(lv) + 1];
     const is = islandOf(lv);
+    const cleared = !wasDone && islandDone(lv.island);
     const msg = SAY.winMsg(stars);
-    render(`<section class="screen result">
-      <div class="card result-card">
-        ${mascot('happy', 'big bob')}
-        <p class="kicker">${esc(is.name)} · Misi ${levelNo(lv)} selesai</p>
-        <h2>${esc(lv.title)}</h2>
-        <div class="stars-big" role="img" aria-label="${stars} dari 3 bintang">
-          ${[1, 2, 3].map(i => `<span style="animation-delay:${i * 0.18}s">${ic(i <= stars ? 'star' : 'star-empty')}</span>`).join('')}
-        </div>
-        <p class="lead">${msg}</p>
-        <div class="recap">
-          <h3>${ic('bulb')} 3 hal yang perlu kamu ingat ${sayBtn(lv.recap.join(' '))}</h3>
-          <ol>${lv.recap.map(r => `<li>${esc(r)}</li>`).join('')}</ol>
-        </div>
-        ${!nextLv && islandDone(lv.island) ? `<p class="island-cleared">${ic('check')} ${esc(is.name)} tuntas! Kamu dapat sertifikat pulau ini.${allDone() ? ' Semua pulau juga sudah tuntas, sertifikat Pahlawan Siaga menunggumu di peta.' : ''}</p>` : ''}
-        <div class="row center">
-          <button class="btn ghost" id="retryBtn" type="button">${ic('retry')} Ulangi</button>
-          <button class="btn ghost" id="mapBtn" type="button">${ic('map')} Pulau</button>
-          <button class="btn green" id="nextBtn" type="button">${nextLv
-            ? `Lanjut ke misi ${levelNo(nextLv)} ${ic('arrow-right')}`
-            : islandDone(lv.island) ? `${ic('trophy')} Ambil sertifikat pulau` : `${ic('map')} Peta Kepulauan`}</button>
+    const gain = Math.max(0, stars - before);
+    // Satu kalimat tentang apa yang baru didapat, supaya anak tahu langkah berikutnya.
+    const news = cleared ? `${ic('medal')} ${esc(is.name)} tuntas! Medalimu sudah menunggu.`
+      : !coreBefore && coreDone() ? `${ic('star')} Semua misi Inti tuntas! Pulau Juara terbuka dan sertifikat Jalur Inti jadi milikmu.`
+      : gain && before ? `${ic('star')} Bintangmu bertambah ${gain}.`
+      : before > stars ? `${ic('star')} Bintang terbaikmu di misi ini tetap ${before}.`
+      : gain && nextLv ? `${ic('flag')} Misi ${levelNo(nextLv)} terbuka: ${esc(nextLv.title)}.` : '';
+    render(`<section class="result win">
+      <i class="band b1"></i><i class="band b2 rev"></i>
+      <div class="res-hero">
+        <div class="stars-big" role="img" aria-label="${stars} dari 3 bintang">${[1, 2, 3].map(i => `<span style="animation-delay:${i * .18}s">${ic(i <= stars ? 'star' : 'star-empty')}</span>`).join('')}</div>
+        ${tuti({ mood: 'proud', pose: 'cheer' })}
+      </div>
+      <div class="res-body">
+        <h1>${msg}</h1>
+        <p class="sub">${esc(lv.title)}, misi ${levelNo(lv)} di ${esc(is.name)}</p>
+        ${news ? `<p class="res-gain">${news}</p>` : ''}
+        <div class="recap"><h2>${ic('bulb')} Ingat 3 hal ini ${sayBtn(lv.recap.join(' '))}</h2>
+          <ol class="steps">${lv.recap.map(r => `<li>${esc(r)}</li>`).join('')}</ol></div>
+        <div class="row">
+          <button class="btn go" id="nextBtn" type="button">${cleared ? `${ic(lv.island === 'final' ? 'tv' : 'medal')} ${lv.island === 'final' ? 'Tonton filmmu' : 'Buka medali'}`
+            : nextLv ? `Misi ${levelNo(nextLv)} ${ic('arrow-right')}` : `${ic('map')} Peta`}</button>
+          <button class="btn" id="retryBtn" type="button">${ic('retry')} Ulangi</button>
+          <button class="btn" id="mapBtn" type="button">${ic('flag')} ${esc(is.name)}</button>
         </div>
       </div>
-    </section>`);
+    </section>`, { screen: 'result', island: lv.island });
     sfx.win();
     autoSay(SAY.win(lv, stars, msg));
-    if (stars === 3 || !nextLv) confetti();
-    $('#retryBtn').onclick = () => startLevel(lv.id);
-    $('#mapBtn').onclick = () => showIsland(lv.island);
-    $('#nextBtn').onclick = () => (nextLv ? startLevel(nextLv.id) : islandDone(lv.island) ? showCert(lv.island) : showMap());
+    if (stars === 3 || cleared) confetti();
+    const go = fn => () => { sfx.click(); fn(); };
+    $('#retryBtn').onclick = go(() => startLevel(lv.id));
+    $('#mapBtn').onclick = go(() => showIsland(lv.island));
+    $('#nextBtn').onclick = go(() => (cleared ? celebrateIsland(lv.island, true) : nextLv ? startLevel(nextLv.id) : showMap()));
     $('#nextBtn').focus({ preventScroll: true });
-    if (!wasDone && islandDone(lv.island)) later(() => celebrateIsland(lv.island, true), 1400);
   }
 
   /* ----- Perayaan pulau tuntas: medali dengan nama pemain, dan film penutup setelah misi terakhir (celebrate.js) ----- */
@@ -3169,7 +3549,9 @@
     const showMedal = () => C.medal({
       name: celebrateName(), island: is, allDone: allDone(),
       sound: () => sfx.win(),
-      onCert: () => showCert(id)
+      onCert: () => showCert(id),
+      // Setelah medali pertama kali diterima, anak kembali ke peta untuk memilih pulau berikutnya.
+      onClose: () => { if (fresh) { lastIsland = null; showMap(); } }
     });
     if (id === 'final' && fresh) playMovie(showMedal);
     else showMedal();
@@ -3208,24 +3590,22 @@
 
   function failLevel(lv, title = 'Belum berhasil, ayo coba lagi!', text = 'Tidak apa-apa, belajar memang butuh mencoba. Baca petunjuk Tuti di bawah, lalu coba sekali lagi. Kamu pasti bisa!') {
     recordPlay(lv, 'fail', 3);
-    render(`<section class="screen result">
-      <div class="card result-card">
-        ${mascot('sad', 'big')}
-        <p class="kicker">Misi ${levelNo(lv)}: ${esc(lv.title)}</p>
-        <h2>${esc(title)}</h2>
-        <p class="lead">${esc(text)}</p>
-        <div class="recap">
-          <h3>${ic('bulb')} Petunjuk</h3>
-          <ol>${lv.recap.map(r => `<li>${esc(r)}</li>`).join('')}</ol>
-        </div>
-        <div class="row center">
-          <button class="btn ghost" id="mapBtn" type="button">${ic('map')} Pulau</button>
-          <button class="btn green" id="retryBtn" type="button">${ic('retry')} Coba lagi</button>
+    render(`<section class="result lose">
+      <i class="band b1"></i><i class="band b2 rev"></i>
+      <div class="res-hero">${tuti({ mood: 'sad', pose: 'think' })}</div>
+      <div class="res-body">
+        <h1>${esc(title)}</h1>
+        <p class="sub">${esc(text)}</p>
+        <div class="recap"><h2>${ic('bulb')} Petunjuk Tuti ${sayBtn(lv.recap.join(' '))}</h2>
+          <ol class="steps">${lv.recap.map(r => `<li>${esc(r)}</li>`).join('')}</ol></div>
+        <div class="row">
+          <button class="btn go" id="retryBtn" type="button">${ic('retry')} Coba lagi</button>
+          <button class="btn" id="mapBtn" type="button">${ic('flag')} ${esc(islandOf(lv).name)}</button>
         </div>
       </div>
-    </section>`);
-    $('#retryBtn').onclick = () => startLevel(lv.id);
-    $('#mapBtn').onclick = () => showIsland(lv.island);
+    </section>`, { screen: 'result', island: lv.island });
+    $('#retryBtn').onclick = () => { sfx.click(); startLevel(lv.id); };
+    $('#mapBtn').onclick = () => { sfx.click(); showIsland(lv.island); };
     autoSay(`${title} ${text}`);
     $('#retryBtn').focus({ preventScroll: true });
   }
@@ -3252,31 +3632,24 @@
     const info = certInfo(kind);
     const name = () => save.name || 'Pahlawan Siaga';
     const date = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-    render(`<section class="screen final">
-      <div class="card final-card">
-        <div class="final-top">
-          ${mascot('happy', 'big bob')}
-          <p class="kicker">${esc(info.kicker)}</p>
-          <h2>Selamat, kamu dapat sertifikat! ${ic('trophy')}</h2>
-        </div>
-        <label class="name-field" for="nameIn">Tulis namamu untuk sertifikat</label>
-        <input id="nameIn" class="name-input" maxlength="40" placeholder="Nama kamu" value="${esc(save.name)}" autocomplete="off">
-        <div class="cert ${info.island ? 'cert-island ' + info.island.tag : ''}" id="cert">
-          ${info.island ? `<div class="cert-art" aria-hidden="true">${art(info.island.art)}</div>` : ''}
-          <p class="cert-k">Sertifikat</p>
-          <h3>${esc(info.title)}</h3>
-          <p>diberikan kepada</p>
-          <p class="cert-name" id="certName">${esc(name())}</p>
-          <p>${info.body}</p>
-          ${kind === 'full' ? `<div class="cert-badges">${ISLANDS.filter(is => is.id !== 'final').map(is => `<span>${ic('check')} ${esc(is.name)}</span>`).join('')}</div>` : ''}
-          <div class="cert-foot"><span>${esc(date)}</span><span>Tuti si Penyu<br><small>Pemandu Nusa Siaga</small></span></div>
-        </div>
-        <div class="row center">
-          <button class="btn" id="printBtn" type="button">${ic('print')} Cetak sertifikat</button>
-          <button class="btn ghost" id="mapBtn" type="button">${ic('map')} Peta</button>
-        </div>
-      </div>
-    </section>`);
+    render(`<div class="doc">
+      <div class="doc-head"><h1>Selamat, ini sertifikatmu!</h1></div>
+      <div class="cert-page">
+      <article class="cert" id="cert">
+        <div class="cert-art" aria-hidden="true">${info.island ? art(info.island.art) : ic(info.icon)}</div>
+        <h2>${esc(info.title)}</h2>
+        <p>diberikan kepada</p>
+        <p class="cert-name" id="certName">${esc(name())}</p>
+        <p class="cert-body">${info.body}</p>
+        ${kind === 'full' ? `<div class="cert-badges">${ISLANDS.filter(is => is.id !== 'final').map(is => `<span>${ic('check')} ${esc(is.name)}</span>`).join('')}</div>` : ''}
+        <div class="cert-foot"><p>${esc(date)}</p>${tutiFace('proud')}<p>Tuti si Penyu,<br>Pemandu Nusa Siaga</p></div>
+      </article>
+      <div class="cert-tools">
+        <label class="field" for="nameIn">Nama di sertifikat<input id="nameIn" maxlength="40" placeholder="Nama kamu" value="${esc(save.name)}" autocomplete="off"></label>
+        <button class="btn go" id="printBtn" type="button">${ic('print')} Cetak</button>
+        <button class="btn" id="mapBtn" type="button">${ic('map')} Peta</button>
+      </div></div>
+    </div>`, { island: info.island ? info.island.id : '' });
     confetti();
     sfx.win();
     autoSay(SAY.cert(name(), info.say));
@@ -3285,33 +3658,41 @@
       save.name = inp.value.trim();
       $('#certName').textContent = name();
       persist();
+      updateHeader();
     });
     $('#printBtn').onclick = () => window.print();
-    $('#mapBtn').onclick = showMap;
+    $('#mapBtn').onclick = () => { sfx.click(); showMap(); };
   }
 
-  // Koleksi sertifikat di Peta Kepulauan: satu per pulau, ditambah Jalur Inti dan sertifikat lengkap.
-  function certShelfHtml() {
-    const items = ISLANDS.map(is => {
-      const list = levelsOf(is.id);
-      const done = list.filter(lv => starsOf(lv) > 0).length;
-      const got = done === list.length;
-      return `<li><button class="cert-stamp ${got ? 'got ' + is.tag : ''}" data-cert="${is.id}" type="button"
-          aria-label="${got ? 'Buka sertifikat ' + esc(is.name) : esc(is.name) + ', ' + done + ' dari ' + list.length + ' misi'}">
-        <span class="cs-art" aria-hidden="true">${art(is.art)}</span>
-        <b>${esc(is.name)}</b><small>${got ? `${ic('check')} Dapat` : `${done}/${list.length} misi`}</small></button></li>`;
-    });
-    const coreGot = coreDone(), fullGot = allDone();
-    items.push(`<li><button class="cert-stamp special ${coreGot ? 'got' : ''}" data-cert="core" type="button">
-        <span class="cs-ico" aria-hidden="true">${ic('star')}</span><b>Jalur Inti</b><small>${coreGot ? `${ic('check')} Dapat` : `${coreCount()}/${CORE.size} misi`}</small></button></li>`);
-    items.push(`<li><button class="cert-stamp special ${fullGot ? 'got' : ''}" data-cert="full" type="button">
-        <span class="cs-ico" aria-hidden="true">${ic('trophy')}</span><b>Pahlawan Siaga</b><small>${fullGot ? `${ic('check')} Dapat` : 'semua pulau'}</small></button></li>`);
-    const count = ISLANDS.filter(is => islandDone(is.id)).length + (coreGot ? 1 : 0) + (fullGot ? 1 : 0);
-    return `<section class="cert-shelf card" aria-labelledby="shelfTitle">
-      <h3 id="shelfTitle">${ic('doc')} Koleksi Sertifikat <small>${count} dari ${ISLANDS.length + 2}</small></h3>
-      <p class="leader-note">Tuntaskan semua misi di satu pulau untuk mendapat sertifikat pulau itu. Ketuk sertifikat yang sudah didapat untuk mencetaknya.</p>
-      <ul class="cert-grid">${items.join('')}</ul>
-    </section>`;
+  // Hadiahku: medali dan sertifikat, satu per pulau, ditambah Jalur Inti dan Pahlawan Siaga.
+  function showRewards() {
+    if (needAccount() || !store.current) { askAccount(); return; }
+    navMark('rewards', showRewards);
+    const card = (kind, name, picture, got, progress, islandId = '') => `<li><button class="cert-stamp tap ${got ? 'got' : ''}" data-cert="${kind}" ${islandId ? `data-island="${islandId}"` : ''} type="button"
+        aria-label="${esc(name)}: ${got ? 'sudah didapat, buka sertifikat' : progress}">
+      ${got ? `<span class="cs-medal" aria-hidden="true">${ic('medal')}</span>` : ''}<span class="cs-art" aria-hidden="true">${picture}</span>
+      <b>${esc(name)}</b><small>${got ? 'Buka sertifikat' : `${ic('lock')} ${progress}`}</small></button></li>`;
+    const items = [
+      card('full', 'Pahlawan Siaga', ic('trophy'), allDone(), `${LEVELS.filter(lv => starsOf(lv) > 0).length} dari ${LEVELS.length} misi`),
+      card('core', 'Jalur Inti', ic('star'), coreDone(), `${coreCount()} dari ${CORE.size} misi Inti`),
+      ...ISLANDS.map(is => {
+        const list = levelsOf(is.id);
+        return card(is.id, is.name, art(is.art), islandDone(is.id), `${list.filter(lv => starsOf(lv) > 0).length} dari ${list.length} misi`, is.id);
+      })
+    ];
+    const count = ISLANDS.filter(is => islandDone(is.id)).length + (coreDone() ? 1 : 0) + (allDone() ? 1 : 0);
+    render(`<div class="doc">
+      <div class="doc-head"><h1>Hadiahku</h1>
+        <p>${totalStars()} dari ${MAX_STARS} bintang, ${count} dari ${items.length} sertifikat. Tuntaskan semua misi di satu pulau untuk mendapat medali dan sertifikatnya.</p></div>
+      <ul class="trophies">${items.join('')}</ul>
+    </div>`);
+    $$('.cert-stamp').forEach(b => b.addEventListener('click', () => {
+      const kind = b.dataset.cert;
+      if (certReady(kind)) { sfx.click(); showCert(kind); return; }
+      showFeedback({ good: false, title: 'Sertifikat belum didapat', text: kind === 'full' ? 'Tuntaskan semua misi di semua pulau dulu.'
+        : kind === 'core' ? `Tuntaskan semua misi Inti dulu. Sekarang ${coreCount()} dari ${CORE.size}.`
+        : `Tuntaskan semua misi di ${ISLANDS.find(x => x.id === kind).name} dulu.` });
+    }));
   }
   function certReady(kind) {
     return kind === 'full' ? allDone() : kind === 'core' ? coreDone() : islandDone(kind);
@@ -3322,39 +3703,54 @@
   function playMatch(lv, pairs, opts) {
     const left = shuffle(pairs.map((p, k) => Object.assign({ k }, p)));
     const right = shuffle(pairs.map((p, k) => Object.assign({ k }, p)));
-    let selL = null, selR = null, matched = 0, over = false;
+    const joined = [];
+    let selL = null, selR = null, over = false;
+    guideTask(lv, opts.hint);
+    setProgress(0, pairs.length);
     $('#stage').innerHTML = `
-      <p class="stage-hint">${esc(opts.hint)}</p>
       <div class="match">
-        <div class="match-col">
-          ${left.map(p => `<button class="match-card m-left card" data-k="${p.k}" type="button">
-            <span class="m-ico" aria-hidden="true">${ic(p.ic)}</span><b>${esc(p.name)}</b><span class="m-badge" aria-hidden="true"></span></button>`).join('')}
-        </div>
-        <div class="match-col">
-          ${right.map(p => `<button class="match-card m-right card" data-k="${p.k}" type="button">
-            <span>${esc(p.fn)}</span><span class="m-badge" aria-hidden="true"></span></button>`).join('')}
-        </div>
+        <div class="match-col">${left.map(p => `<button class="match-card m-left tap" data-k="${p.k}" type="button">${ic(p.ic)}<b>${esc(p.name)}</b></button>`).join('')}</div>
+        <svg class="ropes" id="ropes" aria-hidden="true"></svg>
+        <div class="match-col">${right.map(p => `<button class="match-card m-right tap" data-k="${p.k}" type="button"><span>${esc(p.fn)}</span></button>`).join('')}</div>
       </div>`;
+
+    // Tali yang menyambung dua kartu yang cocok.
+    function drawRopes() {
+      const box = $('#ropes').getBoundingClientRect(), w = box.width;
+      const mid = el => { const r = el.getBoundingClientRect(); return Math.round(r.top + r.height / 2 - box.top); };
+      $('#ropes').innerHTML = joined.map(([a, b]) => {
+        const d = `M0 ${mid(a)} C${w * .55} ${mid(a)} ${w * .45} ${mid(b)} ${w} ${mid(b)}`;
+        return `<path d="${d}"/><path class="twist" d="${d}"/>`;
+      }).join('');
+    }
+    window.addEventListener('resize', drawRopes);
+    onCleanup(() => window.removeEventListener('resize', drawRopes));
 
     function check() {
       if (!selL || !selR) return;
       const a = selL, b = selR;
       selL = selR = null;
-      a.classList.remove('selected');
-      b.classList.remove('selected');
+      a.classList.remove('sel');
+      b.classList.remove('sel');
       const p = pairs[Number(a.dataset.k)];
       if (a.dataset.k === b.dataset.k) {
-        matched++;
-        [a, b].forEach(el => { el.classList.add('matched'); el.disabled = true; $('.m-badge', el).textContent = matched; });
+        joined.push([a, b]);
+        [a, b].forEach(el => {
+          el.classList.add('yes');
+          el.disabled = true;
+          el.insertAdjacentHTML('beforeend', `<i class="pair-n" aria-hidden="true">${joined.length}</i>`);
+        });
+        drawRopes();
+        setProgress(joined.length, pairs.length);
         sfx.good();
         showFeedback({ good: true, title: `${p.name}: cocok!`, text: p.fn });
-        if (matched === pairs.length) { over = true; later(() => finishLevel(lv, lives), 1700); }
+        if (joined.length === pairs.length) { over = true; endMission(lv, true); }
       } else {
-        [a, b].forEach(el => { el.classList.remove('wrong'); void el.offsetWidth; el.classList.add('wrong'); });
+        [a, b].forEach(el => fx(el, 'shake'));
         sfx.bad();
         setLives(lives - 1);
         showFeedback({ good: false, title: 'Belum cocok', text: `${opts.wrong} ${p.name.toLowerCase()}: ${p.fn.charAt(0).toLowerCase()}${p.fn.slice(1)}` });
-        if (lives <= 0) { over = true; later(() => failLevel(lv), 1700); }
+        if (lives <= 0) { over = true; endMission(lv, false); }
       }
     }
 
@@ -3362,9 +3758,9 @@
       if (over || btn.disabled) return;
       const isLeft = btn.classList.contains('m-left');
       const cur = isLeft ? selL : selR;
-      if (cur) cur.classList.remove('selected');
+      if (cur) cur.classList.remove('sel');
       const pick = cur === btn ? null : btn;
-      if (pick) pick.classList.add('selected');
+      if (pick) pick.classList.add('sel');
       if (isLeft) selL = pick; else selR = pick;
       sfx.click();
       if (pick) autoSay(pick.textContent.trim());
@@ -3384,22 +3780,19 @@
     };
     const covered = new Array(COLS).fill(false);
     let over = false, planted = 0;
+    setProgress(0, COLS);
     $('#stage').innerHTML = `
-      <div class="mangrove-wrap card">
-        <div class="zone-legend">
-          <span><i class="sw m-deep"></i>Laut dalam</span>
-          <span><i class="sw m-mud"></i>Pesisir berlumpur (pasang-surut)</span>
-          <span><i class="sw m-village"></i>Permukiman</span>
-        </div>
-        <div class="mgrid" id="mgrid" style="--cols:${COLS}">
+      <div class="mangrove">
+        <div class="board" id="mgrid" style="--cols:${COLS};--rows:${ROWS.length}">
           ${ROWS.map((z, r) => Array.from({ length: COLS }, (_, c) => {
             const deco = z === 'village' && c % 2 === 0 ? ic('house') : z === 'deep' && r === 0 && c % 3 === 1 ? ic('wave') : '';
-            return `<button class="mtile m-${z}" data-r="${r}" data-c="${c}" type="button" aria-label="${ZONE[z].label}, kolom ${c + 1}">${deco}</button>`;
+            return `<button class="tile mtile m-${z}" data-r="${r}" data-c="${c}" type="button" aria-label="${ZONE[z].label}, kolom ${c + 1}">${deco}</button>`;
           }).join('')).join('')}
           <div class="wave-sweep" aria-hidden="true"></div>
         </div>
-        <div class="belt" aria-hidden="true">${covered.map((_, c) => `<span class="belt-dot" data-c="${c}"></span>`).join('')}</div>
-        <p class="belt-text">Sabuk mangrove: <b id="beltN">0</b> / ${COLS} kolom</p>
+        <div class="belt" style="--cols:${COLS}" aria-hidden="true">${covered.map((_, c) => `<i class="belt-dot" data-c="${c}"></i>`).join('')}</div>
+        <p class="stage-count">Sabuk mangrove: <b id="beltN">0</b> dari ${COLS} kolom</p>
+        <ul class="legend"><li><i class="sw m-deep"></i>Laut dalam</li><li><i class="sw m-mud"></i>Pesisir berlumpur (pasang-surut)</li><li><i class="sw m-village"></i>Permukiman</li></ul>
       </div>`;
 
     $$('.mtile').forEach(t => t.addEventListener('click', () => {
@@ -3407,13 +3800,11 @@
       const z = ROWS[Number(t.dataset.r)];
       const c = Number(t.dataset.c);
       if (z !== 'mud') {
-        t.classList.remove('hit');
-        void t.offsetWidth;
-        t.classList.add('hit');
+        fx(t, 'hit');
         sfx.bad();
         setLives(lives - 1);
         showFeedback({ good: false, title: 'Bukan tempat yang tepat', text: ZONE[z].why });
-        if (lives <= 0) { over = true; later(() => failLevel(lv), 1700); }
+        if (lives <= 0) { over = true; endMission(lv, false); }
         return;
       }
       t.classList.add('planted');
@@ -3426,15 +3817,18 @@
       }
       const n = covered.filter(Boolean).length;
       $('#beltN').textContent = n;
+      setProgress(n, COLS);
       if (n === COLS) {
         over = true;
         showFeedback({ good: true, title: 'Sabuk mangrove terbentuk!', text: 'Sekarang kita uji dengan gelombang...' });
         later(() => $('#mgrid').classList.add('testing'), 900);
-        later(() => showFeedback({ good: true, title: 'Gelombang melemah!', text: 'Akar mangrove meredam sebagian energi gelombang sebelum mencapai permukiman.' }), 2700);
-        later(() => finishLevel(lv, lives), 4800);
+        later(() => {
+          showFeedback({ good: true, title: 'Gelombang melemah!', text: 'Akar mangrove meredam sebagian energi gelombang sebelum mencapai permukiman.' });
+          endMission(lv, true);
+        }, 2900);
       } else if (planted === 1) {
         showFeedback({ good: true, title: 'Tumbuh dengan baik!', text: 'Mangrove cocok di pesisir berlumpur. Isi setiap kolom supaya sabuknya tidak berlubang.' });
-      }
+      } else guideCalm(lv);
     }));
   }
 
@@ -3443,49 +3837,42 @@
   function playBuilder(lv) {
     const pieces = shuffle(BUILD_SLOTS.map(s => s.piece));
     let selected = null, placed = 0, over = false;
+    guideTask(lv, 'Dari kiri ke kanan: laut lepas sampai desa. Pilih bangunan, lalu ketuk lokasinya.');
+    setProgress(0, BUILD_SLOTS.length);
     $('#stage').innerHTML = `
-      <p class="stage-hint">Dari kiri ke kanan: laut lepas sampai desa. Pilih bangunan, lalu ketuk lokasinya.</p>
-      <div class="coast card" id="coast">
-        ${BUILD_SLOTS.map(s => `<button class="coast-col ${s.cls}" data-slot="${s.id}" type="button" aria-label="Lokasi: ${esc(s.label)}">
-          <span class="slot-box" aria-hidden="true">?</span>
-          <span class="coast-label">${esc(s.label)}</span>
-        </button>`).join('')}
-        <div class="coast-wave" aria-hidden="true">${ic('wave')}</div>
-      </div>
-      <div class="wave-meter" id="waveMeter" hidden><span>Kekuatan gelombang</span><span class="meter"><i id="wpow"></i></span></div>
-      <p class="test-status" id="testStatus" aria-live="polite"></p>
-      <div class="tray" id="tray">
-        ${pieces.map(p => `<button class="piece card" data-piece="${p}" type="button">${ic(p)}<span>${esc(BUILD_PIECES[p].name)}</span></button>`).join('')}
-      </div>
-      <div class="row center"><button class="btn big green" id="testBtn" type="button" hidden>${ic('wave')} Uji gelombang</button></div>`;
+      <div class="builder">
+        <div class="coast" id="coast">
+          ${BUILD_SLOTS.map(s => `<button class="coast-col ${s.cls}" data-slot="${s.id}" type="button" aria-label="Lokasi: ${esc(s.label)}">
+            <span class="slot-box" aria-hidden="true">?</span><span class="coast-label">${esc(s.label).replace('berlumpur', 'ber&shy;lumpur')}</span></button>`).join('')}
+          <div class="coast-wave" aria-hidden="true">${ic('wave')}</div>
+        </div>
+        <div class="wave-meter" id="waveMeter" hidden><span>Kekuatan gelombang</span><span class="bar"><i id="wpow"></i></span></div>
+        <div class="tray" id="tray">${pieces.map(p => `<button class="piece tap" data-piece="${p}" type="button">${ic(p)}<span>${esc(BUILD_PIECES[p].name)}</span></button>`).join('')}</div>
+        <button class="btn big go" id="testBtn" type="button" hidden>${ic('wave')} Uji gelombang</button>
+      </div>`;
 
     const coast = $('#coast');
-    $$('.piece').forEach(b => b.addEventListener('click', () => {
-      if (over || b.disabled) return;
-      $$('.piece').forEach(x => x.classList.remove('selected'));
-      selected = selected === b ? null : b;
-      if (selected) selected.classList.add('selected');
-      coast.classList.toggle('choosing', !!selected);
-      sfx.click();
-    }));
-
-    $$('.coast-col').forEach(col => col.addEventListener('click', () => {
+    function select(b) {
+      if (over || (b && b.disabled)) return;
+      $$('.piece').forEach(x => x.classList.toggle('sel', x === b));
+      selected = b;
+      coast.classList.toggle('choosing', !!b);
+    }
+    function place(col) {
       if (over || col.classList.contains('filled')) return;
       if (!selected) {
-        showFeedback({ good: false, title: 'Pilih bangunan dulu', text: 'Ketuk salah satu bangunan di bawah, lalu ketuk lokasinya.', autoHide: 2000 });
+        showFeedback({ good: false, title: 'Pilih bangunan dulu', text: 'Ketuk salah satu bangunan di bawah, lalu ketuk lokasinya.' });
         return;
       }
-      const slot = BUILD_SLOTS.find(s => s.id === col.dataset.slot);
       const p = selected.dataset.piece;
-      if (slot.piece === p) {
+      if (BUILD_SLOTS.find(s => s.id === col.dataset.slot).piece === p) {
         col.classList.add('filled');
         $('.slot-box', col).innerHTML = ic(p);
         selected.disabled = true;
-        selected.classList.remove('selected');
         selected.classList.add('used');
-        selected = null;
-        coast.classList.remove('choosing');
+        select(null);
         placed++;
+        setProgress(placed, BUILD_SLOTS.length);
         sfx.good();
         showFeedback({ good: true, title: `${BUILD_PIECES[p].name} terpasang!`, text: BUILD_PIECES[p].hint });
         if (placed === BUILD_SLOTS.length) {
@@ -3494,15 +3881,19 @@
           $('#testBtn').focus({ preventScroll: true });
         }
       } else {
-        col.classList.remove('hit');
-        void col.offsetWidth;
-        col.classList.add('hit');
+        fx(col, 'hit');
         sfx.bad();
         setLives(lives - 1);
         showFeedback({ good: false, title: 'Lokasinya kurang tepat', text: BUILD_PIECES[p].hint });
-        if (lives <= 0) { over = true; later(() => failLevel(lv), 1700); }
+        if (lives <= 0) { over = true; endMission(lv, false); }
       }
+    }
+    $$('.piece').forEach(b => draggable(b, {
+      targets: () => $$('.coast-col:not(.filled)'),
+      onTap: () => { sfx.click(); select(selected === b ? null : b); },
+      onDrop: col => { select(b); place(col); }
     }));
+    $$('.coast-col').forEach(col => col.addEventListener('click', () => place(col)));
 
     // Simulasi sederhana: gelombang melemah setiap melewati lapisan pertahanan.
     $('#testBtn').addEventListener('click', () => {
@@ -3515,21 +3906,21 @@
       const pw = $('#wpow');
       pw.style.width = '100%';
       coast.classList.add('testing');
-      const STEP = 1200;
+      const STEP = 1700;
       BUILD_SLOTS.forEach((s, i) => later(() => {
-        cols.forEach(c => c.classList.remove('active'));
-        cols[i].classList.add('active');
+        cols.forEach(c => c.classList.toggle('active', c === cols[i]));
         coast.style.setProperty('--wx', i);
         coast.style.setProperty('--ws', (0.45 + 0.55 * power[i + 1] / 100).toFixed(2));
         pw.style.width = power[i + 1] + '%';
-        $('#testStatus').textContent = BUILD_PIECES[s.piece].test;
+        guideSay({ title: BUILD_PIECES[s.piece].name, text: BUILD_PIECES[s.piece].test });
         sfx.click();
       }, 500 + i * STEP));
       later(() => {
         cols.forEach(c => c.classList.remove('active'));
+        coast.classList.remove('testing');
         showFeedback({ good: true, title: 'Desa terlindungi!', text: 'Pertahanan berlapis melemahkan gelombang, dan warga punya tempat berlindung yang tinggi.' });
+        endMission(lv, true);
       }, 500 + BUILD_SLOTS.length * STEP);
-      later(() => finishLevel(lv, lives), 500 + BUILD_SLOTS.length * STEP + 2400);
     });
   }
 
@@ -3538,16 +3929,13 @@
   function playSequence(lv, steps, seconds) {
     seconds = seconds && !save.relaxed ? seconds + 15 : 0;
     const cards = shuffle(steps.map((s, k) => Object.assign({ k }, s)));
-    let next = 0, over = false, timerId = 0;
-    onCleanup(() => clearInterval(timerId));
+    let next = 0, over = false, stopTimer = () => {};
+    guideTask(lv, 'Ketuk kartunya berurutan, mulai dari nomor 1.');
+    setProgress(0, steps.length);
     $('#stage').innerHTML = `
-      ${seconds ? '<div class="timer" aria-hidden="true"><i id="tbar"></i></div>' : ''}
-      <ol class="seq-slots">
-        ${steps.map((_, i) => `<li class="seq-slot"><span class="seq-n">${i + 1}</span><span class="seq-fill">...</span></li>`).join('')}
-      </ol>
-      <p class="stage-hint">Ketuk langkah berikutnya dari kartu-kartu di bawah.</p>
-      <div class="seq-pool">
-        ${cards.map(c => `<button class="seq-card card" data-k="${c.k}" type="button">${ic(c.ic)}<span>${esc(c.text)}</span></button>`).join('')}
+      <div class="seq" style="--n:${steps.length}">
+        <ol class="seq-slots">${steps.map((_, i) => `<li class="seq-slot ${i ? '' : 'next'}"><span class="seq-n">${i + 1}</span><span class="seq-fill"></span></li>`).join('')}</ol>
+        <div class="seq-pool">${cards.map(c => `<button class="seq-card tap" data-k="${c.k}" type="button">${ic(c.ic)}<span>${esc(c.text)}</span></button>`).join('')}</div>
       </div>`;
     const slots = $$('.seq-slot');
 
@@ -3558,241 +3946,102 @@
         b.disabled = true;
         b.classList.add('used');
         $('.seq-fill', slots[next]).innerHTML = `${ic(steps[k].ic)}<span>${esc(steps[k].text)}</span>`;
-        slots[next].classList.add('filled');
+        slots[next].className = 'seq-slot filled';
         next++;
+        setProgress(next, steps.length);
         sfx.good();
         if (next === steps.length) {
           over = true;
-          clearInterval(timerId);
+          stopTimer();
+          $('.seq').classList.add('done');
           showFeedback({ good: true, title: 'Urutannya tepat!', text: 'Kamu menyusun semua langkah dengan benar.' });
-          later(() => finishLevel(lv, lives), 1700);
+          endMission(lv, true);
+        } else {
+          slots[next].classList.add('next');
+          guideSay({ kind: 'good', title: `Langkah ${next} tepat!`, text: `Sekarang cari langkah nomor ${next + 1}.` });
         }
       } else {
-        b.classList.remove('wrong');
-        void b.offsetWidth;
-        b.classList.add('wrong');
+        fx(b, 'shake');
         sfx.bad();
         setLives(lives - 1);
         showFeedback({ good: false, title: 'Belum tepat', text: steps[next].hint });
-        if (lives <= 0) { over = true; clearInterval(timerId); later(() => failLevel(lv), 1700); }
+        if (lives <= 0) { over = true; stopTimer(); endMission(lv, false); }
       }
     }));
 
-    if (seconds) {
-      const start = performance.now();
-      const bar = $('#tbar');
-      timerId = setInterval(() => {
-        const left = Math.max(0, 1 - (performance.now() - start) / (seconds * 1000));
-        bar.style.width = (left * 100) + '%';
-        bar.classList.toggle('low', left < 0.3);
-        if (left <= 0 && !over) {
-          over = true;
-          clearInterval(timerId);
-          sfx.bad();
-          failLevel(lv, 'Waktu habis!', 'Saat latihan, langkah evakuasi harus cepat dan tertib. Coba lagi!');
-        }
-      }, 100);
-    }
+    if (seconds) stopTimer = countdown(seconds, () => {
+      if (over) return;
+      over = true;
+      sfx.bad();
+      failLevel(lv, 'Waktu habis!', 'Saat latihan, langkah evakuasi harus cepat dan tertib. Coba lagi!');
+    });
   }
 
   /* ================= Mesin "pilah": satu kartu, dua pilihan ================= */
 
   function playSort(lv, list, cfg) {
     const items = shuffle(list);
-    const sides = [cfg.left, cfg.right];
     let i = 0, over = false;
-    const zone = s => `
-        <div class="sort-zone ${s.cls}">
-          <div class="sz-head">${ic(s.ic)}<div><b>${esc(s.label)}</b><span>${esc(s.sub)}</span></div></div>
-          <div class="sz-pile" data-pile="${s.key}"></div>
-        </div>`;
+    guideTask(lv, `Baca kartunya, lalu ketuk atau seret ke ${cfg.left.label} atau ${cfg.right.label}.`);
+    setProgress(0, items.length);
+    const bin = s => `<button class="bin ${s.cls} sort-btn" data-zone="${s.key}" type="button">
+        ${ic(s.ic)}<b>${esc(s.label)}</b><small>${esc(s.sub)}</small><span class="bin-pile" data-pile="${s.key}"></span></button>`;
     $('#stage').innerHTML = `
       <div class="sort">
-        ${zone(cfg.left)}
-        <div class="sort-center">
-          <p class="q-count" id="sortCount"></p>
-          <div class="sort-card card ${cfg.statement ? 'statement' : ''}" id="sortCard" aria-live="polite"></div>
-          <div class="sort-btns">
-            <button class="btn ${cfg.left.btn} sort-btn" data-zone="${cfg.left.key}" type="button">${ic('arrow-left')} ${esc(cfg.left.label)}</button>
-            <button class="btn ${cfg.right.btn} sort-btn" data-zone="${cfg.right.key}" type="button">${esc(cfg.right.label)} ${ic('arrow-right')}</button>
-          </div>
-        </div>
-        ${zone(cfg.right)}
+        ${bin(cfg.left)}
+        <div class="sort-mid"><p class="stage-count" id="sortCount"></p>
+          <div class="sort-card tap ${cfg.statement ? 'statement' : ''}" id="sortCard" aria-live="polite"></div></div>
+        ${bin(cfg.right)}
       </div>`;
+    const card = $('#sortCard');
+    // Penjelasan kartu Benar/Salah berawalan "Benar!" atau "Salah.", yang membingungkan bila didahului "Tepat!".
+    const reason = it => {
+      const m = /^(Benar|Salah)[!.] (.+)$/.exec(it.why);
+      return m ? { text: `Pernyataan ini ${m[1].toLowerCase()}. ${m[2]}`, say: m[2] } : { text: it.why };
+    };
 
     function showCard() {
       const it = items[i];
       $('#sortCount').textContent = `${cfg.unit} ${i + 1} dari ${items.length}`;
-      const card = $('#sortCard');
       card.innerHTML = `${ic(it.ic)}<b>${esc(it.label)}</b>`;
       autoSay(it.label, true);
-      card.classList.remove('pop');
-      void card.offsetWidth;
-      card.classList.add('pop');
+      fx(card, 'deal');
     }
     function choose(key) {
       if (over) return;
       const it = items[i];
-      const card = $('#sortCard');
       if (key === it.zone) {
         sfx.good();
         $(`[data-pile="${key}"]`).insertAdjacentHTML('beforeend',
           `<span class="pile-item" title="${esc(it.label)}">${ic(it.ic)}<small>${esc(it.short || it.label)}</small></span>`);
-        showFeedback({ good: true, title: 'Tepat!', text: it.why });
+        fx($(`.bin[data-zone="${key}"]`), 'gulp');
+        showFeedback({ good: true, title: 'Tepat!', ...reason(it) });
         i++;
-        if (i === items.length) { over = true; card.innerHTML = ic('check', 'done'); later(() => finishLevel(lv, lives), 1700); }
+        setProgress(i, items.length);
+        if (i === items.length) { over = true; card.innerHTML = ic('check', 'done'); endMission(lv, true); }
         else showCard();
       } else {
         sfx.bad();
         setLives(lives - 1);
-        card.classList.remove('wrong');
-        void card.offsetWidth;
-        card.classList.add('wrong');
-        showFeedback({ good: false, title: 'Kurang tepat', text: it.why });
-        if (lives <= 0) { over = true; later(() => failLevel(lv), 1700); }
+        fx(card, 'shake');
+        showFeedback({ good: false, title: 'Kurang tepat', ...reason(it) });
+        if (lives <= 0) { over = true; endMission(lv, false); }
       }
     }
     $$('.sort-btn').forEach(b => b.addEventListener('click', () => choose(b.dataset.zone)));
+    draggable(card, { targets: () => (over ? [] : $$('.bin')), onDrop: b => choose(b.dataset.zone) });
     const onKey = e => {
-      if ($('#modal').classList.contains('open')) return;
-      if (e.code === 'ArrowLeft') { e.preventDefault(); choose(sides[0].key); }
-      if (e.code === 'ArrowRight') { e.preventDefault(); choose(sides[1].key); }
+      if (paused()) return;
+      if (e.code === 'ArrowLeft') { e.preventDefault(); choose(cfg.left.key); }
+      if (e.code === 'ArrowRight') { e.preventDefault(); choose(cfg.right.key); }
     };
     window.addEventListener('keydown', onKey);
     onCleanup(() => window.removeEventListener('keydown', onKey));
     showCard();
   }
 
-  /* ================= Pulau Ilmu: lab gempa pemicu ================= */
 
-  function playLab(lv) {
-    const st = { sea: true, mag: 6.5, depth: 120, vertical: true };
-    let goal = 0, busy = false, over = false;
-    const fmtMag = m => m.toFixed(1).replace('.', ',');
-    const star = 'M0 -11 L3.2 -3.5 L11 -3.4 L5 1.8 L7 9.6 L0 5.2 L-7 9.6 L-5 1.8 L-11 -3.4 L-3.2 -3.5 Z';
-    $('#stage').innerHTML = `
-      <div class="lab card">
-        <div class="lab-goal"><span class="lab-goal-n" id="labGoalN"></span><p id="labGoal"></p></div>
-        <div class="lab-scene" id="labScene">
-          <svg class="lab-svg" viewBox="0 0 600 260" role="img" aria-label="Penampang laut, dasar laut, dan daratan pantai">
-            <rect x="0" y="0" width="600" height="260" fill="#d6efff"/>
-            <rect x="0" y="70" width="440" height="112" fill="#2f8ee0"/>
-            <g class="lab-bump"><path d="M-70 70 C-36 70 -24 34 0 34 C24 34 36 70 70 70 Z" fill="#1565b8" stroke="#23263a" stroke-width="3"/>
-              <path d="M-14 40 C-6 36 4 36 12 40" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>
-            <path d="M0 70 H440" stroke="#fff" stroke-width="3"/>
-            <g class="plate-a"><rect x="-20" y="180" width="272" height="100" fill="#b07a4f" stroke="#23263a" stroke-width="3"/></g>
-            <g class="plate-b">
-              <path d="M232 180 H420 L444 70 H620 V280 H232 Z" fill="#c9965f" stroke="#23263a" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M444 70 H620 V84 H441 Z" fill="#7cd35a" stroke="#23263a" stroke-width="3" stroke-linejoin="round"/>
-              <rect x="476" y="50" width="22" height="20" fill="#fffaf0" stroke="#23263a" stroke-width="3"/><path d="M472 52 L487 38 L502 52 Z" fill="#ff6b6b" stroke="#23263a" stroke-width="3" stroke-linejoin="round"/>
-              <rect x="536" y="50" width="22" height="20" fill="#fffaf0" stroke="#23263a" stroke-width="3"/><path d="M532 52 L547 38 L562 52 Z" fill="#ffc93c" stroke="#23263a" stroke-width="3" stroke-linejoin="round"/>
-            </g>
-            <g class="lab-epi" id="labEpi">
-              <circle class="lab-ring" r="14" fill="none" stroke="#ff6b6b" stroke-width="3"/>
-              <circle class="lab-ring r2" r="14" fill="none" stroke="#ff6b6b" stroke-width="3"/>
-              <path d="${star}" fill="#ffc93c" stroke="#23263a" stroke-width="2.5" stroke-linejoin="round"/>
-            </g>
-            <g font-size="15" font-weight="700" fill="#fff"><text x="24" y="100">LAUT</text><text x="24" y="210">DASAR LAUT</text></g>
-            <text x="520" y="150" font-size="15" font-weight="700" fill="#23263a" text-anchor="middle">DARAT</text>
-          </svg>
-          <p class="lab-result" id="labResult" aria-live="polite"></p>
-        </div>
-        <div class="lab-controls">
-          <div class="lab-ctl"><span class="lab-lbl">Lokasi pusat gempa</span>
-            <div class="seg" role="group" aria-label="Lokasi pusat gempa">
-              <button type="button" data-k="sea" data-v="1">${ic('wave')} Di laut</button><button type="button" data-k="sea" data-v="0">${ic('house')} Di darat</button>
-            </div></div>
-          <div class="lab-ctl"><span class="lab-lbl">Gerakan lempeng</span>
-            <div class="seg" role="group" aria-label="Gerakan lempeng">
-              <button type="button" data-k="vertical" data-v="1">${ic('arrow-up')} Naik-turun</button><button type="button" data-k="vertical" data-v="0">${ic('arrow-right')} Mendatar</button>
-            </div></div>
-          <label class="lab-ctl"><span class="lab-lbl">Magnitudo: <b id="magV"></b></span>
-            <input type="range" id="magIn" min="5" max="9.5" step="0.1" value="${st.mag}"><span class="lab-scale"><span>5,0</span><span>9,5</span></span></label>
-          <label class="lab-ctl"><span class="lab-lbl">Kedalaman pusat gempa: <b id="depV"></b></span>
-            <input type="range" id="depIn" min="10" max="300" step="10" value="${st.depth}"><span class="lab-scale"><span>10 km</span><span>300 km</span></span></label>
-        </div>
-        <ul class="lab-checks" id="labChecks" hidden></ul>
-        <div class="row center"><button class="btn big" id="quakeBtn" type="button">${ic('tectonic')} Picu gempa!</button></div>
-      </div>`;
-
-    const scene = $('#labScene');
-    function sync() {
-      $('#magV').textContent = fmtMag(st.mag);
-      $('#depV').textContent = `${st.depth} km`;
-      $$('.seg button').forEach(b => b.setAttribute('aria-pressed', String(st[b.dataset.k] === (b.dataset.v === '1'))));
-      const x = st.sea ? 232 : 520;
-      const y = st.sea ? 186 + (st.depth - 10) / 290 * 64 : 96 + (st.depth - 10) / 290 * 150;
-      $('#labEpi').setAttribute('transform', `translate(${x} ${Math.round(y)})`);
-    }
-    function showGoal() {
-      $('#labGoalN').textContent = `Tantangan ${goal + 1} dari ${LAB_GOALS.length}`;
-      $('#labGoal').textContent = LAB_GOALS[goal].text;
-    }
-    $$('.seg button').forEach(b => b.addEventListener('click', () => {
-      if (busy || over) return;
-      st[b.dataset.k] = b.dataset.v === '1';
-      sfx.click();
-      sync();
-    }));
-    $('#magIn').addEventListener('input', e => { st.mag = Number(e.target.value); sync(); });
-    $('#depIn').addEventListener('input', e => { st.depth = Number(e.target.value); sync(); });
-
-    function checks(r) {
-      const row = (ok, label, yes, no) => `<li class="${ok ? 'ok' : 'no'}">${ic(ok ? 'check' : 'cross')}<span><b>${label}:</b> ${ok ? yes : no}</span></li>`;
-      return [
-        row(r.sea, 'Lokasi', 'di laut, sehingga air laut bisa terdorong', 'di darat, sehingga air laut tidak terdorong'),
-        row(r.mag > 7, `Magnitudo ${fmtMag(r.mag)}`, 'cukup kuat (lebih dari 7,0)', 'kurang kuat (7,0 atau kurang)'),
-        row(r.depth < 70, `Kedalaman ${r.depth} km`, 'dangkal (kurang dari 70 km)', 'terlalu dalam (70 km atau lebih)'),
-        row(r.vertical, 'Gerakan', 'naik-turun, mendorong massa air', 'mendatar, biasanya air tidak banyak terdorong. Tetapi ingat Palu 2018: gempa geser tetap bisa memicu tsunami lewat longsor bawah laut')
-      ].join('');
-    }
-
-    $('#quakeBtn').addEventListener('click', () => {
-      if (busy || over) return;
-      busy = true;
-      const r = Object.assign({}, st);
-      r.tsunami = r.sea && r.mag > 7 && r.depth < 70 && r.vertical;
-      scene.className = 'lab-scene';
-      void scene.offsetWidth;
-      scene.classList.add('shake', r.vertical ? 'lift' : 'slide');
-      if (r.tsunami) scene.classList.add('tsunami');
-      $('#labResult').textContent = '';
-      $('#labResult').className = 'lab-result';
-      $('#labChecks').hidden = true;
-      $('#quakeBtn').disabled = true;
-      sfx.bad();
-      later(() => {
-        $('#labResult').textContent = r.tsunami ? 'Tsunami terbentuk!' : 'Tidak terjadi tsunami.';
-        $('#labResult').className = 'lab-result ' + (r.tsunami ? 'yes' : 'no');
-        $('#labChecks').innerHTML = checks(r);
-        $('#labChecks').hidden = false;
-        const g = LAB_GOALS[goal];
-        if (g.check(r)) {
-          sfx.good();
-          goal++;
-          if (goal === LAB_GOALS.length) {
-            over = true;
-            showFeedback({ good: true, title: 'Semua tantangan selesai!', text: 'Kamu sudah memahami syarat gempa yang bisa memicu tsunami.' });
-            later(() => finishLevel(lv, lives), 2200);
-          } else {
-            showFeedback({ good: true, title: 'Tantangan berhasil!', text: 'Lihat daftar di bawah untuk tahu alasannya, lalu lanjut ke tantangan berikutnya.' });
-            showGoal();
-          }
-        } else {
-          setLives(lives - 1);
-          showFeedback({ good: false, title: 'Belum sesuai tantangan', text: g.hint });
-          if (lives <= 0) { over = true; later(() => failLevel(lv), 1900); }
-        }
-        busy = false;
-        $('#quakeBtn').disabled = over;
-      }, 2300);
-    });
-
-    sync();
-    showGoal();
-  }
-
-  /* ================= Mesin simulasi (Pulau Simulasi) ================= */
+  /* ================= Mesin simulasi (Pulau Simulasi dan lab gempa di Pulau Ilmu) ================= */
 
   // Simulasi umum: pemain mengatur kontrol, menjalankan simulasi, lalu melihat animasi, perhitungan, dan alasannya.
   // cfg: scene() → SVG, controls[], init{}, paint(svg, st) untuk pratinjau, compute(st) → hasil, goals[], run [label, ikon].
@@ -3802,18 +4051,17 @@
     let goal = 0, busy = false, over = false;
     const ctl = c => c.type === 'seg'
       ? `<div class="lab-ctl"><span class="lab-lbl">${esc(c.label)}</span>
-          <div class="seg" role="group" aria-label="${esc(c.label)}">${c.options.map(([v, t, i]) =>
+          <div class="seg ${c.options.length > 2 || c.options.some(o => o[1].length > 14) ? 'stack' : ''}" role="group" aria-label="${esc(c.label)}">${c.options.map(([v, t, i]) =>
             `<button type="button" data-k="${c.key}" data-v="${v}">${i ? ic(i) : ''} ${esc(t)}</button>`).join('')}</div></div>`
       : `<label class="lab-ctl"><span class="lab-lbl">${esc(c.label)}: <b data-out="${c.key}"></b></span>
           <input type="range" data-k="${c.key}" min="${c.min}" max="${c.max}" step="${c.step}" value="${st[c.key]}">
-          <span class="lab-scale"><span>${esc(c.fmt(c.min))}</span><span>${esc(c.fmt(c.max))}</span></span></label>`;
+          <span class="lab-scale" aria-hidden="true"><span>${esc(c.fmt(c.min))}</span><span>${esc(c.fmt(c.max))}</span></span></label>`;
     $('#stage').innerHTML = `
-      <div class="lab sim card">
-        <div class="lab-goal"><span class="lab-goal-n" id="simGoalN"></span><p id="simGoal"></p></div>
-        <div class="lab-scene sim-scene" id="simScene">${cfg.scene()}<p class="lab-result" id="simResult" aria-live="polite"></p></div>
-        <div class="lab-controls">${cfg.controls.map(ctl).join('')}</div>
+      <div class="sim">
+        <div class="sim-scene" id="simScene">${cfg.scene()}<p class="lab-result" id="simResult" aria-live="polite"></p></div>
+        <div class="lab-panel n${cfg.controls.length}" id="simPanel">${cfg.controls.map(ctl).join('')}
+          <div class="lab-run"><button class="btn big go" id="simBtn" type="button">${ic(cfg.run[1])} ${esc(cfg.run[0])}</button></div></div>
         <ul class="lab-checks" id="simChecks" hidden></ul>
-        <div class="row center"><button class="btn big" id="simBtn" type="button">${ic(cfg.run[1])} ${esc(cfg.run[0])}</button></div>
       </div>`;
     const scene = $('#simScene');
     const svgEl = scene.querySelector('svg');
@@ -3826,9 +4074,17 @@
       $$('.sim .seg button').forEach(b => b.setAttribute('aria-pressed', String(String(st[b.dataset.k]) === b.dataset.v)));
       if (cfg.paint) cfg.paint(svgEl, st);
     }
-    function showGoal() {
-      $('#simGoalN').textContent = `Tantangan ${goal + 1} dari ${cfg.goals.length}`;
-      $('#simGoal').textContent = cfg.goals[goal].text;
+    // Tahap mengatur: Tuti menyebutkan tantangan, kontrol terlihat. Tahap membaca hasil: alasannya menggantikan kontrol.
+    function setup(hint = '') {
+      scene.className = 'sim-scene';
+      $('#simResult').className = 'lab-result';
+      $('#simChecks').hidden = true;
+      $('#simPanel').hidden = false;
+      $('#simBtn').disabled = false;
+      busy = false;
+      guideSay({ title: `Tantangan ${goal + 1} dari ${cfg.goals.length}`, text: cfg.goals[goal].text });
+      showTip(hint);
+      setProgress(goal, cfg.goals.length);
     }
     $$('.sim .seg button').forEach(b => b.addEventListener('click', () => {
       if (busy || over) return;
@@ -3838,6 +4094,7 @@
       sync();
     }));
     $$('.sim input[type="range"]').forEach(inp => inp.addEventListener('input', () => {
+      if (busy || over) { inp.value = st[inp.dataset.k]; return; }
       st[inp.dataset.k] = Number(inp.value);
       sync();
     }));
@@ -3846,15 +4103,12 @@
       if (busy || over) return;
       busy = true;
       const r = cfg.compute(Object.assign({}, st));
-      scene.className = 'lab-scene sim-scene';
+      scene.className = 'sim-scene';
       scene.style.setProperty('--h', String(r.h || 0));
       if (r.vars) Object.entries(r.vars).forEach(([k, v]) => scene.style.setProperty(k, v));
       void scene.offsetWidth;
       scene.classList.add('run', ...(r.cls || []));
       if (r.tsunami) scene.classList.add('tsunami');
-      $('#simResult').textContent = '';
-      $('#simResult').className = 'lab-result';
-      $('#simChecks').hidden = true;
       $('#simBtn').disabled = true;
       sfx.click();
       later(() => {
@@ -3864,45 +4118,47 @@
         $('#simChecks').innerHTML = rows.map(([ok, label, txt]) =>
           `<li class="${ok === null ? 'info' : ok ? 'ok' : 'no'}">${ic(ok === null ? 'bulb' : ok ? 'check' : 'cross')}<span><b>${esc(label)}:</b> ${esc(txt)}</span></li>`).join('');
         $('#simChecks').hidden = false;
+        $('#simPanel').hidden = true;
+        showTip('');
         const g = cfg.goals[goal];
         if (g.check(r, st)) {
           sfx.good();
           goal++;
+          setProgress(goal, cfg.goals.length);
           if (goal === cfg.goals.length) {
             over = true;
             showFeedback({ good: true, title: 'Semua tantangan selesai!', text: cfg.doneText });
-            later(() => finishLevel(lv, lives), 2400);
+            endMission(lv, true);
           } else {
-            showFeedback({ good: true, title: 'Tantangan berhasil!', text: g.why || 'Baca hasil perhitungan di bawah, lalu lanjut ke tantangan berikutnya.', sayPrefix: r.title });
-            showGoal();
+            showFeedback({ good: true, title: 'Tantangan berhasil!', text: g.why || cfg.why || 'Baca hasil perhitungan di bawah, lalu lanjut ke tantangan berikutnya.', sayPrefix: r.title,
+              nextLabel: 'Tantangan berikutnya', next: () => setup() });
           }
         } else {
           setLives(lives - 1);
-          showFeedback({ good: false, title: 'Belum sesuai tantangan', text: g.hint, sayPrefix: r.title });
-          if (lives <= 0) { over = true; later(() => failLevel(lv), 1900); }
+          showFeedback({ good: false, title: 'Belum sesuai tantangan', text: g.hint, sayPrefix: r.title,
+            nextLabel: 'Atur lagi', nextIcon: 'retry', next: () => setup(g.hint) });
+          if (lives <= 0) { over = true; endMission(lv, false); }
         }
-        busy = false;
-        $('#simBtn').disabled = over;
       }, cfg.wait || 2600);
     });
 
     sync();
-    showGoal();
+    setup();
   }
 
   /* ----- Potongan gambar penampang untuk simulasi (600×260, permukaan laut di y = 70) ----- */
 
-  const SIM_SKY = '<rect x="0" y="0" width="600" height="260" fill="#d6efff"/>';
-  const SIM_SEA = '<rect x="0" y="70" width="460" height="200" fill="#2f8ee0"/>';
+  const SIM_SKY = '<rect x="0" y="0" width="600" height="260" fill="#cdeff2"/>';
+  const SIM_SEA = '<rect x="0" y="70" width="460" height="200" fill="#2595c2"/>';
   const SIM_SURFACE = '<path d="M0 70 H452" stroke="#fff" stroke-width="3"/>';
   const SIM_COAST = `<path d="M430 280 L452 70 H620 V280 Z" fill="#c9965f" stroke="#23263a" stroke-width="3" stroke-linejoin="round"/>
     <path d="M452 70 H620 V84 H449 Z" fill="#7cd35a" stroke="#23263a" stroke-width="3" stroke-linejoin="round"/>
     <rect x="476" y="50" width="22" height="20" fill="#fffaf0" stroke="#23263a" stroke-width="3"/><path d="M472 52 L487 38 L502 52 Z" fill="#ff6b6b" stroke="#23263a" stroke-width="3" stroke-linejoin="round"/>
     <rect x="536" y="50" width="22" height="20" fill="#fffaf0" stroke="#23263a" stroke-width="3"/><path d="M532 52 L547 38 L562 52 Z" fill="#ffc93c" stroke="#23263a" stroke-width="3" stroke-linejoin="round"/>`;
   // Punuk gelombang berpusat di x = 0; CSS menggesernya dari --sx ke pantai dan menskalakan tingginya dengan --h.
-  const simWave = sx => `<g class="sim-wave" style="--sx:${sx}px"><path d="M-70 70 C-36 70 -24 34 0 34 C24 34 36 70 70 70 Z" fill="#1565b8" stroke="#23263a" stroke-width="3"/>
+  const simWave = sx => `<g class="sim-wave" style="--sx:${sx}px"><path d="M-70 70 C-36 70 -24 34 0 34 C24 34 36 70 70 70 Z" fill="#126b98" stroke="#23263a" stroke-width="3"/>
     <path d="M-14 40 C-6 36 4 36 12 40" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
-  const simLabels = (bed = 'DASAR LAUT', y = 228) => `<g font-size="15" font-weight="700" fill="#fff"><text x="24" y="100">LAUT</text><text x="24" y="${y}">${bed}</text></g>
+  const simLabels = (bed = 'DASAR LAUT', y = 228, x = 24, side = 'start') => `<g font-size="15" font-weight="700" fill="#fff"><text x="24" y="100">LAUT</text><text x="${x}" y="${y}" text-anchor="${side}">${bed}</text></g>
     <text x="530" y="150" font-size="15" font-weight="700" fill="#23263a" text-anchor="middle">DARAT</text>`;
   const sizeName = { kecil: 'kecil', sedang: 'sedang', besar: 'besar' };
   const SIZE_H = { kecil: .55, sedang: .9, besar: 1.35 };
@@ -3959,6 +4215,21 @@
     ],
     doneText: 'Gempa tektonik memicu tsunami jika terjadi di laut, dangkal, kuat, dan menggeser dasar laut naik-turun.'
   };
+
+  // Lab di Pulau Ilmu memakai alat yang sama; tantangannya tentang syarat gempa pemicu tsunami.
+  const SIM_LAB = Object.assign({}, SIM_QUAKE, {
+    init: { sea: 'sea', move: 'up', mag: 6.5, depth: 120 },
+    compute: st => {
+      const q = SIM_QUAKE.compute(st);
+      return Object.assign(q, {
+        sea: st.sea === 'sea', vertical: st.move === 'up', mag: st.mag, depth: st.depth, h: q.tsunami ? 1 : 0,
+        title: q.tsunami ? 'Tsunami terbentuk!' : 'Tidak terjadi tsunami.', rows: q.rows.slice(0, 4)
+      });
+    },
+    goals: LAB_GOALS,
+    why: 'Lihat daftar di bawah untuk tahu alasannya, lalu lanjut ke tantangan berikutnya.',
+    doneText: 'Kamu sudah memahami syarat gempa yang bisa memicu tsunami.'
+  });
 
   /* ----- 2. Letusan gunung api ----- */
   const VOLC_NAMES = ['', 'sangat kecil', 'kecil', 'sedang', 'besar', 'dahsyat'];
@@ -4032,7 +4303,7 @@
       <path id="slopeBed" d="" fill="#b07a4f" stroke="#23263a" stroke-width="3" stroke-linejoin="round"/>
       <g class="sim-mass"><g id="slideMass"><path d="M-30 0 C-28 -14 -10 -20 4 -16 C16 -22 30 -12 30 0 Z" fill="#d9a46a" stroke="#23263a" stroke-width="3" stroke-linejoin="round"/>
         <circle cx="-12" cy="-8" r="3" fill="#8a5a3a"/><circle cx="10" cy="-9" r="2.5" fill="#8a5a3a"/></g></g>
-      ${SIM_COAST}${simLabels('LERENG', 246)}</svg>`,
+      ${SIM_COAST}${simLabels('LERENG', 236, 420, 'end')}</svg>`,
     paint: (svg, st) => {
       // Lereng: dari dasar laut dalam (y 240) naik ke tepi pantai (436, 110). Makin miring, makin pendek lerengnya.
       const rad = st.slope * Math.PI / 180;
@@ -4135,7 +4406,7 @@
       { type: 'range', key: 'depth', label: 'Kedalaman laut', min: 10, max: 7000, step: 10, fmt: v => `${fmtInt(v)} m` }
     ],
     scene: () => `<svg class="lab-svg" viewBox="0 0 600 260" role="img" aria-label="Penampang laut dengan kedalaman yang bisa diatur">
-      ${SIM_SKY}<rect x="0" y="70" width="600" height="200" fill="#2f8ee0"/>${simWave(40)}<path d="M0 70 H600" stroke="#fff" stroke-width="3"/>
+      ${SIM_SKY}<rect x="0" y="70" width="600" height="200" fill="#2595c2"/>${simWave(40)}<path d="M0 70 H600" stroke="#fff" stroke-width="3"/>
       <path id="speedBed" d="" fill="#b07a4f" stroke="#23263a" stroke-width="3"/>
       <g font-size="15" font-weight="700" fill="#fff"><text x="20" y="100">LAUT</text></g>
       <g id="speedGauge"><rect x="404" y="88" width="182" height="64" rx="12" fill="#fff" stroke="#23263a" stroke-width="3"/>
@@ -4193,7 +4464,7 @@
         <text x="20" y="40">Waktu tiba gelombang di pantai</text><text x="20" y="130">Waktu evakuasi sampai tempat aman</text></g>
       <rect x="20" y="52" width="560" height="34" rx="10" fill="#e3e6ef" stroke="#23263a" stroke-width="2.5"/>
       <rect x="20" y="142" width="560" height="34" rx="10" fill="#e3e6ef" stroke="#23263a" stroke-width="2.5"/>
-      <g class="sim-bar"><rect id="barWave" x="20" y="52" width="0" height="34" rx="10" fill="#2f8ee0" stroke="#23263a" stroke-width="2.5"/></g>
+      <g class="sim-bar"><rect id="barWave" x="20" y="52" width="0" height="34" rx="10" fill="#2595c2" stroke="#23263a" stroke-width="2.5"/></g>
       <g class="sim-bar b2"><rect id="barEvac" x="20" y="142" width="0" height="34" rx="10" fill="#7cd35a" stroke="#23263a" stroke-width="2.5"/></g>
       <text id="txtWave" x="30" y="75" font-size="15" font-weight="700" fill="#fff"></text>
       <text id="txtEvac" x="30" y="165" font-size="15" font-weight="700" fill="#23263a"></text>
@@ -4247,36 +4518,34 @@
     const need = list.filter(s => s.ok).length;
     let found = 0;
     let over = false;
+    if (opts.hint) guideTask(lv, opts.hint);
+    setProgress(0, need);
     $('#stage').innerHTML = `
-      ${opts.hint ? `<p class="stage-hint">${esc(opts.hint)}</p>` : ''}
-      <div class="sign-grid">
-        ${cards.map((c, i) => `<button class="sign-card card" data-i="${i}" type="button">
-          <span class="emo ${c.anim || ''}" aria-hidden="true">${ic(c.ic)}</span>
-          <span class="lbl">${esc(c.label)}</span>
-          <span class="mark" aria-hidden="true"></span>
-        </button>`).join('')}
-      </div>
-      <p class="progress-line">${esc(opts.count)}: <b id="found">0</b> / ${need}</p>`;
+      <div class="pick">
+        <p class="stage-count">${esc(opts.count)}: <b id="found">0</b> dari ${need}</p>
+        <div class="sign-grid" style="--cols:${Math.ceil(cards.length / 2)}">${cards.map((c, i) => `<button class="sign-card tap" data-i="${i}" type="button">
+          <span class="emo ${c.anim || ''}" aria-hidden="true">${ic(c.ic)}</span><span class="lbl">${esc(c.label)}</span></button>`).join('')}</div>
+      </div>`;
 
     $$('.sign-card').forEach(btn => btn.addEventListener('click', () => {
       if (over || btn.disabled) return;
       const c = cards[Number(btn.dataset.i)];
       btn.disabled = true;
+      btn.insertAdjacentHTML('beforeend', `<span class="mark" aria-hidden="true">${ic(c.ok ? 'check' : 'cross')}</span>`);
       if (c.ok) {
         found++;
-        btn.classList.add('is-good');
-        $('.mark', btn).innerHTML = ic('check');
+        btn.classList.add('yes');
         $('#found').textContent = found;
+        setProgress(found, need);
         sfx.good();
         showFeedback({ good: true, title: opts.okTitle, text: c.why });
-        if (found === need) { over = true; later(() => finishLevel(lv, lives), 1700); }
+        if (found === need) { over = true; endMission(lv, true); }
       } else {
-        btn.classList.add('is-bad');
-        $('.mark', btn).innerHTML = ic('cross');
+        btn.classList.add('no', 'shake');
         sfx.bad();
         setLives(lives - 1);
         showFeedback({ good: false, title: opts.badTitle, text: c.why });
-        if (lives <= 0) { over = true; later(() => failLevel(lv), 1700); }
+        if (lives <= 0) { over = true; endMission(lv, false); }
       }
     }));
   }
@@ -4288,30 +4557,19 @@
     const need = ITEMS.filter(it => it.ok).length;
     let got = 0;
     let over = false;
+    guideTask(lv, 'Seret barang penting ke tas, atau ketuk saja barangnya.');
+    setProgress(0, need);
     $('#stage').innerHTML = `
-      <div class="bag-layout">
-        <div class="shelf card">
-          <h3>${ic('house')} Barang di rumah</h3>
-          <div class="shelf-grid">
-            ${items.map((it, i) => `<button class="item" data-i="${i}" type="button" aria-label="Masukkan ${esc(it.label)}">
-              <span class="emo" aria-hidden="true">${ic(it.ic)}</span><span class="lbl">${esc(it.label)}</span>
-            </button>`).join('')}
-          </div>
-        </div>
-        <div class="bag card" id="bag">
-          <h3>Tas Siaga</h3>
-          <div class="bag-emo" aria-hidden="true">${ic('bag')}</div>
-          <p class="bag-count"><b id="got">0</b> / ${need} barang</p>
-          <div class="slots">${Array.from({ length: need }, () => '<span class="slot"></span>').join('')}</div>
-          <p class="hint">Seret barang ke sini atau ketuk barangnya</p>
+      <div class="pack">
+        <div class="shelf">${items.map((it, i) => `<button class="item tap" data-i="${i}" type="button" aria-label="Masukkan ${esc(it.label)}">
+          ${ic(it.ic)}<span class="lbl">${esc(it.label)}</span></button>`).join('')}</div>
+        <div class="bag" id="bag">
+          <div class="bag-pic" aria-hidden="true">${ic('bag')}</div>
+          <p class="stage-count"><b id="got">0</b> dari ${need} barang</p>
+          <div class="slots" aria-hidden="true">${Array.from({ length: need }, () => '<span class="slot"></span>').join('')}</div>
         </div>
       </div>`;
-
     const bag = $('#bag');
-    const overBag = ev => {
-      const r = bag.getBoundingClientRect();
-      return ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
-    };
 
     function drop(btn) {
       if (over || btn.disabled) return;
@@ -4324,66 +4582,20 @@
         slot.classList.add('filled');
         got++;
         $('#got').textContent = got;
-        bag.classList.remove('gulp');
-        void bag.offsetWidth;
-        bag.classList.add('gulp');
+        setProgress(got, need);
+        fx(bag, 'gulp');
         sfx.good();
         showFeedback({ good: true, title: `${it.label} masuk tas!`, text: it.why });
-        if (got === need) { over = true; later(() => finishLevel(lv, lives), 1700); }
+        if (got === need) { over = true; endMission(lv, true); }
       } else {
-        btn.classList.add('rejected');
+        btn.classList.add('no', 'shake');
         sfx.bad();
         setLives(lives - 1);
         showFeedback({ good: false, title: `${it.label}? Tidak perlu!`, text: it.why });
-        if (lives <= 0) { over = true; later(() => failLevel(lv), 1700); }
+        if (lives <= 0) { over = true; endMission(lv, false); }
       }
     }
-
-    $$('.item').forEach(btn => {
-      btn.addEventListener('pointerdown', e => {
-        if (over || btn.disabled || e.button > 0) return;
-        e.preventDefault();
-        const sx = e.clientX, sy = e.clientY;
-        let ghost = null;
-        const move = ev => {
-          if (!ghost && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 8) {
-            ghost = btn.cloneNode(true);
-            ghost.className = 'drag-ghost';
-            document.body.appendChild(ghost);
-            btn.classList.add('lifting');
-          }
-          if (ghost) {
-            ghost.style.left = ev.clientX + 'px';
-            ghost.style.top = ev.clientY + 'px';
-            bag.classList.toggle('hover', overBag(ev));
-          }
-        };
-        const up = ev => {
-          window.removeEventListener('pointermove', move);
-          window.removeEventListener('pointerup', up);
-          window.removeEventListener('pointercancel', up);
-          if (ghost) {
-            ghost.remove();
-            btn.classList.remove('lifting');
-            bag.classList.remove('hover');
-            if (ev.type === 'pointerup' && overBag(ev)) drop(btn);
-          } else if (ev.type === 'pointerup') {
-            drop(btn); // ketukan biasa
-          }
-        };
-        window.addEventListener('pointermove', move);
-        window.addEventListener('pointerup', up);
-        window.addEventListener('pointercancel', up);
-        onCleanup(() => {
-          window.removeEventListener('pointermove', move);
-          window.removeEventListener('pointerup', up);
-          window.removeEventListener('pointercancel', up);
-          if (ghost) ghost.remove();
-        });
-      });
-      // Enter/Spasi dari keyboard
-      btn.addEventListener('click', e => { if (e.detail === 0) drop(btn); });
-    });
+    $$('.item').forEach(btn => draggable(btn, { targets: () => (over ? [] : [bag]), onDrop: () => drop(btn), onTap: () => drop(btn) }));
   }
 
   /* ================= Level 3: Jalur evakuasi ================= */
@@ -4418,7 +4630,7 @@
     const has = re => re.test(MAP.join(''));
     const LEGEND = [
       [/\./, '<i class="sw t-road"></i>Jalan'],
-      [/[urd]/, `<i class="sw sign-sw">${ic('arrow-up')}</i>Rambu jalur evakuasi`],
+      [/[urd]/, `<i class="sw t-sign">${ic('arrow-up')}</i>Rambu jalur evakuasi`],
       [/H/, '<i class="sw t-hill"></i>Bukit (tempat tinggi)'],
       [/G/, '<i class="sw t-goal"></i>Titik kumpul'],
       [/T/, '<i class="sw t-goal"></i>Menara evakuasi'],
@@ -4434,8 +4646,8 @@
     let over = false, moves = 0, seenSign = false, seenHill = false;
 
     $('#stage').innerHTML = `
-      <div class="route-layout">
-        <div class="board card" id="board" style="--cols:${cols}">
+      <div class="route">
+        <div class="board" id="board" style="--cols:${cols};--rows:${rows}">
           ${MAP.map((row, r) => Array.from(row).map((ch, c) => {
             const t = TILES[ch];
             const art = ch === 'B' ? (beachDecor[r] || '') : (t.ic || '');
@@ -4445,14 +4657,14 @@
         </div>
         <div class="route-side">
           <div class="dpad" role="group" aria-label="Tombol arah">
-            <button class="up" data-d="-1,0" type="button" aria-label="Atas">${ic('arrow-up')}</button>
-            <button class="left" data-d="0,-1" type="button" aria-label="Kiri">${ic('arrow-left')}</button>
+            <button class="up tap" data-d="-1,0" type="button" aria-label="Atas">${ic('arrow-up')}</button>
+            <button class="left tap" data-d="0,-1" type="button" aria-label="Kiri">${ic('arrow-left')}</button>
             <span class="mid" aria-hidden="true">${ic('kid')}</span>
-            <button class="right" data-d="0,1" type="button" aria-label="Kanan">${ic('arrow-right')}</button>
-            <button class="down" data-d="1,0" type="button" aria-label="Bawah">${ic('arrow-down')}</button>
+            <button class="right tap" data-d="0,1" type="button" aria-label="Kanan">${ic('arrow-right')}</button>
+            <button class="down tap" data-d="1,0" type="button" aria-label="Bawah">${ic('arrow-down')}</button>
           </div>
-          <p class="moves">Langkah: <b id="moves">0</b></p>
-          <ul class="legend card">${LEGEND}</ul>
+          <p class="stage-count">Langkah: <b id="moves">0</b></p>
+          <ul class="legend">${LEGEND}</ul>
         </div>
       </div>`;
 
@@ -4470,35 +4682,39 @@
     };
     place();
 
-    function bump(el, bad) {
-      el.classList.remove('bump', 'hit');
-      void el.offsetWidth;
-      el.classList.add(bad ? 'hit' : 'bump');
-    }
+    // Kemajuan = seberapa dekat ke tujuan dibanding saat berangkat.
+    let gr = 0, gc = 0;
+    MAP.forEach((row, r) => { const c = row.search(/[GT]/); if (c >= 0) { gr = r; gc = c; } });
+    const far = () => Math.abs(gr - pr) + Math.abs(gc - pc);
+    const start = far();
+    const progress = () => setProgress(Math.max(0, start - far()), start);
+    progress();
 
     function tryMove(dr, dc) {
       if (over) return;
       const nr = pr + dr, nc = pc + dc;
-      if (nr < 0 || nr >= rows || nc < 0 || nc >= cols) { bump(tileAt(pr, pc)); return; }
+      if (nr < 0 || nr >= rows || nc < 0 || nc >= cols) { fx(tileAt(pr, pc), 'shake'); return; }
       const ch = MAP[nr][nc];
       const el = tileAt(nr, nc);
       if (DANGER[ch]) {
-        bump(el, true);
+        fx(el, 'hit');
         sfx.bad();
         setLives(lives - 1);
         showFeedback({ good: false, title: DANGER[ch].title, text: DANGER[ch].text });
-        if (lives <= 0) { over = true; later(() => failLevel(lv), 1700); }
+        if (lives <= 0) { over = true; endMission(lv, false); }
         return;
       }
       if (ch === '#') {
-        bump(el);
-        showFeedback({ good: false, title: 'Jalan tertutup', text: 'Ada reruntuhan di sini. Cari jalan lain, ya!', autoHide: 2000 });
+        fx(el, 'shake');
+        showFeedback({ good: false, title: 'Jalan tertutup', text: 'Ada reruntuhan di sini. Cari jalan lain, ya!' });
         return;
       }
+      tileAt(pr, pc).classList.add('trail');
       pr = nr; pc = nc;
       moves++;
       $('#moves').textContent = moves;
       place();
+      progress();
       sfx.click();
       if ('urd'.includes(ch) && !seenSign) {
         seenSign = true;
@@ -4506,11 +4722,11 @@
       } else if (ch === 'H' && !seenHill) {
         seenHill = true;
         showFeedback({ good: true, title: 'Kamu sudah di bukit!', text: 'Tempat tinggi lebih aman. Terus ke bendera titik kumpul.' });
-      }
+      } else guideCalm(lv);
       if (ch === 'G' || ch === 'T') {
         over = true;
         showFeedback({ good: true, title: ch === 'T' ? 'Sampai di menara evakuasi!' : 'Sampai di titik kumpul!', text: `Kamu tiba dengan ${moves} langkah. Hebat!` });
-        later(() => finishLevel(lv, lives), 1600);
+        endMission(lv, true);
       }
     }
 
@@ -4541,57 +4757,43 @@
     const secs = quizSeconds(seconds);
     let qi = 0;
     let locked = false;
-    let timerId = 0;
-    onCleanup(() => clearInterval(timerId));
+    let stopTimer = () => {};
 
     function show() {
       const q = questions[qi];
       const opts = shuffle(q.options);
       locked = false;
+      guideTask(lv, 'Bacalah situasinya, lalu pilih tindakan yang paling tepat.');
+      setProgress(qi, questions.length);
       $('#stage').innerHTML = `
         <div class="quiz">
-          <p class="q-count">Situasi ${qi + 1} dari ${questions.length}</p>
-          ${q.art
-            ? `<div class="scene card map-scene"><div class="map-art">${art(q.art)}</div><p>${esc(q.text)}</p></div>`
-            : `<div class="scene card"><span class="scene-emo" aria-hidden="true">${ic(q.ic)}</span><p>${esc(q.text)}</p>${sayBtn(SAY.quizBtn(q, opts))}</div>`}
-          ${secs ? '<div class="timer" aria-hidden="true"><i id="tbar"></i></div>' : ''}
-          <div class="options">
-            ${opts.map((o, i) => `<button class="opt card" data-i="${i}" type="button">
-              <span class="opt-emo" aria-hidden="true">${ic(o.ic)}</span><span>${esc(o.text)}</span></button>`).join('')}
-          </div>
+          <div class="scene ${q.art ? 'map-scene' : ''}">${q.art ? `<div class="map-art">${art(q.art)}</div>` : ic(q.ic)}
+            <div><p class="stage-count">Situasi ${qi + 1} dari ${questions.length}</p><p class="q-text">${esc(q.text)}</p></div>${sayBtn(SAY.quizBtn(q, opts))}</div>
+          <div class="options">${opts.map((o, i) => `<button class="opt tap" data-i="${i}" type="button">${ic(o.ic)}<span>${esc(o.text)}</span></button>`).join('')}</div>
         </div>`;
       $$('.opt').forEach(b => b.addEventListener('click', () => answer(opts, opts[Number(b.dataset.i)], b)));
       autoSay(SAY.quiz(q, opts));
-      // Pastikan situasi dan pilihan terlihat tanpa perlu scroll saat waktu berjalan.
-      $('.quiz').scrollIntoView({ block: 'start', behavior: qi ? 'smooth' : 'auto' });
-      if (secs) {
-        // Waktu baca dulu sebelum hitung mundur berjalan.
-        const start = performance.now() + READ_GRACE * 1000;
-        const bar = $('#tbar');
-        timerId = setInterval(() => {
-          const left = Math.min(1, Math.max(0, 1 - (performance.now() - start) / (secs * 1000)));
-          bar.style.width = (left * 100) + '%';
-          bar.classList.toggle('low', left < 0.3);
-          if (left <= 0) answer(opts, null, null);
-        }, 100);
-      }
+      // Waktu baca dulu sebelum hitung mundur berjalan.
+      if (secs) stopTimer = countdown(secs, () => answer(opts, null, null), READ_GRACE);
     }
 
     function answer(opts, chosen, btn) {
       if (locked) return;
       locked = true;
-      clearInterval(timerId);
+      stopTimer();
       const buttons = $$('.opt');
       buttons.forEach(b => { b.disabled = true; });
       const okIdx = opts.findIndex(o => o.ok);
       const okOpt = opts[okIdx];
-      buttons[okIdx].classList.add('correct');
+      const mark = (b, good) => { b.classList.add(good ? 'yes' : 'no'); b.insertAdjacentHTML('beforeend', `<span class="mark" aria-hidden="true">${ic(good ? 'check' : 'cross')}</span>`); };
+      mark(buttons[okIdx], true);
       const right = !!(chosen && chosen.ok);
       if (right) {
         sfx.good();
+        setProgress(qi + 1, questions.length);
       } else {
         sfx.bad();
-        if (btn) btn.classList.add('wrong');
+        if (btn) { mark(btn, false); btn.classList.add('shake'); }
         setLives(lives - 1);
       }
       const title = right ? 'Tepat sekali!' : chosen ? 'Kurang tepat' : 'Waktu habis!';
@@ -4599,17 +4801,9 @@
         : chosen ? `${chosen.why} Jawaban yang tepat: ${okOpt.text}.`
         : `Saat bencana, keputusan harus cepat. Jawaban yang tepat: ${okOpt.text}.`;
       const lastQ = qi === questions.length - 1;
-      showFeedback({
-        good: right, title, text,
-        nextLabel: lives <= 0 ? 'Lihat hasil' : lastQ ? 'Selesai' : 'Situasi berikutnya',
-        nextIcon: lastQ && lives > 0 ? 'check' : 'arrow-right',
-        next: () => {
-          if (lives <= 0) return failLevel(lv);
-          if (lastQ) return finishLevel(lv, lives);
-          qi++;
-          show();
-        }
-      });
+      showFeedback({ good: right, title, text, nextLabel: 'Situasi berikutnya', next: () => { qi++; show(); } });
+      if (lives <= 0) endMission(lv, false);
+      else if (lastQ) endMission(lv, true);
     }
 
     show();
@@ -4619,20 +4813,17 @@
 
   function playRunner(lv, opts = {}) {
     $('#stage').innerHTML = `
-      <div class="runner card">
-        <div class="runner-top">
-          ${ic('house')}
-          <div class="meter" role="progressbar" aria-label="Jarak ke bukit" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="dist"></i></div>
-          ${ic('mountain')}
-        </div>
+      <div class="runner">
         <canvas id="cv" aria-label="Lari ke bukit. Tekan spasi atau ketuk untuk melompat."></canvas>
-        <div class="runner-help">
-          <button class="btn big" id="jumpBtn" type="button">${ic('arrow-up')} Lompat</button>
-          <span>atau tekan <kbd>Spasi</kbd> / ketuk layar</span>
-        </div>
+        <div class="runner-bar">${ic('house')}<div class="bar" role="progressbar" aria-label="Jarak ke bukit" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="dist"></i></div>${ic('mountain')}</div>
+        <button class="btn big go" id="jumpBtn" type="button">${ic('arrow-up')} Lompat</button>
+        <p class="stage-count keys">Bisa juga tekan tombol Spasi atau ketuk gambarnya.</p>
       </div>`;
 
-    $('.runner').scrollIntoView({ block: 'start' });
+    // Warna mengikuti palet game (tokens.css).
+    const C = opts.night
+      ? { sky: '#24386b', far: '#3f6f63', sun: '#fff2b0' }
+      : { sky: '#cdeff2', far: '#a9dc9a', sun: '#ffc93c' };
     const cv = $('#cv');
     const ctx = cv.getContext('2d');
     const meter = $('#dist');
@@ -4708,7 +4899,8 @@
         state = 'caught';
         later(() => failLevel(lv, 'Gelombang menyusul!', 'Kamu tersandung terlalu sering. Lompati rintangan tepat waktu, lalu coba lagi!'), 1300);
       } else {
-        showFeedback({ good: false, title: 'Aduh, tersandung!', text: 'Hati-hati melangkah. Jatuh saat evakuasi membuatmu lambat.', autoHide: 1600 });
+        showFeedback({ good: false, title: 'Aduh, tersandung!', text: 'Hati-hati melangkah. Jatuh saat evakuasi membuatmu lambat.' });
+        later(() => { if (state === 'run' && invuln <= 0) guideCalm(lv); }, 3500);
       }
     }
 
@@ -4752,7 +4944,7 @@
         dist = TOTAL;
         state = 'win';
         showFeedback({ good: true, title: 'Sampai di titik kumpul!', text: 'Kamu berhasil mengikuti jalur evakuasi ke tempat tinggi.' });
-        later(() => finishLevel(lv, lives), 1600);
+        endMission(lv, true);
       }
       const pct = Math.round(dist / TOTAL * 100);
       meter.style.width = pct + '%';
@@ -4770,7 +4962,7 @@
     }
 
     function bigText(text, y, size = 52) {
-      ctx.font = `700 ${size}px Fredoka, "Comic Sans MS", sans-serif`;
+      ctx.font = `400 ${size}px "Lilita One", sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.lineWidth = 7;
@@ -4835,7 +5027,7 @@
       const x = waveX;
       ctx.lineWidth = 3;
       ctx.strokeStyle = INK;
-      ctx.fillStyle = '#2f8ee0';
+      ctx.fillStyle = '#2595c2';
       ctx.beginPath();
       ctx.moveTo(-20, H + 5);
       ctx.lineTo(-20, top + 20);
@@ -4887,7 +5079,7 @@
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = '#fff';
-      ctx.font = '700 15px Fredoka, sans-serif';
+      ctx.font = '700 15px Andika, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('EVAKUASI', x - 10, gy - 87);
@@ -4905,15 +5097,12 @@
       ctx.clearRect(0, 0, W, H);
       if (shake > 0) ctx.translate((Math.random() - 0.5) * 8, 0);
 
-      const sky = ctx.createLinearGradient(0, 0, 0, H);
-      sky.addColorStop(0, opts.night ? '#1d2b53' : '#7fcbff');
-      sky.addColorStop(1, opts.night ? '#46609c' : '#d8f2ff');
-      ctx.fillStyle = sky;
+      ctx.fillStyle = C.sky;
       ctx.fillRect(-10, 0, W + 20, H);
 
       ctx.lineWidth = 3;
       ctx.strokeStyle = INK;
-      ctx.fillStyle = opts.night ? '#fff2b0' : '#ffd23f';
+      ctx.fillStyle = C.sun;
       ctx.beginPath();
       ctx.arc(W - 60, 50, 26, 0, Math.PI * 2);
       ctx.fill();
@@ -4921,7 +5110,7 @@
 
       // bukit jauh (parallax)
       const hs = 320, hOff = dist * 0.15;
-      ctx.fillStyle = '#a6dd8a';
+      ctx.fillStyle = C.far;
       for (let k = Math.floor(hOff / hs) - 1; k * hs - hOff < W + hs; k++) {
         const x = k * hs - hOff;
         ctx.beginPath();
@@ -4956,7 +5145,7 @@
         ctx.fill();
         ctx.stroke();
         drawIcon('flag', hx + 150, gy - 143, 56, 58);
-        ctx.font = '700 16px Fredoka, sans-serif';
+        ctx.font = '700 16px Andika, sans-serif';
         ctx.fillStyle = INK;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'bottom';
@@ -5008,7 +5197,7 @@
     function frame(now) {
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
       last = now;
-      update(dt);
+      if (!paused()) update(dt);
       draw();
       raf = requestAnimationFrame(frame);
     }
@@ -5053,7 +5242,7 @@
 
   // Kalimat yang diucapkan Tuti. Dipakai saat bermain dan saat menyusun daftar kalimat untuk dibuat MP3-nya.
   const SAY = {
-    home: n => `Halo${n ? ', ' + n : ''}! Aku Tuti si Penyu. Ayo jelajahi pulau-pulau, selesaikan misinya, dan jadi Pahlawan Siaga Tsunami! Tekan Main sekarang untuk mulai.`,
+    home: (n, baru = true) => `Halo${n ? ', ' + n : ''}! Aku Tuti si Penyu. Ayo jelajahi pulau-pulau, selesaikan misinya, dan jadi Pahlawan Siaga Tsunami!${baru ? ' Tekan Main sekarang untuk mulai.' : ''}`,
     talkOn: 'Hore! Tuti akan membacakan cerita, soal, dan penjelasan untukmu.',
     map: 'Ini Peta Kepulauan. Ketuk pulau yang ingin kamu jelajahi. Mulai dari Pulau Ilmu, ya!',
     islandHover: is => `${is.name}. ${is.theme}.`,
@@ -5319,30 +5508,23 @@
   }
 
   function showTestMenu() {
+    if (!store.current) { askAccount(); return; }
     navMark('tests', showTestMenu);
-    const t = save.tests;
-    const line = (key, label) => t[key]
-      ? `<b>${label}:</b> ${t[key].score} dari ${t[key].total} benar <small>(${esc(t[key].date)})</small>`
-      : `<b>${label}:</b> belum dikerjakan`;
-    openModal(`<h2>${ic('doc')} Tes Siaga</h2>
-      <p>Tes singkat ${TEST_A.length} soal untuk melihat seberapa siap kamu menghadapi tsunami.
-        Kerjakan <b>Tes Awal</b> sebelum bermain, lalu <b>Tes Akhir</b> setelah semua misi Jalur Inti tuntas. Soal kedua tes berbeda.</p>
-      ${postOpen() ? '' : `<p class="gentle-note">${ic('lock')}<span>Tes Akhir masih terkunci: ${!save.tests.pre ? 'kerjakan Tes Awal dulu' : `tuntaskan misi Jalur Inti (${coreCount()}/${CORE.size})`}.</span></p>`}
-      <ul class="how icon-list"><li>${ic('flag')}<span>${line('pre', 'Tes Awal')}</span></li><li>${ic('trophy')}<span>${line('post', 'Tes Akhir')}</span></li></ul>
-      <div class="row center">
-        <button class="btn" id="preBtn" type="button">Tes Awal</button>
-        <button class="btn green" id="postBtn" type="button">Tes Akhir</button>
-        <button class="btn ghost" id="closeTest" type="button">Tutup</button>
-      </div>`);
-    $('#preBtn').onclick = () => { closeModal(); showTest('pre'); };
-    $('#postBtn').onclick = () => {
-      if (!postOpen()) {
-        showFeedback({ good: false, title: 'Tes Akhir masih terkunci', text: !save.tests.pre ? 'Kerjakan Tes Awal dulu sebelum bermain.' : `Tuntaskan semua misi Jalur Inti dulu. Sekarang ${coreCount()} dari ${CORE.size}.` });
-        return;
-      }
-      closeModal(); showTest('post');
-    };
-    $('#closeTest').onclick = closeModal;
+    const t = save.tests, open = postOpen();
+    const score = x => `Hasilmu: <b>${x.score} dari ${x.total} benar</b> (${esc(x.date)}).`;
+    render(`<div class="doc narrow">
+      <div class="doc-head"><h1>Tes Siaga</h1>
+        <p>${TEST_A.length} soal singkat untuk melihat seberapa siap kamu menghadapi tsunami. Soal di kedua tes berbeda.</p></div>
+      <ul class="choices">
+        <li class="choice">${ic('flag')}<div><h2>Tes Awal</h2><p>${t.pre ? score(t.pre) : 'Kerjakan sebelum bermain. Tidak apa-apa kalau belum tahu jawabannya.'}</p></div>
+          <button class="btn ${t.pre ? '' : 'go'}" id="preBtn" type="button">${t.pre ? 'Ulangi' : 'Kerjakan'}</button></li>
+        <li class="choice ${open ? '' : 'off'}">${ic(open ? 'trophy' : 'lock')}<div><h2>Tes Akhir</h2><p>${t.post ? score(t.post)
+          : open ? 'Semua misi Inti sudah tuntas. Tunjukkan kemajuanmu!'
+          : !t.pre ? 'Terkunci. Kerjakan Tes Awal dulu, lalu tuntaskan semua misi Inti.' : `Terkunci. Tuntaskan semua misi Inti dulu, sekarang ${coreCount()} dari ${CORE.size}.`}</p></div>
+          <button class="btn ${open && !t.post ? 'go' : ''}" id="postBtn" type="button" ${open ? '' : 'disabled'}>${t.post ? 'Ulangi' : 'Kerjakan'}</button></li>
+      </ul></div>`);
+    $('#preBtn').onclick = () => { sfx.click(); showTest('pre'); };
+    $('#postBtn').onclick = () => { sfx.click(); showTest('post'); };
   }
 
   function showTest(kind) {
@@ -5350,48 +5532,85 @@
     const QS = testSet(kind);
     const label = kind === 'pre' ? 'Tes Awal' : 'Tes Akhir';
     const answers = [];
-    render(`<section class="screen test">
-      <div class="card test-card">
-        <p class="kicker">${label}</p>
-        <h2>Tes Siaga Tsunami</h2>
-        <p>Isi nama dan kelasmu supaya hasilnya tercatat di Laporan Belajar.</p>
-        <div class="test-who">
-          <label>Nama <input id="tName" class="name-input" maxlength="40" value="${esc(save.name)}" autocomplete="off"></label>
-          <label>Kelas <input id="tCls" class="name-input" maxlength="20" value="${esc(save.cls)}" autocomplete="off"></label>
-        </div>
-        <div id="tStage"></div>
-      </div>
-    </section>`);
+    const known = save.name && save.cls;
+    render(`<div class="doc narrow">
+      <div class="doc-head"><h1>${label}</h1></div>
+      ${known ? '' : `<div class="panel" id="tWho"><p>Isi nama dan kelasmu supaya hasilnya tercatat di Laporan Belajar.</p>
+        <div class="fields"><label class="field">Nama<input id="tName" maxlength="40" value="${esc(save.name)}" autocomplete="off"></label>
+          <label class="field">Kelas<input id="tCls" maxlength="20" value="${esc(save.cls)}" autocomplete="off" placeholder="contoh: 5A"></label></div></div>`}
+      <div id="tStage"></div></div>`);
+    // Anak memilih dulu, lalu menekan Lanjut. Salah ketuk masih bisa diperbaiki sebelum pindah soal.
     const ask = i => {
       const q = QS[i];
-      $('#tStage').innerHTML = `<p class="q-count">Soal ${i + 1} dari ${QS.length}</p>
-        <div class="scene card"><p>${esc(q.text)}</p>${sayBtn(q.text + ' Pilihannya: ' + q.options.join('. '))}</div>
-        <div class="options">${q.options.map((o, k) => `<button class="opt card" data-k="${k}" type="button"><span>${esc(o)}</span></button>`).join('')}</div>`;
-      $$('#tStage .opt').forEach(b => b.addEventListener('click', () => {
-        answers.push(Number(b.dataset.k));
+      let pick = -1;
+      $('#tStage').innerHTML = `<p class="land-prog" style="--lv:var(--sea-2)">${pips(i + 1, QS.length)} Soal ${i + 1} dari ${QS.length}</p>
+        <div class="t-ask"><p class="t-q">${esc(q.text)}</p>${sayBtn(q.text + ' Pilihannya: ' + q.options.join('. '))}</div>
+        <div class="t-opts">${q.options.map((o, k) => `<button class="t-opt tap" data-k="${k}" type="button" aria-pressed="false"><i>${k + 1}</i><span>${esc(o)}</span></button>`).join('')}</div>
+        <div class="row"><button class="btn go" id="tNext" type="button" disabled>${i + 1 < QS.length ? `Lanjut ${ic('arrow-right')}` : `Selesai ${ic('check')}`}</button></div>`;
+      $$('#tStage .t-opt').forEach(b => b.addEventListener('click', () => {
+        pick = Number(b.dataset.k);
         sfx.click();
-        if (i + 1 < QS.length) ask(i + 1); else done();
+        $$('#tStage .t-opt').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        $('#tNext').disabled = false;
       }));
+      $('#tNext').onclick = () => {
+        answers.push(pick);
+        sfx.click();
+        window.scrollTo(0, 0);
+        if (i + 1 < QS.length) ask(i + 1); else done();
+      };
     };
     const done = () => {
-      save.name = $('#tName').value.trim();
-      save.cls = $('#tCls').value.trim();
+      if (!known) {
+        save.name = $('#tName').value.trim() || save.name;
+        save.cls = $('#tCls').value.trim();
+        $('#tWho').remove();
+      }
       const score = answers.filter((a, i) => a === QS[i].ok).length;
       save.tests[kind] = { score, total: QS.length, date: new Date().toLocaleDateString('id-ID'), answers, paket: kind === 'post' ? 'B' : 'A' };
       persist();
-      $('#tStage').innerHTML = `<div class="test-done">
-          <h3>Hasil ${label}: ${score} dari ${QS.length} benar</h3>
-          ${kind === 'pre' ? '<p>Terima kasih! Sekarang bermainlah, lalu kerjakan Tes Akhir untuk melihat kemajuanmu.</p>'
-            : `<ol class="test-review">${QS.map((q, i) => `<li class="${answers[i] === q.ok ? 'ok' : 'no'}">${ic(answers[i] === q.ok ? 'check' : 'cross')}<span>${esc(q.text)} <b>Jawaban tepat: ${esc(q.options[q.ok])}</b></span></li>`).join('')}</ol>`}
-          <div class="row center">
-            <button class="btn" id="tPlay" type="button">${ic('map')} Ke Peta Kepulauan</button>
-            <button class="btn ghost" id="tReport" type="button">${ic('monitor')} Laporan Belajar</button>
-          </div></div>`;
+      updateHeader();
+      $('#tStage').innerHTML = `<div class="wl-talk">${tutiFace('proud')}<div class="bubble to-left"><h2>${score} dari ${QS.length} benar</h2>
+          <p>${kind === 'pre' ? 'Terima kasih! Sekarang bermainlah, lalu kerjakan Tes Akhir untuk melihat kemajuanmu.'
+            : save.tests.pre ? `Di Tes Awal kamu menjawab ${save.tests.pre.score} soal dengan benar. Baca lagi jawabannya di bawah, ya.` : 'Baca lagi jawabannya di bawah, ya.'}</p></div></div>
+        ${kind === 'pre' ? '' : `<ol class="test-review">${QS.map((q, i) => `<li class="${answers[i] === q.ok ? 'ok' : 'no'}">${ic(answers[i] === q.ok ? 'check' : 'cross')}<span>${esc(q.text)}<br><b>Jawaban tepat: ${esc(q.options[q.ok])}</b></span></li>`).join('')}</ol>`}
+        <div class="row"><button class="btn go" id="tPlay" type="button">${ic('map')} Ke Peta Kepulauan</button>
+          <button class="btn" id="tReport" type="button">${ic('monitor')} Laporan Belajar</button></div>`;
       sfx.win();
-      $('#tPlay').onclick = showMap;
-      $('#tReport').onclick = showReport;
+      $('#tPlay').onclick = () => { sfx.click(); showMap(); };
+      $('#tReport').onclick = () => { sfx.click(); showReport(); };
     };
     ask(0);
+  }
+
+  /* ----- Untuk guru dan orang tua ----- */
+  function showTeacher() {
+    navMark('teacher', showTeacher);
+    const row = (icon, title, text, btn) => `<li class="choice">${ic(icon)}<div><h2>${title}</h2><p>${text}</p></div>${btn}</li>`;
+    render(`<div class="doc">
+      <div class="doc-head"><h1>Untuk guru</h1>
+        <p>Untuk satu atau dua kali pelajaran, cukup pakai Jalur Inti: ${CORE.size} misi bertanda Inti dari ${LEVELS.length} misi. Misi lain adalah bonus.</p></div>
+      <ul class="choices">
+        ${store.current ? row('monitor', 'Laporan Belajar', `Bintang, kesalahan, dan hasil tes milik ${esc(save.name || 'pemain ini')}. Bisa dicetak atau diunduh sebagai CSV.`, '<button class="btn" id="reportBtn" type="button">Buka laporan</button>') : ''}
+        ${row('family', 'Laporan Kelas', 'Rekap semua siswa yang bermain di perangkat ini, termasuk misi yang paling banyak salah.', '<button class="btn" id="classRepBtn" type="button">Buka rekap</button>')}
+        ${store.current ? row('doc', 'Tes Siaga', 'Tes Awal sebelum bermain dan Tes Akhir sesudahnya, untuk melihat kenaikan pemahaman per topik.', '<button class="btn" id="testBtnHome" type="button">Buka tes</button>') : ''}
+      </ul>
+      <section><h2>Alur di kelas</h2>
+        <ol class="steps two">
+          <li><span><b>Siswa membuat akun</b>Cukup username, kelas, dan kata sandi. Tidak perlu email. Setelah itu kerjakan Tes Awal.</span></li>
+          <li><span><b>Main misi Inti</b>Siswa yang butuh waktu lebih bisa menyalakan Mode santai di Pengaturan.</span></li>
+          <li><span><b>Bahas bersama</b>Buka Laporan Kelas, lalu diskusikan misi yang paling banyak salah.</span></li>
+          <li><span><b>Tes Akhir</b>Terbuka setelah semua misi Inti tuntas. Unduh CSV untuk disimpan.</span></li>
+        </ol></section>
+      <section><h2>Isi Jalur Inti</h2><div class="panel table-wrap"><table class="report-table">
+        <thead><tr><th>Pulau</th><th>Tema</th><th>Misi Inti</th></tr></thead>
+        <tbody>${ISLANDS.map(is => ({ is, core: levelsOf(is.id).filter(lv => CORE.has(String(lv.id))) })).filter(x => x.core.length)
+          .map(x => `<tr><td><b>${esc(x.is.name)}</b></td><td>${esc(x.is.theme)}</td><td>${x.core.map(lv => `${levelNo(lv)}. ${esc(lv.title)}`).join('<br>')}</td></tr>`).join('')}</tbody></table></div></section>
+    </div>`);
+    const on = (id, fn) => { const b = $(id); if (b) b.onclick = () => { sfx.click(); fn(); }; };
+    on('#reportBtn', showReport);
+    on('#classRepBtn', showClassReport);
+    on('#testBtnHome', showTestMenu);
   }
 
   /* ----- Laporan Belajar: pengolahan data hasil bermain menjadi informasi untuk guru ----- */
@@ -5417,50 +5636,43 @@
     const pct = (a, b) => (b ? Math.round(a / b * 100) : 0);
     const testCell = t => (t ? `${t.score}/${t.total} (${pct(t.score, t.total)}%)` : 'belum');
     const gain = d.pre && d.post ? pct(d.post.score, d.post.total) - pct(d.pre.score, d.pre.total) : null;
-    render(`<section class="screen report">
-      <div class="screen-head">
-        <h2>${ic('monitor')} Laporan Belajar</h2>
-        <p>Ringkasan hasil bermain di perangkat ini, untuk guru dan orang tua.</p>
-      </div>
-      <div class="card report-card">
-        <div class="report-who"><span><b>Nama:</b> ${esc(save.name || '-')}</span><span><b>Kelas:</b> ${esc(save.cls || '-')}</span>
-          <span><b>Bintang:</b> ${totalStars()} / ${MAX_STARS}</span></div>
-        <h3>Tes Siaga</h3>
-        <div class="report-tests">
-          <div><span>Tes Awal</span><b>${testCell(d.pre)}</b></div>
-          <div><span>Tes Akhir</span><b>${testCell(d.post)}</b></div>
-          <div class="${gain === null ? '' : gain >= 0 ? 'up' : 'down'}"><span>Kenaikan</span><b>${gain === null ? '-' : `${gain >= 0 ? '+' : ''}${gain} poin`}</b></div>
-        </div>
-        ${d.pre && d.post ? `<table class="report-table report-topics">
+    render(`<div class="doc report">
+      <div class="doc-head"><h1>Laporan Belajar</h1>
+        <p>Ringkasan hasil bermain untuk guru dan orang tua.</p></div>
+      <div class="panel">
+        <div class="report-who"><span>Nama: <b>${esc(save.name || '-')}</b></span><span>Kelas: <b>${esc(save.cls || '-')}</b></span><span>Bintang: <b>${totalStars()} dari ${MAX_STARS}</b></span></div>
+        <h2>Tes Siaga</h2>
+        ${reportTests([['Tes Awal', testCell(d.pre)], ['Tes Akhir', testCell(d.post)], ['Kenaikan', points(gain), gain]])}
+        ${d.pre && d.post ? `<div class="table-wrap"><table class="report-table">
           <thead><tr><th>Topik</th><th>Tes Awal</th><th>Tes Akhir</th><th>Kenaikan</th></tr></thead>
           <tbody>${TEST_TOPICS.map(tp => { const a = topicScores(d.pre, 'pre')[tp], b = topicScores(d.post, 'post')[tp];
-            return `<tr><td>${esc(tp)}</td><td>${a}%</td><td>${b}%</td><td class="${b - a >= 0 ? 'up' : 'down'}">${b - a >= 0 ? '+' : ''}${b - a} poin</td></tr>`; }).join('')}</tbody>
-        </table>` : '<p class="muted-note">Kenaikan per topik muncul setelah Tes Awal dan Tes Akhir dikerjakan.</p>'}
-        <h3>Penguasaan per pulau</h3>
-        <table class="report-table">
+            return `<tr><td>${esc(tp)}</td><td>${a}%</td><td>${b}%</td><td class="${trend(b - a)}">${points(b - a)}</td></tr>`; }).join('')}</tbody>
+        </table></div>` : '<p class="muted-note">Kenaikan per topik muncul setelah Tes Awal dan Tes Akhir dikerjakan.</p>'}
+        <h2>Penguasaan per pulau</h2>
+        <div class="table-wrap"><table class="report-table">
           <thead><tr><th>Pulau</th><th>Misi tuntas</th><th>Bintang</th><th>Dimainkan</th><th>Kesalahan</th></tr></thead>
-          <tbody>${d.islands.map(r => `<tr>
-            <td>${r.is.no}. ${esc(r.is.name)}</td>
-            <td><span class="report-bar"><i style="width:${pct(r.done, r.total)}%"></i></span> ${r.done}/${r.total}</td>
-            <td>${r.stars}/${r.max}</td><td>${r.plays}×</td><td>${r.mistakes}</td></tr>`).join('')}</tbody>
-        </table>
-        <h3>Perlu diulang</h3>
+          <tbody>${d.islands.map(r => `<tr data-island="${r.is.id}"><td>${esc(r.is.name.replace('Pulau ', ''))}</td>
+            <td><span class="bar"><i style="width:${pct(r.done, r.total)}%"></i></span>${r.done}/${r.total}</td>
+            <td>${r.stars}/${r.max}</td><td>${r.plays} kali</td><td>${r.mistakes}</td></tr>`).join('')}</tbody>
+        </table></div>
+        <h2>Perlu diulang</h2>
         ${d.hard.length ? `<ol class="report-hard">${d.hard.map(x => `<li><b>${esc(islandOf(x.lv).name)}, misi ${levelNo(x.lv)}: ${esc(x.lv.title)}</b>
             <span>${x.s.mistakes} kesalahan, ${x.s.fails} kali gagal. Ingat: ${esc(x.lv.recap[0])}</span></li>`).join('')}</ol>`
           : '<p>Belum ada data kesalahan. Mainkan beberapa misi dulu.</p>'}
-        <div class="row center">
-          <button class="btn" id="csvBtn" type="button">${ic('doc')} Unduh CSV</button>
-          <button class="btn ghost" id="printRep" type="button">${ic('print')} Cetak</button>
-          <button class="btn blue" id="classRepBtn" type="button">${ic('family')} Laporan Kelas</button>
-          <button class="btn ghost" id="repMap" type="button">${ic('map')} Peta</button>
-        </div>
+        <div class="row"><button class="btn go" id="csvBtn" type="button">${ic('doc')} Unduh CSV</button>
+          <button class="btn" id="printRep" type="button">${ic('print')} Cetak</button>
+          <button class="btn" id="classRepBtn" type="button">${ic('family')} Laporan Kelas</button></div>
       </div>
-    </section>`);
+    </div>`);
     $('#csvBtn').onclick = () => downloadCsv(d);
     $('#printRep').onclick = () => window.print();
-    $('#classRepBtn').onclick = showClassReport;
-    $('#repMap').onclick = showMap;
+    $('#classRepBtn').onclick = () => { sfx.click(); showClassReport(); };
   }
+  // Selisih nilai tes: naik hijau, turun merah, sama ditulis "tetap".
+  const trend = v => (v > 0 ? 'up' : v < 0 ? 'down' : '');
+  const points = v => (v === null ? '-' : v ? `${v > 0 ? '+' : ''}${v} poin` : 'tetap');
+  // Deretan angka ringkas di atas laporan: [label, nilai, selisih untuk warna].
+  const reportTests = rows => `<dl class="report-tests">${rows.map(([k, v, g]) => `<div><dt>${k}</dt><dd class="${trend(g)}">${v}</dd></div>`).join('')}</dl>`;
 
   function downloadCsv(d) {
     const q = v => `"${String(v).replace(/"/g, '""')}"`;
@@ -5490,46 +5702,33 @@
     // Profil akun online tidak ditampilkan di daftar; aksesnya lewat kartu akun.
     const guestOk = !(REQUIRE_ACCOUNT && cloudOn());
     const list = guestOk ? Object.entries(store.profiles).filter(([id]) => !id.startsWith('g_')) : [];
-    render(`<section class="screen profiles">
-      <div class="screen-head">
-        <h2>${ic('family')} ${guestOk ? 'Siapa yang bermain?' : 'Masuk atau buat akun'}</h2>
-        <p>${guestOk ? 'Pilih namamu. Setiap siswa punya bintang, tes, dan laporan sendiri.' : 'Supaya levelmu tersimpan dan bisa dilanjutkan, masuk dengan username dan kata sandimu.'}</p>
-      </div>
-      ${accountCardHtml()}
-      ${guestOk ? `
-      ${list.length ? `<h3 class="pf-sub">${ic('kid')} Pemain di perangkat ini <small>(tanpa akun)</small></h3>` : ''}
-      ${list.length ? `<ul class="profile-list">${list.map(([id, p]) => `<li class="${id === store.current ? 'active' : ''}">
-          <button class="profile-pick card" data-id="${id}" type="button">
-            <span class="lb-ava" aria-hidden="true">${esc((p.name || '?').charAt(0).toUpperCase())}</span>
-            <span class="pf-name"><b>${esc(p.name)}</b><small>${p.cls ? `Kelas ${esc(p.cls)}` : 'Kelas belum diisi'}</small></span>
-            <span class="lb-stars">${ic('star')} ${starsSum(p)}</span>
-          </button>
-          <button class="btn ghost small pf-del" data-id="${id}" type="button" aria-label="Hapus ${esc(p.name)}">${ic('cross')}</button>
-        </li>`).join('')}</ul>` : '<p class="center">Belum ada pemain. Tulis namamu di bawah untuk mulai.</p>'}
-      <form class="card profile-add" id="pfForm">
-        <h3>${ic('kid')} Tambah pemain</h3>
-        <div class="test-who">
-          <label>Nama <input id="pfName" class="name-input" maxlength="40" required autocomplete="off"></label>
-          <label>Kelas <input id="pfCls" class="name-input" maxlength="20" autocomplete="off" placeholder="contoh: 5A"></label>
-        </div>
-        <button class="btn green" type="submit">${ic('check')} Tambah dan main</button>
-      </form>
-      ${list.length ? `<div class="row center"><button class="btn blue" id="classRepBtn" type="button">${ic('monitor')} Laporan Kelas</button></div>` : ''}` : ''}
-    </section>`);
+    const c = cloud();
+    const title = guestOk ? (list.length ? 'Siapa yang bermain?' : 'Siapa namamu, Kapten?')
+      : c.user ? 'Akunmu' : emailMode === 'daftar' ? 'Buat akunmu' : 'Masuk ke akunmu';
+    render(`<div class="doc">
+      <div class="enter"><div>
+        <div class="doc-head"><h1>${title}</h1>
+          <p>${guestOk ? 'Setiap siswa punya bintang, tes, dan laporan sendiri.' : c.user ? 'Bintang dan misimu tersimpan online.' : 'Dengan akun, bintang dan misimu tersimpan dan bisa dilanjutkan di perangkat mana saja.'}</p></div>
+        ${accountCardHtml()}
+        ${guestOk ? `${list.length ? `<ul class="profile-list">${list.map(([id, p]) => `<li class="${id === store.current ? 'active' : ''}">
+            <button class="profile-pick tap" data-id="${id}" type="button"><span class="lb-ava" aria-hidden="true">${esc((p.name || '?').charAt(0).toUpperCase())}</span>
+              <span class="pf-name"><b>${esc(p.name)}</b><small>${p.cls ? `Kelas ${esc(p.cls)}` : 'Kelas belum diisi'}</small></span>
+              <span class="lb-stars">${ic('star')} ${starsSum(p)}</span></button>
+            <button class="pf-del" data-id="${id}" type="button" aria-label="Hapus ${esc(p.name)}" title="Hapus">${ic('cross')}</button></li>`).join('')}</ul>` : ''}
+        <form class="panel" id="pfForm">${list.length ? '<h2>Pemain baru</h2>' : ''}
+          <div class="fields"><label class="field">Nama<input id="pfName" maxlength="40" required autocomplete="off"></label>
+            <label class="field">Kelas<input id="pfCls" maxlength="20" autocomplete="off" placeholder="contoh: 5A"></label></div>
+          <div class="row"><button class="btn go" type="submit">Tambah dan main</button></div></form>` : ''}
+      </div>${tuti({ mood: 'happy', pose: 'wave' })}</div>
+    </div>`);
     autoSay(guestOk ? SAY.profiles(list.length > 0) : SAY.account);
-    const enter = () => {
-      persist();
-      updateHeader();
-      showHome();
-      if (!save.introSeen) openIntro();
-    };
-    $$('.profile-pick').forEach(b => b.addEventListener('click', () => { sfx.click(); useProfile(b.dataset.id); enter(); }));
+    $$('.profile-pick').forEach(b => b.addEventListener('click', () => { sfx.click(); useProfile(b.dataset.id); enterGame(); }));
     $$('.pf-del').forEach(b => b.addEventListener('click', () => {
       const p = store.profiles[b.dataset.id];
       openModal(`<h2>Hapus ${esc(p.name)}?</h2>
         <p>Bintang, hasil tes, dan laporan milik ${esc(p.name)} ikut terhapus dan tidak bisa dikembalikan.</p>
-        <div class="row center"><button class="btn red" id="delYes" type="button">${ic('cross')} Hapus</button>
-          <button class="btn ghost" id="delNo" type="button">Batal</button></div>`);
+        <div class="row"><button class="btn" id="delNo" type="button">Batal</button>
+          <button class="btn danger" id="delYes" type="button">Hapus ${esc(p.name)}</button></div>`, { label: `Hapus ${p.name}?` });
       $('#delNo').onclick = closeModal;
       $('#delYes').onclick = () => {
         delete store.profiles[b.dataset.id];
@@ -5548,12 +5747,18 @@
       store.profiles[id] = blankProfile(name, $('#pfCls').value.trim());
       useProfile(id);
       sfx.good();
-      enter();
+      enterGame();
     });
-    const cr = $('#classRepBtn');
-    if (cr) cr.onclick = showClassReport;
     bindAccountCard();
     screenName = 'profiles';
+  }
+
+  // Setelah memilih pemain atau masuk akun: pemain baru melihat perahunya dulu, pemain lama langsung ke beranda.
+  function enterGame() {
+    save.welcomed = true;
+    persist();
+    updateHeader();
+    if (!totalStars() && !save.introSeen) showReady(); else showHome();
   }
 
   /* ----- Laporan Kelas: rekap semua profil di perangkat ini ----- */
@@ -5578,37 +5783,29 @@
     navMark('classReport', showClassReport);
     const d = classData();
     const cell = v => (v === null ? '-' : `${v}%`);
-    const gainCell = v => (v === null ? '-' : `${v >= 0 ? '+' : ''}${v} poin`);
-    render(`<section class="screen report">
-      <div class="screen-head">
-        <h2>${ic('family')} Laporan Kelas</h2>
-        <p>Rekap semua siswa yang bermain di perangkat ini. Unduh CSV dari setiap perangkat untuk digabung.</p>
-      </div>
-      <div class="card report-card">
-        <div class="report-tests">
-          <div><span>Rata-rata Tes Awal</span><b>${cell(d.avg.pre)}</b></div>
-          <div><span>Rata-rata Tes Akhir</span><b>${cell(d.avg.post)}</b></div>
-          <div class="${d.avg.gain === null ? '' : d.avg.gain >= 0 ? 'up' : 'down'}"><span>Rata-rata kenaikan</span><b>${gainCell(d.avg.gain)}</b></div>
-        </div>
-        <table class="report-table">
+    render(`<div class="doc report">
+      <div class="doc-head"><h1>Laporan Kelas</h1>
+        <p>Rekap semua siswa yang bermain di perangkat ini. Unduh CSV dari setiap perangkat untuk digabung.</p></div>
+      <div class="panel">
+        <h2>Rata-rata kelas</h2>
+        ${reportTests([['Tes Awal', cell(d.avg.pre)], ['Tes Akhir', cell(d.avg.post)], ['Kenaikan', points(d.avg.gain), d.avg.gain]])}
+        <p class="muted-note">Kenaikan hanya menghitung siswa yang sudah mengerjakan kedua tes.</p>
+        <h2>Siswa</h2>
+        <div class="table-wrap"><table class="report-table">
           <thead><tr><th>Nama</th><th>Kelas</th><th>Tes Awal</th><th>Tes Akhir</th><th>Kenaikan</th><th>Misi tuntas</th><th>Bintang</th></tr></thead>
           <tbody>${d.rows.length ? d.rows.map(r => `<tr><td>${esc(r.p.name)}</td><td>${esc(r.p.cls || '-')}</td><td>${cell(r.pre)}</td><td>${cell(r.post)}</td>
-            <td>${gainCell(r.gain)}</td><td>${r.done}/${LEVELS.length}</td><td>${r.stars}</td></tr>`).join('') : '<tr><td colspan="7">Belum ada siswa.</td></tr>'}</tbody>
-        </table>
-        <h3>Misi yang paling banyak salah di kelas</h3>
+            <td class="${trend(r.gain)}">${points(r.gain)}</td><td>${r.done}/${LEVELS.length}</td><td>${r.stars}</td></tr>`).join('') : '<tr><td colspan="7">Belum ada siswa.</td></tr>'}</tbody>
+        </table></div>
+        <h2>Misi yang paling banyak salah</h2>
         ${d.hard.length ? `<ol class="report-hard">${d.hard.map(x => `<li><b>${esc(islandOf(x.lv).name)}, misi ${levelNo(x.lv)}: ${esc(x.lv.title)}</b>
             <span>${x.n} kesalahan dari semua siswa. Bahas lagi: ${esc(x.lv.recap[0])}</span></li>`).join('')}</ol>`
           : '<p>Belum ada data kesalahan.</p>'}
-        <div class="row center">
-          <button class="btn" id="classCsv" type="button">${ic('doc')} Unduh CSV kelas</button>
-          <button class="btn ghost" id="classPrint" type="button">${ic('print')} Cetak</button>
-          <button class="btn ghost" id="classBack" type="button">${ic('family')} Pilih pemain</button>
-        </div>
+        <div class="row"><button class="btn go" id="classCsv" type="button">${ic('doc')} Unduh CSV kelas</button>
+          <button class="btn" id="classPrint" type="button">${ic('print')} Cetak</button></div>
       </div>
-    </section>`);
+    </div>`);
     $('#classCsv').onclick = () => downloadClassCsv(d);
     $('#classPrint').onclick = () => window.print();
-    $('#classBack').onclick = showProfiles;
   }
 
   function downloadClassCsv(d) {
@@ -5644,7 +5841,9 @@
   const USERNAME_RE = /^[a-z0-9._]{3,20}$/;
   const usernameOf = email => String(email || '').replace('@' + USER_DOMAIN, '');
   const accountActive = () => !!(cloudOn() && cloud().user && store.current === cloudId(cloud().user.uid));
-  const needAccount = () => REQUIRE_ACCOUNT && cloudOn() && !accountActive();
+  // Selama Firebase masih memeriksa login, akun yang tersimpan di perangkat dianggap masih masuk.
+  const checkingLogin = () => cloudOn() && !cloud().state.ready && (store.current || '').startsWith('g_');
+  const needAccount = () => REQUIRE_ACCOUNT && cloudOn() && !accountActive() && !checkingLogin();
 
   function cloudPayload() {
     const p = store.profiles[store.current];
@@ -5685,14 +5884,13 @@
       useProfile(id);
       persist();
       updateHeader();
-      showHome();
-      if (!save.introSeen) openIntro();
+      enterGame();
       // Akun baru dan sebelumnya bermain sebagai tamu: tawarkan membawa bintangnya.
       if (!d && guest && starsSum(guest) > 0) {
-        openModal(`<h2>${ic('star')} Bawa progres?</h2>
-          <p>Sebelumnya kamu bermain sebagai <b>${esc(guest.name)}</b> dengan ${starsSum(guest)} bintang. Bawa progres itu ke akun ini?</p>
-          <div class="row center"><button class="btn green" id="carryYes" type="button">${ic('check')} Ya, bawa</button>
-            <button class="btn ghost" id="carryNo" type="button">Tidak</button></div>`);
+        openModal(`<h2>Bawa bintangmu?</h2>
+          <p>Sebelumnya kamu bermain sebagai <b>${esc(guest.name)}</b> dengan ${starsSum(guest)} bintang. Bawa bintang itu ke akun ini?</p>
+          <div class="row"><button class="btn go" id="carryYes" type="button">Ya, bawa</button>
+            <button class="btn" id="carryNo" type="button">Tidak</button></div>`, { label: 'Bawa bintangmu?', close: false });
         $('#carryNo').onclick = closeModal;
         $('#carryYes').onclick = () => {
           mergeProgress(store.profiles[id], { stars: guest.stars, explained: guest.explained, stats: guest.stats, tests: guest.tests, cls: guest.cls });
@@ -5721,7 +5919,15 @@
           if (fresh) linkCloudUser(u);
           else {
             // Muat ulang halaman saat sudah login: gabungkan progres online diam-diam tanpa pindah layar.
-            c.loadProgress().then(d => { mergeProgress(store.profiles[cloudId(u.uid)], d); useProfile(cloudId(u.uid)); persist(); updateHeader(); }).catch(() => {});
+            c.loadProgress().then(d => {
+              const before = totalStars();
+              mergeProgress(store.profiles[cloudId(u.uid)], d);
+              useProfile(cloudId(u.uid));
+              persist();
+              updateHeader();
+              // Bintang dari perangkat lain ikut tampil di beranda dan peta.
+              if (totalStars() !== before) { if (screenName === 'home') showHome(); else if (screenName === 'map') showMap(); }
+            }).catch(() => {});
           }
         }
         return;
@@ -5739,9 +5945,11 @@
         return;
       }
       if (screenName === 'profiles') showProfiles();
-      if (screenName === 'map') { if (needAccount()) askAccount(); else refreshLeader(); }
+      if (screenName === 'home' && homeNew !== (!store.current || needAccount())) showHome();
+      if (screenName === 'map' && needAccount()) askAccount();
+      refreshLeader();
     } else if (type === 'board') {
-      if (screenName === 'map') refreshLeader();
+      refreshLeader();
     } else if (type === 'error' && c.user && c.state.error) {
       showFeedback({ good: false, title: 'Masalah koneksi online', text: c.state.error });
     }
@@ -5758,59 +5966,44 @@
     const rows = c.board.slice(0, 20);
     const inBoard = rows.some(r => r.uid === me);
     const mineActive = me && store.current === cloudId(me);
-    const row = (r, rank) => `<li class="${r.uid === me ? 'me' : ''} ${rank === 1 ? 'top' : ''}">
-        <span class="lb-rank">${rank}</span>
-        <span class="lb-ava" aria-hidden="true">${esc(String(r.name || '?').charAt(0).toUpperCase())}</span>
-        <span class="lb-name">${esc(r.name || 'Pemain')}${r.cls ? ` <small>${esc(r.cls)}</small>` : ''}${r.uid === me ? ' <small>(kamu)</small>' : ''}</span>
-        <span class="lb-stars">${ic('star')} ${Number(r.stars) || 0}</span></li>`;
-    return `<section class="leader card online" aria-labelledby="leaderTitle">
-      <h3 id="leaderTitle">${ic('trophy')} Papan Peringkat Online <span class="live-dot" title="Berubah langsung saat pemain lain mendapat bintang">langsung</span></h3>
-      <p class="leader-note">${!c.user ? 'Masuk dengan akun di layar Pilih Pemain supaya namamu ikut tampil di sini.'
-        : !mineActive ? 'Kamu sedang bermain tanpa akun. Pilih akunmu di layar Pilih Pemain supaya bintangmu ikut tercatat.'
-        : inBoard ? 'Bintangmu tersimpan online dan langsung terlihat oleh semua pemain.' : 'Kumpulkan bintang untuk masuk 20 besar!'}</p>
-      ${rows.length ? `<ol class="leader-list">${rows.map((r, i) => row(r, i + 1)).join('')}</ol>`
-        : '<p class="muted-note">Belum ada pemain online. Jadilah yang pertama!</p>'}
-      ${mineActive && !inBoard && starsSum(store.profiles[store.current]) > 0
-        ? `<ol class="leader-list"><li class="me"><span class="lb-rank">-</span><span class="lb-ava">${esc((save.name || '?').charAt(0).toUpperCase())}</span>
-            <span class="lb-name">${esc(save.name)} <small>(kamu)</small></span><span class="lb-stars">${ic('star')} ${totalStars()}</span></li></ol>` : ''}
-    </section>`;
+    return `<div class="leader">
+      <p>${!c.user ? 'Masuk ke akunmu supaya namamu ikut tampil di sini.'
+        : !mineActive ? 'Kamu sedang bermain tanpa akun. Masuk ke akunmu supaya bintangmu ikut tercatat.'
+        : inBoard ? 'Bintangmu langsung terlihat oleh semua pemain.' : 'Kumpulkan bintang untuk masuk 20 besar!'} <span class="live-dot">langsung</span></p>
+      ${rows.length ? `<ol>${rows.map((r, i) => leaderRow({ ...r, me: r.uid === me }, i + 1)).join('')}</ol>` : '<p class="muted-note">Belum ada pemain. Jadilah yang pertama!</p>'}
+      ${mineActive && !inBoard && starsSum(store.profiles[store.current]) > 0 ? `<ol>${leaderRow({ name: save.name, cls: save.cls, stars: totalStars(), me: true }, '-')}</ol>` : ''}
+    </div>`;
   }
 
   function accountCardHtml() {
     const c = cloud();
-    if (!cloudOn()) {
-      return `<p class="acct-off">${ic('lock')} ${c && c.state.error ? esc(c.state.error) : 'Login online belum diaktifkan di game ini. Kamu tetap bisa bermain tanpa akun di bawah.'}</p>`;
-    }
-    if (!c.state.ready) return `<div class="acct card"><p>${ic('timer')} Memeriksa akun...</p></div>`;
+    // Tanpa layanan online, pemain cukup memakai nama di perangkat ini.
+    if (!cloudOn()) return c && c.state.error ? `<p class="note lock">${ic('lock')}<span>${esc(c.state.error)}</span></p>` : '';
+    if (!c.state.ready) return `<div class="panel"><p>Memeriksa akunmu...</p></div>`;
     if (c.user) {
       const uname = usernameOf(c.user.email);
-      return `<div class="acct card signed">
-        <span class="lb-ava" aria-hidden="true">${esc((c.user.name || uname || '?').charAt(0).toUpperCase())}</span>
-        <div class="acct-who"><b>${esc(c.user.name || uname || 'Pemain')}</b><small>${c.user.email.endsWith('@' + USER_DOMAIN) ? `username: ${esc(uname)}` : esc(c.user.email)} · tersimpan online</small></div>
-        <div class="acct-actions"><button class="btn green" id="acctPlay" type="button">${ic('play')} Main dengan akun ini</button>
-          <button class="btn ghost small" id="acctOut" type="button">Keluar</button></div>
+      return `<div class="panel">
+        <div class="acct-who"><span class="lb-ava" aria-hidden="true">${esc((c.user.name || uname || '?').charAt(0).toUpperCase())}</span>
+          <div><b>${esc(c.user.name || uname || 'Pemain')}</b><small>${c.user.email.endsWith('@' + USER_DOMAIN) ? `username: ${esc(uname)}` : esc(c.user.email)}</small></div></div>
+        <div class="row"><button class="btn go" id="acctPlay" type="button">${ic('play')} Main dengan akun ini</button>
+          <button class="btn" id="acctOut" type="button">Keluar dari akun</button></div>
       </div>`;
     }
     const daftar = emailMode === 'daftar';
-    return `<div class="acct card">
-      <h3>${ic('verified')} ${daftar ? 'Buat akun baru' : 'Masuk ke akunmu'}</h3>
-      <p class="acct-tip">${daftar
-        ? 'Buat username dan kata sandi. Dengan akun, levelmu tersimpan dan bisa dilanjutkan kapan saja, di perangkat mana saja, dan namamu tampil di Papan Peringkat Online.'
-        : 'Masuk dengan username dan kata sandimu untuk melanjutkan level. Belum punya akun? Pilih <b>Daftar</b>.'}</p>
-      ${AUTH_GOOGLE ? `<button class="btn google" id="googleBtn" type="button">${googleLogo()} Masuk dengan Google</button>
-      <div class="acct-or"><span>atau pakai username</span></div>` : ''}
-      <div class="acct-tabs" role="tablist">
+    return `<div class="panel">
+      ${AUTH_GOOGLE ? `<button class="btn white" id="googleBtn" type="button">${googleLogo()} Masuk dengan Google</button><p>atau pakai username</p>` : ''}
+      <div class="seg acct-tabs" role="tablist">
         <button type="button" role="tab" data-mode="masuk" aria-selected="${!daftar}">Masuk</button>
         <button type="button" role="tab" data-mode="daftar" aria-selected="${daftar}">Daftar</button>
       </div>
       <form id="emailForm" class="acct-form">
-        <label>Username <input id="acUser" class="name-input" maxlength="20" required autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="contoh: budi_5a"></label>
-        ${daftar ? '<label>Kelas <input id="acCls" class="name-input" maxlength="20" autocomplete="off" placeholder="contoh: 5A"></label>' : ''}
-        <label>Kata sandi <input id="acPass" class="name-input" type="password" minlength="6" required autocomplete="${daftar ? 'new-password' : 'current-password'}"></label>
-        ${daftar ? '<label>Ulangi kata sandi <input id="acPass2" class="name-input" type="password" minlength="6" required autocomplete="new-password"></label>' : ''}
+        <label class="field">Username<input id="acUser" maxlength="20" required autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="contoh: budi_5a"></label>
+        ${daftar ? '<label class="field">Kelas<input id="acCls" maxlength="20" autocomplete="off" placeholder="contoh: 5A"></label>' : ''}
+        <label class="field">Kata sandi<input id="acPass" type="password" minlength="6" required autocomplete="${daftar ? 'new-password' : 'current-password'}"></label>
+        ${daftar ? '<label class="field">Ulangi kata sandi<input id="acPass2" type="password" minlength="6" required autocomplete="new-password"></label>' : ''}
         <p class="acct-hint">${daftar ? 'Username 3–20 huruf kecil, angka, titik, atau garis bawah. Kata sandi minimal 6 karakter. Catat dan simpan baik-baik, ya!' : 'Lupa kata sandi? Minta guru menghubungi pengelola game untuk mengatur ulang.'}</p>
-        <p class="acct-err" id="acErr" role="alert"></p>
-        <div class="row"><button class="btn" type="submit">${daftar ? `${ic('check')} Daftar dan main` : `${ic('play')} Masuk`}</button></div>
+        <p class="form-err" id="acErr" role="alert"></p>
+        <button class="btn go" type="submit">${daftar ? 'Daftar dan main' : 'Masuk'}</button>
       </form>
     </div>`;
   }
@@ -5823,11 +6016,14 @@
     const err = msg => { const el = $('#acErr'); if (el) el.textContent = msg; };
     const go = async (fn, okText) => {
       pendingLogin = true;
+      const send = $('#emailForm [type="submit"]');
+      if (send) { send.disabled = true; send.dataset.label = send.textContent; send.textContent = 'Tunggu sebentar...'; }
       try {
         await fn();
         if (okText) sfx.good();
       } catch (e) {
         pendingLogin = false;
+        if (send) { send.disabled = false; send.textContent = send.dataset.label; }
         err(c.errorText(e));
         if (!$('#acErr')) showFeedback({ good: false, title: 'Gagal masuk', text: c.errorText(e) });
       }
@@ -5862,16 +6058,12 @@
   $$('[data-ico]').forEach(el => { el.innerHTML = ic(el.dataset.ico); });
   // Muat gambar ikon kanvas lebih awal supaya level lari langsung siap.
   if (window.SiagaIcons) ['rock', 'log', 'barrier', 'palm', 'house', 'flag'].forEach(n => window.SiagaIcons.image(n));
-  $('#logoBtn').addEventListener('click', showHome);
   $('#homeBtn').addEventListener('click', () => { sfx.click(); showHome(); });
   $('#backBtn').addEventListener('click', () => { sfx.click(); navBack(); });
-  $('#soundBtn').addEventListener('click', () => {
-    save.sound = !save.sound;
-    persist();
-    updateHeader();
-    sfx.click();
-    if (save.sound) music.play(); else { music.stop(); stopSpeech(); }
-  });
+  $('#playerBtn').addEventListener('click', () => { sfx.click(); emailMode = 'masuk'; showProfiles(); });
+  $('#starBtn').addEventListener('click', () => { sfx.click(); showRewards(); });
+  $('#soundBtn').addEventListener('click', toggleSound);
+  $('#setBtn').addEventListener('click', () => { sfx.click(); openSettings(); });
   // Browser hanya mengizinkan suara setelah pemain menyentuh layar, jadi musik dimulai di sentuhan pertama.
   const firstTouch = () => {
     window.removeEventListener('pointerdown', firstTouch, true);
@@ -5883,10 +6075,6 @@
   updateHeader();
   // Simpan langsung dalam format baru supaya migrasi dari simpanan lama hanya terjadi sekali.
   persist();
-  if (Object.keys(store.profiles).length === 1 && store.current) {
-    showHome();
-    if (!save.introSeen) openIntro();
-  } else {
-    showProfiles();
-  }
+  // Beberapa pemain di satu perangkat: tanya dulu siapa yang main. Selain itu langsung ke beranda.
+  if (Object.keys(store.profiles).length > 1 && !(store.current || '').startsWith('g_')) showProfiles(); else showHome();
 })();

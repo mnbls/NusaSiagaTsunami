@@ -5,7 +5,7 @@
   'use strict';
 
   const K = {
-    ink: '#23263a', sea: '#2f8ee0', seaD: '#1c64b0', seaL: '#6cc4ff', sky: '#d6efff', sand: '#ffd98a',
+    ink: '#23263a', sea: '#2595c2', seaD: '#126b98', seaL: '#7fd0e2', sky: '#cdeff2', sand: '#ffdf9e',
     grass: '#7cd35a', grassD: '#4fa83a', sun: '#ffc93c', coral: '#ff6b6b', orange: '#ff8a3d',
     brown: '#b07a4f', brownD: '#8a5a3a', grey: '#c9ccd8', greyD: '#8c8fa3', paper: '#fffaf0',
     skin: '#ffd2a8', purple: '#c084fc', ok: '#1f9d55'
@@ -23,10 +23,16 @@
     `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" fill="${fill}">${esc(s)}</text>`;
   const pop = (d, inner) => `<g class="xp-pop" style="--d:${d}s">${inner}</g>`;
 
-  // Label bulat kecil; lebar diperkirakan dari panjang teks.
+  // Label bulat kecil; lebarnya diukur dari huruf yang dipakai, lalu dijaga tetap di dalam gambar.
+  const pen = document.createElement('canvas').getContext('2d');
+  const wide = s => {
+    pen.font = '700 16px Andika, "Trebuchet MS", sans-serif';
+    return Math.max(pen.measureText(s).width, s.length * 7.6);
+  };
   const chip = (x, y, s, d = 0, bg = '#fff', animate = true) => {
-    const w = Math.round(s.length * 8.2 + 24);
-    const body = `<g transform="translate(${x} ${y})"><rect class="o" x="${-w / 2}" y="-15" width="${w}" height="30" rx="15" fill="${bg}"/>${text(0, 5.5, s, 16)}</g>`;
+    const w = Math.round(wide(s) + 28);
+    const cx = Math.min(480 - w / 2 - 6, Math.max(w / 2 + 6, x));
+    const body = `<g transform="translate(${cx} ${y})"><rect class="o" x="${-w / 2}" y="-15" width="${w}" height="30" rx="15" fill="${bg}"/>${text(0, 5.5, s, 16)}</g>`;
     return animate ? pop(d, body) : body;
   };
 
@@ -100,7 +106,7 @@
       <rect x="0" y="206" width="480" height="68" fill="${K.brownD}"/>
       <path class="o" d="M-2 206 H228 V274 H-2 Z" fill="${K.brown}"/>
       <g class="xp-b1-up"><path class="o" d="M240 206 H482 V274 H240 Z" fill="#c9965f"/></g>
-      <g class="xp-b1-bulge"><path d="M240 86 Q360 30 482 86 Z" fill="${K.sea}"/><path d="M240 86 Q360 30 482 86" fill="none" stroke="${K.seaD}" stroke-width="3" stroke-linecap="round"/></g>
+      <g class="xp-b1-bulge"><path d="M240 86 Q360 30 482 86 V90 H240 Z" fill="${K.sea}"/><path d="M240 86 Q360 30 482 86" fill="none" stroke="${K.seaD}" stroke-width="3" stroke-linecap="round"/></g>
       <g class="xp-b1-arc" style="--dir:-1"><path d="M236 84 q10 -10 22 -4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
       <g class="xp-b1-arc" style="--dir:1"><path d="M470 84 q-10 -10 -22 -4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
       <g class="xp-b1-arrow"><path d="M360 186 V150 M347 164 L360 148 L373 164" stroke="${K.coral}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
@@ -638,22 +644,22 @@
     root.innerHTML = `
       <div class="xp-top">
         <div class="intro-progress xp-progress"></div>
-        <button class="btn small ghost xp-skip" type="button">Lewati ${ic('cross')}</button>
+        <button class="btn small white xp-skip" type="button">Lewati ${ic('cross')}</button>
       </div>
       <div class="xp-main">
-        <figure class="xp-stage card">
+        <figure class="xp-stage">
           <div class="xp-scene" role="img"></div>
           <div class="xp-stagebar">
             <span class="xp-hint">Gerakannya berulang sendiri</span>
-            <button class="btn small ghost xp-replay" type="button">${ic('retry')} Ulangi dari awal</button>
+            <button class="btn small xp-replay" type="button">${ic('retry')} Ulangi dari awal</button>
           </div>
         </figure>
-        <section class="xp-panel card">
+        <section class="xp-panel">
           <div class="intro-body xp-body" aria-live="polite"></div>
           <div class="intro-nav">
-            <button class="btn ghost xp-prev" type="button">${ic('arrow-left')} Kembali</button>
+            <button class="btn xp-prev" type="button">${ic('arrow-left')} Kembali</button>
             <span class="intro-count xp-count"></span>
-            <button class="btn green xp-next" type="button"></button>
+            <button class="btn go xp-next" type="button"></button>
           </div>
         </section>
       </div>`;
@@ -711,10 +717,10 @@
     const body = root.querySelector('.xp-body');
     body.innerHTML = `
       <div class="ip-head">${mascot}
-        <div><span class="phase-tag ${s.phase}">${esc(s.tag)}</span><h2>${esc(s.title)}</h2></div>
+        <div><h2>${esc(s.title)}</h2><span class="tag">${esc(s.tag)}</span></div>
       </div>
       <p class="ip-text">${esc(s.text)}</p>
-      ${'speechSynthesis' in window ? `<button class="say-btn" type="button" data-say="${esc(s.title + '. ' + s.text)}" aria-label="Dengarkan">${ic('sound-on')}<span>Dengarkan</span></button>` : ''}
+      ${'speechSynthesis' in window ? `<button class="say-btn" type="button" data-say="${esc(s.title + '. ' + s.text)}" aria-label="Dengarkan" title="Dengarkan">${ic('sound-on')}</button>` : ''}
       ${s.chips ? `<ul class="ip-chips">${s.chips.map((c, n) => `<li style="--d:${n}">
           <span class="ic-emo" aria-hidden="true">${ic(c.ic)}</span><div><b>${esc(c.t)}</b><span>${esc(c.d)}</span></div></li>`).join('')}</ul>` : ''}
       ${s.note ? `<p class="ip-note">${ic('bulb')}<span>${esc(s.note)}</span></p>` : ''}`;
@@ -724,7 +730,7 @@
     body.classList.add('swap');
     drawScene();
 
-    const segs = root.querySelectorAll('.seg');
+    const segs = root.querySelectorAll('.st-seg');
     segs.forEach((b, n) => {
       b.classList.toggle('done', n < i);
       b.classList.toggle('active', n === i);
@@ -745,8 +751,8 @@
     root.dataset.island = opts.island;
     root.setAttribute('aria-label', `Penjelasan ${data.name}: ${data.theme}`);
     root.querySelector('.xp-progress').innerHTML = data.slides.map((s, n) =>
-      `<button class="seg" type="button" data-i="${n}" aria-label="Bagian ${n + 1}: ${esc(s.title)}"><i></i></button>`).join('');
-    root.querySelectorAll('.seg').forEach(b => b.addEventListener('click', () => { click(); go(Number(b.dataset.i)); }));
+      `<button class="st-seg" type="button" data-i="${n}" aria-label="Bagian ${n + 1}: ${esc(s.title)}"><i></i></button>`).join('');
+    root.querySelectorAll('.st-seg').forEach(b => b.addEventListener('click', () => { click(); go(Number(b.dataset.i)); }));
     root.classList.add('open');
     document.body.classList.add('xp-open');
     go(0);

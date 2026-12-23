@@ -3,25 +3,25 @@
       nama pemain muncul huruf demi huruf, dan konfeti turun.
    2. movie(): film kartun bersambung setelah misi terakhir (Pulau Juara tuntas). Kamera mengikuti tokoh dari
       pantai ke desa lalu ke bukit (gempa, air surut, sirene, lari, ombak, pemulihan), ditutup rekap hasil main pemain.
-   Tanpa pustaka tambahan: SVG + animasi CSS (gaya di frontend/css/style.css, awalan .cel- dan .cm-).
+   Tanpa pustaka tambahan: SVG + animasi CSS (gaya di frontend/css/stories.css, awalan .cel- dan .cm-).
    game.js memanggil lewat window.SiagaCelebrate. */
 (function () {
   'use strict';
 
   const C = {
-    ink: '#23263a', sea: '#2f8ee0', seaL: '#6cc4ff', sand: '#ffd98a', grass: '#7cd35a', grassD: '#4fa83a',
+    ink: '#23263a', sea: '#2595c2', seaL: '#7fd0e2', sand: '#ffdf9e', grass: '#7cd35a', grassD: '#4fa83a',
     sun: '#ffc93c', coral: '#ff6b6b', orange: '#ff8a3d', purple: '#c084fc', white: '#ffffff', skin: '#ffd2a1',
     hair: '#4a3224', red: '#e94b5a', brown: '#b07a4f', grey: '#c9ccd8', gold: '#ffc93c', goldL: '#ffe27a'
   };
   const ISLAND_LOOK = {
-    basic: { color: '#ffe39a', icon: 'book' },
-    sim: { color: '#dff59a', icon: 'monitor' },
-    struct: { color: '#ffc9a8', icon: 'seawall' },
-    nonstruct: { color: '#dccbff', icon: 'megaphone' },
-    response: { color: '#ffd08a', icon: 'runner' },
-    recovery: { color: '#a9dcff', icon: 'tent' },
-    history: { color: '#ffc8dc', icon: 'calendar' },
-    final: { color: '#9ff0dc', icon: 'trophy' }
+    basic: { color: '#f5b72c', icon: 'book' },
+    sim: { color: '#46a6e8', icon: 'monitor' },
+    struct: { color: '#e2714f', icon: 'seawall' },
+    nonstruct: { color: '#9379de', icon: 'megaphone' },
+    response: { color: '#35b267', icon: 'runner' },
+    recovery: { color: '#1fb3a6', icon: 'tent' },
+    history: { color: '#dd6793', icon: 'calendar' },
+    final: { color: '#3a5fb8', icon: 'trophy' }
   };
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -151,10 +151,10 @@
     struct: () => ({
       lesson: 'Kamu tahu cara melindungi pantai: tanggul, mangrove, dan bangunan tahan gempa.',
       bg: `<g class="th-rise">
-          <rect x="24" y="236" width="70" height="96" fill="${C.grey}" stroke="${C.ink}" stroke-width="4"/>
-          <path d="M24 264 H94 M24 296 H94 M58 236 V264 M42 264 V296 M76 264 V296 M58 296 V332" stroke="${C.ink}" stroke-width="2.5"/>
+          <rect x="46" y="236" width="70" height="96" fill="${C.grey}" stroke="${C.ink}" stroke-width="4"/>
+          <path d="M46 264 H116 M46 296 H116 M80 236 V264 M64 264 V296 M98 264 V296 M80 296 V332" stroke="${C.ink}" stroke-width="2.5"/>
         </g>
-        <g class="th-splash"><path d="M-60 332 V250 C-30 236 0 244 14 262 C22 272 14 284 4 280 C14 300 18 318 20 332 Z" fill="${C.sea}" stroke="${C.ink}" stroke-width="3.5" stroke-linejoin="round"/>
+        <g class="th-splash" transform="translate(42 66) scale(.8)"><path d="M-60 332 V250 C-30 236 0 244 14 262 C22 272 14 284 4 280 C14 300 18 318 20 332 Z" fill="${C.sea}" stroke="${C.ink}" stroke-width="3.5" stroke-linejoin="round"/>
           <circle cx="28" cy="230" r="5" fill="${C.seaL}" stroke="${C.ink}" stroke-width="2"/><circle cx="40" cy="214" r="4" fill="${C.seaL}" stroke="${C.ink}" stroke-width="2"/></g>
         ${[0, 1].map(i => `<g class="th-grow" style="animation-delay:${0.8 + i * 0.5}s">${icon('mangrove', 292 + i * 52, 244, 64)}</g>`).join('')}`
     }),
@@ -190,13 +190,15 @@
     }),
     final: () => ({
       lesson: 'Kamu lulus ujian akhir. Semua ilmu siaga tsunami sudah kamu kuasai!',
-      bg: `${[[70, 80, C.coral, 0], [330, 64, '#4fc3f7', 0.6], [200, 40, C.sun, 1.2], [110, 180, C.purple, 1.8], [300, 170, C.grass, 0.9]].map(([x, y, c, d]) => `<g class="th-burst" style="animation-delay:${d}s" transform="translate(${x} ${y})">${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<path d="M0 0 L0 -30" transform="rotate(${a})" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`).join('')}<circle r="6" fill="${c}"/></g>`).join('')}
+      bg: `${[[70, 80, C.coral, 0], [330, 64, '#4fc3f7', 0.6], [200, 40, C.sun, 1.2], [110, 180, C.purple, 1.8], [300, 170, C.grass, 0.9]].map(([x, y, c, d]) => `<g transform="translate(${x} ${y})"><g class="th-burst" style="animation-delay:${d}s">${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<path d="M0 0 L0 -30" transform="rotate(${a})" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`).join('')}<circle r="6" fill="${c}"/></g></g>`).join('')}
         <g class="th-bounce">${icon('trophy', 18, 252, 72)}</g>
         <g class="th-bounce d2">${icon('trophy', 310, 252, 72)}</g>`
     })
   };
 
   /* ---------- 1. Upacara medali pulau ---------- */
+  // Tepi atas gambar per tema (y viewBox): bagian kosong di atasnya tidak ikut ditampilkan.
+  const THEME_TOP = { basic: 20, sim: 84, struct: 84, nonstruct: 40, response: 84, recovery: 44, history: 26, final: 0 };
   // opts: { name, island: { id, no, name, theme }, allDone, sound, onCert, onClose }
   function medal(opts) {
     const is = opts.island, look = ISLAND_LOOK[is.id] || ISLAND_LOOK.final;
@@ -206,32 +208,31 @@
     const title = isFinal ? 'Medali Juara' : `Medali ${is.name}`;
     const extra = opts.allDone ? ' Semua pulau sudah tuntas. Kamu resmi Pahlawan Siaga Tsunami!' : '';
     const theme = (THEMES[is.id] || THEMES.final)();
-    const svg = `<svg class="cel-svg" viewBox="0 0 400 420" aria-hidden="true">
+    const top = THEME_TOP[is.id] || 0;
+    const svg = `<svg class="cel-svg" viewBox="0 ${top} 400 ${420 - top}" aria-hidden="true">
       <g class="cel-theme">${theme.bg}</g>
       <ellipse cx="200" cy="404" rx="150" ry="12" fill="${C.ink}" opacity=".15"/>
       <rect x="110" y="330" width="180" height="74" rx="8" fill="${look.color}" stroke="${C.ink}" stroke-width="4"/>
       <rect x="40" y="356" width="76" height="48" rx="8" fill="#fff" stroke="${C.ink}" stroke-width="4"/>
       <rect x="284" y="366" width="76" height="38" rx="8" fill="#fff" stroke="${C.ink}" stroke-width="4"/>
-      <text x="200" y="384" text-anchor="middle" font-size="40" font-weight="700" fill="${C.ink}">${isFinal ? '★' : is.no}</text>
+      ${isFinal ? icon('star', 176, 344, 48) : `<text x="200" y="384" text-anchor="middle" font-size="40" font-weight="700" fill="${C.ink}">${is.no}</text>`}
       <g class="cel-jump">${person(200, 330, { s: 1.55, pose: 'cheer', shirt: C.orange, letter: name.charAt(0).toUpperCase(), cape: opts.allDone })}</g>
       ${medalSvg(200, 252, 27, is.id, 'cel-medal')}
-      <g class="cel-spark s1">${icon('star', 70, 150, 34)}</g>
-      <g class="cel-spark s2">${icon('star', 300, 120, 40)}</g>
-      <g class="cel-spark s3">${icon('star', 320, 250, 28)}</g>
-      <g class="cel-spark s4">${icon('star', 52, 260, 26)}</g>
+      <g class="cel-spark s1">${icon('star', 116, 112, 32)}</g>
+      <g class="cel-spark s2">${icon('star', 254, 100, 36)}</g>
+      <g class="cel-spark s3">${icon('star', 254, 256, 24)}</g>
+      <g class="cel-spark s4">${icon('star', 118, 262, 22)}</g>
     </svg>`;
     const cur = openOverlay('cel', `${title} untuk ${name}`, `
-      <div class="cel-rays" aria-hidden="true"></div>
       ${confettiHtml()}
       <div class="cel-card">
-        <p class="cel-kicker">${isFinal ? 'Pulau Juara tuntas!' : `Pulau ${is.no} tuntas!`}</p>
         ${svg}
         <h2 class="cel-name">Selamat, <span class="cel-letters">${letters}</span>!</h2>
         <p class="cel-text">Kamu meraih <b>${esc(title)}</b> karena menuntaskan semua misi ${esc(is.name)}. ${esc(theme.lesson)}${esc(extra)}</p>
         <div class="cel-btns">
-          <button class="btn ghost" type="button" data-cel="again">Putar lagi</button>
-          ${opts.onCert ? '<button class="btn" type="button" data-cel="cert">Lihat sertifikat</button>' : ''}
-          <button class="btn green" type="button" data-cel="close">Lanjut</button>
+          <button class="btn small" type="button" data-cel="again">Putar lagi</button>
+          ${opts.onCert ? '<button class="btn small" type="button" data-cel="cert">Lihat sertifikat</button>' : ''}
+          <button class="btn go" type="button" data-cel="close">Lanjut</button>
         </div>
       </div>`);
     cur.onClose = opts.onClose;
@@ -286,8 +287,8 @@
   // Satu dunia panjang (pantai → desa → bukit, x 0..2800). Kamera, tokoh, langit, laut, dan ombak dihitung
   // setiap frame dari satu garis waktu, jadi film mengalir tanpa slide. Di akhir: rekap hasil main pemain.
   const SKY_DEFS = `<defs>
-      <linearGradient id="cmSkyG" x1="0" y1="0" x2="0" y2="1"><stop id="cmSkyTop" offset="0" stop-color="#8fd3ff"/><stop id="cmSkyBot" offset="1" stop-color="#e6f6ff"/></linearGradient>
-      <linearGradient id="cmRecapG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#fff6dd"/></linearGradient>
+      <linearGradient id="cmSkyG" x1="0" y1="0" x2="0" y2="1"><stop id="cmSkyTop" offset="0" stop-color="#a9e3e4"/><stop id="cmSkyBot" offset="1" stop-color="#eefaf8"/></linearGradient>
+      <linearGradient id="cmRecapG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9e3e4"/><stop offset="1" stop-color="#fff6dd"/></linearGradient>
     </defs>`;
   const hillPath = `<path d="M1630 342 C1760 330 1900 226 2250 178 C2420 166 2620 172 2900 182 L2900 900 L1630 900 Z" fill="${C.grass}" stroke="${C.ink}" stroke-width="4"/>
     <path d="M1900 300 C1960 280 2020 290 2060 268 M2200 260 C2260 240 2320 250 2380 236 M2500 300 C2560 280 2640 290 2700 276" stroke="${C.grassD}" stroke-width="4" stroke-linecap="round"/>`;
@@ -321,7 +322,7 @@
   }
   const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const mix = (a, b, k) => { const A = hex(a), B = hex(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
-  const SKY_KEYS = [[0, '#8fd3ff', '#e6f6ff'], [25, '#8fd3ff', '#e6f6ff'], [28, '#ff9f6b', '#ffe3b8'], [45, '#ff9f6b', '#ffe3b8'], [48, '#7d89b0', '#d5dbe8'], [52.6, '#7d89b0', '#d5dbe8'], [53, '#8fd3ff', '#e6f6ff']];
+  const SKY_KEYS = [[0, '#a9e3e4', '#eefaf8'], [25, '#a9e3e4', '#eefaf8'], [28, '#ff9f6b', '#ffe3b8'], [45, '#ff9f6b', '#ffe3b8'], [48, '#7d89b0', '#d5dbe8'], [52.6, '#7d89b0', '#d5dbe8'], [53, '#a9e3e4', '#eefaf8']];
   function skyAt(t) {
     for (let i = 1; i < SKY_KEYS.length; i++) {
       if (t <= SKY_KEYS[i][0]) {
@@ -375,7 +376,7 @@
       return `<g class="cm-rc-medal" style="animation-delay:${0.5 + i * 0.35}s">
         <path d="M${x - 10} 82 L${x - 4} 104 M${x + 10} 82 L${x + 4} 104" stroke="${is.done ? look.color : '#d5d8e2'}" stroke-width="7" stroke-linecap="round"/>
         ${disk}
-        <text x="${x}" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="${C.ink}">★ ${is.stars}/${is.max}</text></g>`;
+        ${icon('star', x - 32, 160, 20)}<text x="${x + 12}" y="176" text-anchor="middle" font-size="16" font-weight="700" fill="${C.ink}">${is.stars}/${is.max}</text></g>`;
     }).join('');
     const lines = [
       ['Bintang', `${sum.stars} / ${sum.max}`],
@@ -391,7 +392,7 @@
         <text x="400" y="51" text-anchor="middle" font-size="27" font-weight="700" fill="${C.ink}">${esc(short(name))}, Pahlawan Siaga!</text></g>
       ${medalRow}
       <rect x="170" y="372" width="160" height="70" rx="10" fill="${C.sun}" stroke="${C.ink}" stroke-width="4"/>
-      <text x="250" y="420" text-anchor="middle" font-size="34" font-weight="700" fill="${C.ink}">★</text>
+      ${icon('star', 229, 386, 42)}
       <g class="cel-jump">${person(250, 372, { s: 1.15, pose: 'cheer', letter: first, cape: true })}</g>
       ${medalSvg(250, 312, 18, 'final', 'cm-rc-pop')}
       <g class="cm-rc-card"><rect x="392" y="200" width="388" height="236" rx="18" fill="#fff" stroke="${C.ink}" stroke-width="4"/>
@@ -442,10 +443,10 @@
         </div>
         <p class="cm-cap" aria-live="polite"></p>
         <div class="cm-ctrl">
-          <button class="btn small" type="button" data-cm="pause">Jeda</button>
+          <button class="btn small white" type="button" data-cm="pause">Jeda</button>
           <div class="cm-bar" aria-hidden="true"><i></i></div>
-          <button class="btn ghost small" type="button" data-cm="again" hidden>Tonton lagi</button>
-          <button class="btn ghost small" type="button" data-cm="close">Lewati</button>
+          <button class="btn small white" type="button" data-cm="again" hidden>Tonton lagi</button>
+          <button class="btn small white" type="button" data-cm="close">Lewati</button>
         </div>
       </div>`);
     cur.onClose = opts.onClose;
