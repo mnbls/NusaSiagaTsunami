@@ -1,25 +1,52 @@
 ﻿<!doctype html>
-<html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Sumber gambar pratinjau link</title>
+<!-- Sumber assets/og-image.png (1200×630). Memakai warna, perahu, dan Tuti dari game, jadi ikut berubah kalau desainnya berubah.
+     Buka http://localhost:5174/tools/og-image.html di layar 1200×630, lalu simpan tangkapan layarnya. -->
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../frontend/css/tokens.css">
+<link rel="stylesheet" href="../frontend/css/screens.css">
 <style>
-html,body{margin:0;width:1200px;height:630px;overflow:hidden;font-family:Fredoka,system-ui,sans-serif;color:#23263a}
-body{background:linear-gradient(#bfe6ff 0%,#e8f6ff 58%,#ffd98a 58%,#ffd98a 100%);position:relative}
-.sun{position:absolute;right:150px;top:90px;width:150px;height:150px;border-radius:50%;background:#ffcf3f;border:5px solid #23263a}
-.sea{position:absolute;left:0;right:0;bottom:0;height:200px;background:#2f8ee0;border-top:5px solid #23263a}
-.sea:before{content:"";position:absolute;left:0;right:0;top:-38px;height:40px;
- background:radial-gradient(circle at 30px 40px,#2f8ee0 28px,transparent 29px) 0 0/60px 40px repeat-x}
-.card{position:absolute;left:80px;top:80px;width:700px;box-sizing:border-box;background:#fffdf6;border:5px solid #23263a;border-radius:28px;box-shadow:0 10px 0 #23263a;padding:40px 48px}
-h1{margin:0;font-size:84px;line-height:1;font-weight:700}
-p{margin:18px 0 0;font-size:36px;font-weight:500;line-height:1.25}
-.tag{display:inline-block;margin-top:26px;background:#ffcf3f;border:4px solid #23263a;border-radius:999px;padding:8px 24px;font-size:28px;font-weight:700}
-</style></head>
+  body { width: 1200px; height: 630px; min-height: 0; overflow: hidden; background: var(--sky); }
+  .og { position: relative; isolation: isolate; width: 1200px; height: 630px; overflow: hidden; }
+  .og * { animation: none !important; }
+  .og .cloud:nth-of-type(1) { left: 712px; top: 34px; width: 196px; }
+  .og .cloud:nth-of-type(2) { right: -46px; top: 176px; width: 166px; }
+  .og .horizon { left: -70px; bottom: 262px; width: 1340px; height: 176px; }
+  .og .b1 { --c: var(--sea-5); --h: 264px; }
+  .og .b2 { --c: var(--sea-4); --h: 226px; }
+  .og .b3 { --c: var(--sea-3); --h: 134px; }
+  .og .b4 { --c: var(--sea-2); --h: 84px; z-index: 2; }
+  .og .b5 { --c: var(--sea-1); --h: 40px; z-index: 2; }
+  .og-boat { position: absolute; right: 34px; bottom: 58px; width: 560px; z-index: 1; }
+  .og-boat svg { display: block; width: 100%; height: auto; }
+  .og-text { position: absolute; left: 64px; top: 62px; z-index: 3; }
+  h1 { font-size: 124px; line-height: .95; color: var(--sea-1); -webkit-text-stroke: 18px var(--sky-low); paint-order: stroke fill; }
+  p { margin: 24px 0 0; font-size: 36px; font-weight: 700; line-height: 1.3; }
+  .fact { margin-top: 116px; font: 400 34px/1 var(--display); color: var(--sea-1); }
+</style>
+</head>
 <body>
-<div class="sun"></div>
-<div class="sea"></div>
-<div class="card">
-  <h1>Nusa Siaga</h1>
-  <p>Petualangan Mitigasi Tsunami<br>bersama Tuti si Penyu</p>
-  <span class="tag">8 pulau &middot; 40 misi &middot; gratis</span>
-</div>
-</body></html>
-
+<main class="og"></main>
+<script src="../frontend/js/tuti.js"></script>
+<script src="../frontend/js/world.js"></script>
+<script>
+  const W = window.SiagaWorld;
+  // Tuti dibuat sedikit lebih besar daripada di beranda supaya tetap terlihat di gambar kecil.
+  const tuti = window.SiagaTuti.svg({ mood: 'happy', pose: 'wave' }).replace('<svg ', '<svg x="250" y="112" width="286" height="333" ');
+  const flags = Object.fromEntries(Object.keys(W.LIVERY).map(id => [id, true]));
+  document.querySelector('.og').innerHTML = `
+    ${W.cloud()}${W.cloud()}${W.horizon()}
+    <i class="band b1"></i><i class="band b2"></i><i class="band b3"></i>
+    <div class="og-text">
+      <h1>Nusa Siaga</h1>
+      <p>Petualangan mitigasi tsunami<br>bersama Tuti si Penyu</p>
+      <p class="fact">8 pulau, 40 misi, gratis</p>
+    </div>
+    <div class="og-boat">${W.boat({ flags, tuti })}</div>
+    <i class="band b4"></i><i class="band b5"></i>`;
+</script>
+</body>
+</html>
